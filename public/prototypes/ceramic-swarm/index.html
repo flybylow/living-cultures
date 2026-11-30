@@ -6,8 +6,8 @@
 <title>Ceramic Swarm — simulator</title>
 <link rel="stylesheet" href="../shell.css">
 <style>
-  .stagewrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:66px 18px 92px}
-  .stage{width:100%;max-width:min(680px,90vmin);display:grid;justify-items:center;align-items:center;gap:14px 10px}
+  .stagewrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:74px 24px 98px}
+  .stage{width:min(640px,82vmin);display:grid;justify-items:center;align-items:center;gap:14px 10px}
   .node{width:100%;max-width:150px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;user-select:none;position:relative}
   .node svg{width:100%;max-width:108px;height:auto;aspect-ratio:1;display:block;transition:transform .05s}
   .node:active svg{transform:scale(.95)}
@@ -66,7 +66,11 @@
     <h2>Ceramic Swarm</h2>
     <p>A composed piece that unfolds from a single tap. Tap a vessel for a short rhythm, or hold one down for a longer note. It travels across the field vessel by vessel, then the whole field answers together and rings away. No conductor; each vessel works out its part from the rules it follows.</p>
     <p>A green ring means a vessel is ready to tap, red means it is playing. Open <b>Controls</b> to change the grid size and the timing of the piece.</p>
-    <div class="legend">Tap a vessel to begin.</div>
+    <div class="legend">
+      <span class="sw" style="background:#7fd9a0"></span><b>Green ring</b> — ready to tap<br>
+      <span class="sw" style="background:#c0493f"></span><b>Red</b> — playing<br>
+      <span class="sw" style="background:#ffdca8"></span><b>Glow</b> — the vessel's note sounding
+    </div>
   </div>
 </div>
 

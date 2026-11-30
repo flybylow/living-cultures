@@ -63,7 +63,11 @@
     <h2>Mushroom Mesh</h2>
     <p>Each node is one ESP32 microcontroller. A node fires on its own (spontaneous), then broadcasts to its neighbours after a hop delay. Receivers add gain to their charge; once they pass threshold they fire too, and the cascade is the mycelial signal. Memory is how long a charge lingers. This logic ports straight to ESP-NOW on real hardware.</p>
     <p>Open <b>Controls</b> to change the mesh size and the signal rules, switch the display between glow and matte, or pause the cascade.</p>
-    <div class="legend">ref: ertdfgcvb · LCD 1 · Mushroom Screens</div>
+    <div class="legend">
+      <span class="sw" style="background:#bfe9d6"></span><b>Glow</b> — a node's charge; brighter as it nears firing<br>
+      <span class="sw" style="background:#2e4a40"></span><b>Lines</b> — signals travelling to neighbours
+      <div style="margin-top:10px;opacity:.6">ref: ertdfgcvb · LCD 1 · Mushroom Screens</div>
+    </div>
   </div>
 </div>
 
