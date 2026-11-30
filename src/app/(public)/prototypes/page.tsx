@@ -29,6 +29,7 @@ const prototypes: Prototype[] = [
   {
     name: "Ant Stigmergy",
     href: "/prototypes/ant-stigmergy/index.html",
+    image: "/images/ants.png",
     text: "Ants lay scent trails and the colony finds the path on its own.",
   },
 ];
