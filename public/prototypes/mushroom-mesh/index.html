@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>STARDIRT · mycelial mesh</title>
+  <link rel="stylesheet" href="./mesh.css" />
+</head>
+<body>
+  <div id="stage">
+    <div id="head"><b>STARDIRT</b> · mycelial mesh · autonomous</div>
+    <canvas id="c"></canvas>
+    <div id="log"></div>
+  </div>
+
+  <aside id="rail">
+    <div class="grp">
+      <div class="grp-h">display</div>
+      <div class="seg" id="mode">
+        <button data-v="oled" aria-pressed="true">oled · glow</button>
+        <button data-v="lcd" aria-pressed="false">lcd · matte</button>
+      </div>
+      <div class="seg" id="zoom" style="margin-top:8px">
+        <button data-v="1" aria-pressed="true">1×</button>
+        <button data-v="2" aria-pressed="false">2×</button>
+      </div>
+    </div>
+
+    <div class="grp">
+      <div class="grp-h">mesh</div>
+      <div class="row"><label>nodes</label><span class="val" id="v-nodes"></span></div>
+      <input type="range" id="p-nodes" min="4" max="24" step="1" />
+    </div>
+
+    <div class="grp">
+      <div class="grp-h">signal behaviour</div>
+      <div class="row"><label>spontaneous</label><span class="val" id="v-spon"></span></div>
+      <input type="range" id="p-spon" min="0" max="100" step="1" />
+      <div class="row"><label>gain</label><span class="val" id="v-gain"></span></div>
+      <input type="range" id="p-gain" min="0" max="100" step="1" />
+      <div class="row"><label>threshold</label><span class="val" id="v-thr"></span></div>
+      <input type="range" id="p-thr" min="0" max="100" step="1" />
+      <div class="row"><label>memory</label><span class="val" id="v-dec"></span></div>
+      <input type="range" id="p-dec" min="0" max="100" step="1" />
+      <div class="row"><label>hop delay</label><span class="val" id="v-del"></span></div>
+      <input type="range" id="p-del" min="0" max="600" step="10" />
+    </div>
+
+    <div class="grp">
+      <div class="grp-h">transport</div>
+      <div class="seg" id="run">
+        <button data-v="run" aria-pressed="true">running</button>
+        <button data-v="pause" aria-pressed="false">paused</button>
+      </div>
+    </div>
+
+    <div class="note">
+      Each node is one ESP32. A node fires on its own (spontaneous), then
+      broadcasts to its neighbours after <em>hop delay</em>. Receivers add
+      <em>gain</em> to their charge; past <em>threshold</em> they fire too —
+      the cascade is the mycelial signal. <em>Memory</em> is how long charge
+      lingers. This logic ports straight to ESP-NOW.
+    </div>
+
+    <div class="foot">ref: ertdfgcvb · LCD 1 · Mushroom Screens</div>
+  </aside>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

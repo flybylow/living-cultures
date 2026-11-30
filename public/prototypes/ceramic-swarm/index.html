@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ceramic Swarm — simulator</title>
+<style>
+  :root{
+    --bg:#111317; --panel:#1a1d23; --line:#2a2e37;
+    --ink:#e8e6e1; --dim:#9aa0ab; --accent:#e0a96d; --glow:#ffdca8;
+    --track:#2a2e37;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  .wrap{max-width:980px;margin:0 auto;padding:22px 18px 60px}
+  h1{font-size:19px;font-weight:600;margin:0 0 2px}
+  .sub{color:var(--dim);font-size:13px;margin:0 0 18px;line-height:1.5}
+  .stage{background:var(--panel);border:1px solid var(--line);border-radius:14px;
+    padding:26px 20px;display:grid;justify-items:center;align-items:center;gap:14px 10px;min-height:220px}
+  .node{width:100%;max-width:150px;display:flex;flex-direction:column;align-items:center;gap:6px;
+    cursor:pointer;user-select:none;position:relative}
+  .node svg{width:100%;max-width:108px;height:auto;aspect-ratio:1;display:block;transition:transform .05s}
+  .node:active svg{transform:scale(.95)}
+  .track{fill:none;stroke:var(--track);stroke-width:5}
+  .prog{fill:none;stroke:var(--accent);stroke-width:5;stroke-linecap:round;
+    transform:rotate(-90deg);transform-origin:center;opacity:.45}
+  .core{fill:var(--glow)}
+  .label{text-align:center;line-height:1.2}
+  .note{font-size:14px;font-weight:600}
+  .meta{font-size:10px;color:var(--dim);font-variant-numeric:tabular-nums}
+  .rec{position:absolute;top:-4px;right:8px;background:#c0493f;color:#fff;font-size:9px;
+    padding:2px 6px;border-radius:20px;opacity:0;transition:opacity .15s;font-weight:600}
+  .rec.on{opacity:1}
+  .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+    gap:16px 22px;margin-top:20px;background:var(--panel);border:1px solid var(--line);
+    border-radius:14px;padding:18px 20px}
+  .ctl label{display:block;font-size:12px;color:var(--dim);margin-bottom:6px}
+  .ctl .val{color:var(--ink);font-variant-numeric:tabular-nums}
+  input[type=range]{width:100%;accent-color:var(--accent)}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+  button{background:#242832;color:var(--ink);border:1px solid var(--line);border-radius:9px;
+    padding:9px 15px;font-size:13px;cursor:pointer;font-weight:500}
+  button:hover{border-color:#3a3f4b}
+  button.primary{background:var(--accent);color:#1a1200;border-color:var(--accent)}
+  .status{margin-top:16px;font-size:13px;color:var(--dim);line-height:1.7}
+  .status b{color:var(--ink);font-weight:600}
+  .phase{display:inline-block;min-width:74px;font-weight:600;color:var(--accent)}
+  .bar{height:8px;background:var(--track);border-radius:6px;overflow:hidden;margin-top:6px;max-width:360px}
+  .bar > i{display:block;height:100%;background:linear-gradient(90deg,#e0a96d,#7fd9a0);width:0%}
+  .how{font-size:13px;color:var(--dim);line-height:1.6;margin-top:18px}
+  .how b{color:var(--ink)}
+  kbd{background:#242832;border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Ceramic Swarm — simulator</h1>
+  <p class="sub">A composed piece that unfolds from a single tap. Tap a vessel a short rhythm, or hold one down for a longer note. It travels across the grid vessel by vessel, then the whole field answers together and rings away. No conductor; each vessel works out its part from the rules it follows. A green ring means ready to tap, red playing. Edit the rules at the bottom panel.</p>
+
+  <div class="stage" id="stage"></div>
+
+  <div class="row">
+    <button class="primary" id="audioBtn">🔊 Sound on</button>
+    <button id="reset">Reset</button>
+  </div>
+
+  <div class="controls">
+    <div class="ctl"><label>Grid size · <span class="val" id="vN"></span></label>
+      <input type="range" id="nn" min="2" max="10" step="1"></div>
+    <div class="ctl"><label>Hop delay — wave speed between neighbours · <span class="val" id="vHop"></span></label>
+      <input type="range" id="hop" min="100" max="2000" step="50"></div>
+    <div class="ctl"><label>Silence between loops · <span class="val" id="vGap"></span></label>
+      <input type="range" id="gap" min="0" max="8000" step="100"></div>
+    <div class="ctl"><label>Canon passes — how many times it trickles round · <span class="val" id="vRounds"></span></label>
+      <input type="range" id="rounds" min="1" max="5" step="1"></div>
+    <div class="ctl"><label>Finale hold — how long the ending note rings · <span class="val" id="vUni"></span></label>
+      <input type="range" id="uni" min="1" max="6" step="0.5"></div>
+    <div class="ctl"><label>Finale bloom — ending ripples out from the tapped vessel · <span class="val" id="vUsp"></span></label>
+      <input type="range" id="usp" min="0" max="600" step="20"></div>
+  </div>
+
+  <div class="status">
+    <span class="phase" id="sPhase">waiting</span> &nbsp;·&nbsp; <b id="sPat">tap a vessel to start</b>
+    <div class="bar"><i id="sBar"></i></div>
+    <div>Structure — <b id="sStruct">—</b></div>
+  </div>
+</div>
+
+<script>
+// ---------- constants (mirror the firmware) ----------
+let N = 36;
+let HOP_MS = 200;         // wave delay between neighbour rings
+let LOOP_GAP = 0;         // silence after the rhythm each cycle (ms)
+let ROUNDS = 1;           // canon passes
+let FINALE_HOLD = 3500;   // ms the ending held note rings out
+let BLOOM = 150;          // ms per-ring ripple of the held note out from the tapped vessel
+const LATENCY = 8;
+const GAP_MS = 1500;      // silence that closes a tapped rhythm
+const MAX_ONSETS = 16;
+
+// pentatonic (C D E G A) across three octaves — any combination stays consonant
+const PITCHES = [261.63,293.66,329.63,392.00,440.00, 523.25,587.33,659.25,783.99,880.00, 1046.50,1174.66,1318.51,1567.98,1760.00, 2093.00];
+const NAMES   = ["C4","D4","E4","G4","A4","C5","D5","E5","G5","A5","C6","D6","E6","G6","A6","C7"];
+
+// ---------- audio ----------
+let actx=null, master=null, comp=null, delay=null, fb=null, muted=false;   // sound on by default (audio context starts on the first tap gesture)
+function initAudio(){
+  if(actx) return;
+  actx = new (window.AudioContext||window.webkitAudioContext)();
+  comp = actx.createDynamicsCompressor();     // limiter so stacked notes don't overload / jitter
+  comp.threshold.value=-14; comp.knee.value=18; comp.ratio.value=12; comp.attack.value=0.003; comp.release.value=0.25;
+  comp.connect(actx.destination);
+  master = actx.createGain(); master.gain.value=0.8; master.connect(comp);
+  delay = actx.createDelay(1.0); delay.delayTime.value=0.26;
+  fb = actx.createGain(); fb.gain.value=0.16;   // lighter feedback so the finale doesn't pile up
+  delay.connect(fb); fb.connect(delay); delay.connect(master);
+}
+function note(hz, durMs){           // a note whose length follows how long the tap was held
+  if(!actx || muted) return;
+  const t=actx.currentTime;
+  const d=Math.max(0.09, (durMs||120)/1000);
+  const o=actx.createOscillator(); o.type='triangle'; o.frequency.value=hz;
+  const g=actx.createGain();
+  g.gain.setValueAtTime(0,t);
+  g.gain.linearRampToValueAtTime(0.30,t+0.006);
+  g.gain.setValueAtTime(0.30, t + d*0.55);
+  g.gain.exponentialRampToValueAtTime(0.0008, t + d + 0.22);
+  o.connect(g); g.connect(master); g.connect(delay);
+  o.start(t); o.stop(t + d + 0.3);
+}
+function setMuted(m){
+  muted=m;
+  if(master) master.gain.value = m?0:0.9;
+  if(actx && !m && actx.state==='suspended') actx.resume();
+  document.getElementById('audioBtn').textContent = m ? '🔊 Sound on' : '🔇 Sound off';
+}
+function ensureAudio(){ if(!actx) initAudio(); if(actx && actx.state==='suspended') actx.resume(); }
+function hold(hz){            // long sustained tone for the resolving finale
+  if(!actx || muted) return;
+  const t=actx.currentTime;
+  const o=actx.createOscillator(); o.type='sine'; o.frequency.value=hz;
+  const g=actx.createGain();
+  g.gain.setValueAtTime(0,t);
+  g.gain.linearRampToValueAtTime(0.14,t+0.12);
+  g.gain.exponentialRampToValueAtTime(0.0006, t + FINALE_HOLD/1000);
+  o.connect(g); g.connect(master); g.connect(delay);
+  o.start(t); o.stop(t + FINALE_HOLD/1000 + 0.1);
+}
+let liveNotes=[];
+function startLive(nd){             // a sustaining note that rings while you hold the vessel
+  if(!actx || muted) return null;
+  const t=actx.currentTime;
+  const o=actx.createOscillator(); o.type='triangle'; o.frequency.value=nd.hz;
+  const g=actx.createGain(); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(0.30,t+0.012);
+  o.connect(g); g.connect(master); g.connect(delay); o.start(t);
+  const h={o,g}; liveNotes.push(h);
+  o.stop(t + 6);                    // safety cap: never ring > 6s even if the release is missed
+  o.onended=()=>{ const k=liveNotes.indexOf(h); if(k>=0) liveNotes.splice(k,1); };
+  return h;
+}
+function stopLive(h){
+  if(!h || !actx) return;
+  const t=actx.currentTime;
+  try{ h.g.gain.cancelScheduledValues(t); h.g.gain.setValueAtTime(Math.max(0.0001,h.g.gain.value),t);
+       h.g.gain.exponentialRampToValueAtTime(0.0008,t+0.25); h.o.stop(t+0.3); }catch(e){}
+  const k=liveNotes.indexOf(h); if(k>=0) liveNotes.splice(k,1);
+}
+function panicAudio(){ for(const h of liveNotes.slice()){ try{ h.o.stop(); }catch(e){} } liveNotes=[]; }  // kill any stuck notes
+
+// ---------- model ----------
+let nodes=[], cols=3, rows=3;
+let pieceT0=0, pieceLen=0, pieceLc=0, pieceCanon=0;   // for the shared timeline readout
+let gstate='idle', activeTapper=-1;   // idle (green) | recording | playing  — locks on first tap
+function now(){ return performance.now(); }
+
+function makeNodes(){
+  cols=Math.ceil(Math.sqrt(N)); rows=Math.ceil(N/cols);
+  nodes=[];
+  for(let i=0;i<N;i++){
+    nodes.push({
+      id:i, hz:PITCHES[i%PITCHES.length], name:NAMES[i%NAMES.length],
+      col:i%cols, row:Math.floor(i/cols),
+      neighbors:[],
+      pat:null, schedule:[], schedIdx:0, playing:false, t0:0, pieceLen:0,
+      finaleAt:0, finaleDone:true, finaleHold:0, endAt:0,
+      led:0, fwdKey:null, taps:[], lastTap:0,
+      prog:null, core:null, recEl:null
+    });
+  }
+  for(const nd of nodes){
+    for(const [dc,dr] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]){
+      const nc=nd.col+dc, nr=nd.row+dr;
+      if(nc<0||nc>=cols||nr<0||nr>=rows) continue;
+      const nid=nr*cols+nc;
+      if(nid<N) nd.neighbors.push(nid);
+    }
+  }
+}
+
+function sendTo(id, msg){
+  const jitter = LATENCY*(0.5+Math.random());
+  setTimeout(()=>{ const nd=nodes[id]; if(nd) onRecv(nd, msg); }, jitter);
+}
+function scheduleForward(nd, m){
+  const key=m.seq+':'+m.from;
+  if(nd.fwdKey===key) return;
+  nd.fwdKey=key;
+  setTimeout(()=>{ for(const id of nd.neighbors) sendTo(id, m); }, m.hop);
+}
+
+// build THIS vessel's full score from one message: canon passes (offset by distance) + unison
+function buildSchedule(nd, m){
+  const d = Math.max(Math.abs(nd.col-m.oc), Math.abs(nd.row-m.or));  // rings from origin
+  const step = (m.span + m.tail) + m.hop;
+  const n = m.onset.length;
+  const ev=[];                                        // events: {t, dur, hold}
+  if(d>0){                                            // canon cascade (origin already played live)
+    const offset=(d-1)*step;
+    for(let k=0;k<m.rounds;k++){
+      const base=m.t0 + k*m.Lc + offset;
+      for(let i=0;i<n;i++) ev.push({t:base+m.onset[i], dur:m.durs[i], hold:false});
+    }
+  }
+  const canonLen=m.rounds*m.Lc;
+  const entry=m.t0 + canonLen + d*m.bloom;            // finale: replay the pattern, blooming out from the origin
+  for(let i=0;i<n;i++) ev.push({t:entry+m.onset[i], dur:m.durs[i], hold:(i===n-1)});  // the LAST note rings out
+  ev.sort((a,b)=>a.t-b.t);
+  nd.pat={seq:m.seq, from:m.from, span:m.span, n, onset:m.onset.slice()};
+  nd.schedule=ev;
+  const t=now(); let i=0; while(i<ev.length && ev[i].t < t-40) i++;
+  nd.schedIdx=i; nd.playing=true; nd.t0=m.t0;
+  nd.endAt = entry + m.onset[n-1] + m.hold;           // when this vessel's ring-out is done
+  nd.pieceLen = canonLen + m.bloomSpan + m.span + m.hold;
+  pieceT0=m.t0; pieceLen=nd.pieceLen; pieceLc=m.Lc; pieceCanon=canonLen;
+}
+
+function onRecv(nd, m){
+  if(!nodes.includes(nd)) return;
+  if(m.type!=='PAT') return;
+  if(!nd.pat || m.seq>nd.pat.seq || (m.seq===nd.pat.seq && m.from>nd.pat.from)){
+    buildSchedule(nd, m);
+    scheduleForward(nd, m);
+  }
+}
+
+function fireLocal(nd,dur){ note(nd.hz,dur); nd.led=1; }
+
+function finalizeRhythm(nd){
+  if(nd.taps.length<1) return;
+  const t0base=nd.taps[0].t;
+  const onset=nd.taps.map(x=>Math.round(x.t-t0base));
+  const durs =nd.taps.map(x=>Math.max(120, Math.round(x.dur||120)));
+  const span=onset[onset.length-1];
+  // farthest ring from this origin (diagonal hops => Chebyshev distance)
+  let maxH=0;
+  for(let r=0;r<rows;r++) for(let c=0;c<cols;c++){
+    const id=r*cols+c; if(id>=N) continue;
+    const d=Math.max(Math.abs(c-nd.col), Math.abs(r-nd.row)); if(d>maxH) maxH=d;
+  }
+  const TAIL = 400;                           // sounding length of the final note
+  const patLen = span + TAIL;                 // how long the whole pattern takes
+  const step = patLen + HOP_MS;               // ring-to-ring: full pattern, then a hop gap
+  const Lc = Math.max(0,maxH-1)*step + patLen + LOOP_GAP;   // one canon pass: neighbour cascade (origin already played live), then silence
+  const bloomSpan = maxH*BLOOM;               // how far the finale ripple reaches
+  const seq = (nd.pat? nd.pat.seq:0) + 1;
+  nd.fwdKey=null; nd.taps=[];
+  const m={type:'PAT', seq, from:nd.id, span, onset, durs,
+           t0:now(), Lc, tail:TAIL, rounds:ROUNDS, hop:HOP_MS,
+           bloom:BLOOM, bloomSpan, hold:FINALE_HOLD, oc:nd.col, or:nd.row};
+  buildSchedule(nd, m);        // origin schedules itself (offset 0 -> fires first)
+  scheduleForward(nd, m);
+  gstate='playing';            // stays locked (red) until the whole piece finishes
+}
+
+let press=null;   // {nd, t, live} while a vessel is held down
+function startTap(nd){
+  const t=now();
+  if(!muted) ensureAudio();                   // start audio on the first tap gesture
+  if(press) endTap();                         // close any previous hold so it can't get stuck
+  let ok=false;
+  if(gstate==='idle'){                        // first tap anywhere -> lock to this vessel, go red
+    gstate='recording'; activeTapper=nd.id; nd.taps=[{t,dur:0}]; nd.lastTap=t; ok=true;
+  } else if(gstate==='recording' && nd.id===activeTapper && nd.taps.length<MAX_ONSETS){
+    nd.taps.push({t,dur:0}); nd.lastTap=t; ok=true;
+  }
+  if(ok){ nd.led=1; press={nd, t, live:startLive(nd)}; }   // sound a live note that rings until you release
+  // otherwise locked -> ignore
+}
+function endTap(){
+  if(!press) return;
+  const nd=press.nd, rel=now();
+  const tp=nd.taps[nd.taps.length-1];
+  if(tp) tp.dur = rel - press.t;              // note length = how long you held
+  nd.lastTap=rel;
+  stopLive(press.live);
+  press=null;
+}
+
+// ---------- per-frame service ----------
+function service(nd){
+  const t=now();
+  if(nd.taps.length>0 && !press && (t-nd.lastTap)>GAP_MS) finalizeRhythm(nd);   // don't finalize mid-hold
+  if(nd.playing){
+    while(nd.schedIdx<nd.schedule.length && t>=nd.schedule[nd.schedIdx].t){
+      const ev=nd.schedule[nd.schedIdx];
+      if(ev.hold) hold(nd.hz); else note(nd.hz, ev.dur);
+      nd.led=1; nd.schedIdx++;
+    }
+    if(nd.schedIdx>=nd.schedule.length && t>nd.endAt) nd.playing=false;   // piece (incl. ring-out) done
+  }
+  nd.led*=0.90;
+}
+
+// ---------- rendering ----------
+const C=2*Math.PI*52;
+function buildDOM(){
+  const stage=document.getElementById('stage'); stage.innerHTML='';
+  stage.style.gridTemplateColumns=`repeat(${cols},minmax(0,1fr))`;
+  for(const nd of nodes){
+    const d=document.createElement('div'); d.className='node';
+    d.innerHTML=`<div class="rec">● rec</div>
+      <svg viewBox="0 0 120 120">
+        <circle class="track" cx="60" cy="60" r="52"></circle>
+        <circle class="prog"  cx="60" cy="60" r="52" stroke-dasharray="${C}"></circle>
+        <circle class="core"  cx="60" cy="60" r="40"></circle>
+      </svg>
+      <div class="label"><div class="note">${nd.name}</div>
+      <div class="meta">${nd.id+1} · ${Math.round(nd.hz)} Hz</div></div>`;
+    d.addEventListener('pointerdown',(e)=>{ e.preventDefault(); try{d.setPointerCapture(e.pointerId);}catch(_){} startTap(nd); });
+    nd.prog=d.querySelector('.prog'); nd.core=d.querySelector('.core');
+    nd.track=d.querySelector('.track'); nd.recEl=d.querySelector('.rec');
+    stage.appendChild(d);
+  }
+}
+function render(){
+  const t=now();
+  const anyPlaying = nodes.some(n=>n.playing);
+  let gp = (anyPlaying && pieceLen>0) ? (t-pieceT0)/pieceLen : 0;
+  gp=Math.max(0,Math.min(1,gp));
+  // readiness colour: green ONLY when idle (ready for a tap); red the whole time a piece runs
+  const ready = (gstate==='idle');
+  const ringCol    = ready ? '#57c07a' : '#d85c4e';
+  const ringColDim = ready ? 'rgba(87,192,122,.32)' : 'rgba(216,92,78,.30)';
+  for(const nd of nodes){
+    nd.track.style.stroke = ringColDim;
+    nd.prog.style.stroke = ringCol;
+    nd.prog.style.strokeDashoffset = C*(1-gp);     // ring = progress through the whole piece
+    const b=nd.led;
+    nd.core.style.opacity = (0.12+0.88*b).toFixed(3);
+    nd.core.style.filter = `drop-shadow(0 0 ${(3+22*b).toFixed(0)}px var(--glow))`;
+    nd.recEl.classList.toggle('on', nd.taps.length>0);
+  }
+  document.getElementById('sBar').style.width=(gp*100).toFixed(0)+'%';
+  // phase label
+  let phase;
+  if(gstate==='recording') phase='recording ●';
+  else if(gstate==='playing'){ const el=t-pieceT0; phase = el < pieceCanon ? 'canon ↻' : 'resolving ◎'; }
+  else phase = pieceLen>0 ? 'ready ✓' : 'ready';
+  document.getElementById('sPhase').textContent=phase;
+}
+function updateSwarmLabel(m){
+  if(!m){ document.getElementById('sStruct').textContent='—'; return; }
+  const canon=(m.rounds*m.Lc/1000).toFixed(1), uni=(m.unison*m.Lu/1000).toFixed(1);
+  const total=((m.rounds*m.Lc+m.unison*m.Lu)/1000).toFixed(1);
+  document.getElementById('sPat').textContent =
+    `vessel ${m.from+1} · ${m.onset.length} taps · ${m.span} ms rhythm`;
+  document.getElementById('sStruct').textContent =
+    `${m.rounds}× canon (${canon}s) → ${m.unison}× unison (${uni}s) → end · total ${total}s`;
+}
+
+// ---------- main loop ----------
+function frame(){
+  for(const nd of nodes) service(nd);
+  if(gstate==='playing' && !nodes.some(n=>n.playing)){ gstate='idle'; activeTapper=-1; }  // piece done -> green
+  render();
+  requestAnimationFrame(frame);
+}
+
+// ---------- controls ----------
+function rebuild(){ makeNodes(); buildDOM(); }
+
+document.getElementById('audioBtn').onclick=()=>{ if(!actx) initAudio(); setMuted(!muted); };
+document.getElementById('reset').onclick=()=>{
+  endTap(); panicAudio();          // stop any held / stuck note
+  for(const nd of nodes){ nd.pat=null; nd.schedule=[]; nd.schedIdx=0; nd.playing=false; nd.finaleDone=true; nd.fwdKey=null; nd.taps=[]; }
+  gstate='idle'; activeTapper=-1;
+  pieceLen=0; document.getElementById('sStruct').textContent='—'; document.getElementById('sPat').textContent='tap a vessel to start';
+};
+
+function bindSlider(id,valId,set,fmt){
+  const s=document.getElementById(id), v=document.getElementById(valId);
+  const upd=()=>{ set(parseFloat(s.value)); v.textContent=fmt(parseFloat(s.value)); };
+  s.addEventListener('input',upd); return upd;
+}
+bindSlider('nn','vN',x=>{N=x*x;rebuild();},x=>`${x*x} (${x}×${x})`);
+bindSlider('hop','vHop',x=>HOP_MS=x,x=>(x/1000).toFixed(2)+' s');
+bindSlider('gap','vGap',x=>LOOP_GAP=x,x=>(x/1000).toFixed(1)+' s');
+bindSlider('rounds','vRounds',x=>ROUNDS=x,x=>x);
+bindSlider('uni','vUni',x=>FINALE_HOLD=x*1000,x=>x.toFixed(1)+' s');
+bindSlider('usp','vUsp',x=>BLOOM=x,x=>x+' ms');
+
+document.addEventListener('keydown',e=>{      // keyboard = quick fixed-length taps (hold is pointer-only)
+  if(e.repeat) return;
+  const k=parseInt(e.key,10); if(!(k>=1&&k<=N)) return;
+  const nd=nodes[k-1], t=now();
+  if(!muted) ensureAudio();
+  if(gstate==='idle'){ gstate='recording'; activeTapper=nd.id; nd.taps=[{t,dur:200}]; nd.lastTap=t; note(nd.hz,200); nd.led=1; }
+  else if(gstate==='recording' && nd.id===activeTapper && nd.taps.length<MAX_ONSETS){ nd.taps.push({t,dur:200}); nd.lastTap=t; note(nd.hz,200); nd.led=1; }
+});
+
+// show structure the moment a piece starts (poll the shared readout)
+let lastStructSeq=-1;
+setInterval(()=>{
+  const o=nodes.find(n=>n.pat);
+  if(o && o.pat.seq!==lastStructSeq && pieceLen>0){
+    lastStructSeq=o.pat.seq;
+    const canon=(pieceCanon/1000).toFixed(1);
+    const uni=((pieceLen-pieceCanon)/1000).toFixed(1);
+    const total=(pieceLen/1000).toFixed(1);
+    document.getElementById('sPat').textContent=`vessel ${o.pat.from+1} · ${o.pat.n} taps · ${o.pat.span} ms rhythm`;
+    document.getElementById('sStruct').textContent=`${ROUNDS}× canon (${canon}s) → held-note finale (${(BLOOM/1000).toFixed(2)}s bloom, ${(FINALE_HOLD/1000).toFixed(1)}s hold) → end · total ${total}s`;
+  }
+},120);
+
+// init
+document.getElementById('nn').value=Math.round(Math.sqrt(N));
+document.getElementById('hop').value=HOP_MS;
+document.getElementById('gap').value=LOOP_GAP;
+document.getElementById('rounds').value=ROUNDS;
+document.getElementById('uni').value=FINALE_HOLD/1000;
+document.querySelector('#vN').textContent=`${N} (${Math.round(Math.sqrt(N))}×${Math.round(Math.sqrt(N))})`;
+document.querySelector('#vHop').textContent=(HOP_MS/1000).toFixed(2)+' s';
+document.querySelector('#vGap').textContent=(LOOP_GAP/1000).toFixed(1)+' s';
+document.querySelector('#vRounds').textContent=ROUNDS;
+document.querySelector('#vUni').textContent=(FINALE_HOLD/1000).toFixed(1)+' s';
+document.getElementById('usp').value=BLOOM;
+document.querySelector('#vUsp').textContent=BLOOM+' ms';
+setMuted(false);                 // default to sound-on (button shows "Sound off"); audio begins on first tap
+window.addEventListener('pointerup', endTap);
+window.addEventListener('pointercancel', endTap);
+window.addEventListener('blur', endTap);        // release outside the frame won't leave a note stuck
+rebuild();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
