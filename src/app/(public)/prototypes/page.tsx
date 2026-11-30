@@ -3,10 +3,17 @@ import Image from "next/image";
 
 export const metadata: Metadata = {
   title: "Prototypes",
-  description: "Working sketches of the Living Container network.",
+  description: "Working sketches of the Living Cultures network.",
 };
 
-const prototypes = [
+type Prototype = {
+  name: string;
+  href: string;
+  text: string;
+  image?: string;
+};
+
+const prototypes: Prototype[] = [
   {
     name: "Mushroom Mesh",
     href: "/prototypes/mushroom-mesh/index.html",
@@ -18,6 +25,11 @@ const prototypes = [
     href: "/prototypes/ceramic-swarm/index.html",
     image: "/images/swarm.png",
     text: "Tap a cell and the signal ripples across the field.",
+  },
+  {
+    name: "Ant Stigmergy",
+    href: "/prototypes/ant-stigmergy/index.html",
+    text: "Ants lay scent trails and the colony finds the path on its own.",
   },
 ];
 
@@ -38,13 +50,24 @@ export default function PrototypesPage() {
           <li key={p.href}>
             <a href={p.href} className="group block">
               <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-black/5">
-                <Image
-                  src={p.image}
-                  alt={p.name}
-                  fill
-                  sizes="(min-width: 640px) 50vw, 100vw"
-                  className="object-cover transition duration-300 group-hover:scale-[1.02]"
-                />
+                {p.image ? (
+                  <Image
+                    src={p.image}
+                    alt={p.name}
+                    fill
+                    sizes="(min-width: 640px) 50vw, 100vw"
+                    className="object-cover transition duration-300 group-hover:scale-[1.02]"
+                  />
+                ) : (
+                  <div
+                    className="h-full w-full transition duration-300 group-hover:scale-[1.02]"
+                    style={{
+                      backgroundColor: "#111317",
+                      backgroundImage:
+                        "radial-gradient(60% 55% at 72% 32%, rgba(224,169,109,0.55), rgba(224,169,109,0) 60%), radial-gradient(45% 45% at 40% 70%, rgba(90,130,200,0.35), rgba(90,130,200,0) 60%)",
+                    }}
+                  />
+                )}
               </div>
               <h2 className="mt-3 font-arty text-2xl text-clay-900 group-hover:text-clay-700">
                 {p.name}
