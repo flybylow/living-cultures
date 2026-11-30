@@ -6,7 +6,6 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
   font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 #c{position:fixed;inset:0;width:100vw;height:100vh;display:block;cursor:grab}   /* canvas sketches */
 #c.drag{cursor:grabbing}
-.stage{position:fixed;inset:0;overflow:hidden}                                  /* DOM-grid sketches */
 .hdr{position:fixed;top:14px;left:16px;display:flex;align-items:center;gap:10px;z-index:5}
 .hdr h1{font-size:15px;font-weight:600;margin:0;letter-spacing:.2px;text-shadow:0 1px 6px rgba(0,0,0,.6)}
 .iconbtn{background:rgba(26,29,35,.72);backdrop-filter:blur(6px);color:var(--ink);border:1px solid var(--line);
