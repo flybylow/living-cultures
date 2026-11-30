@@ -28,7 +28,7 @@ let pulses = [];
 const logLines = [];
 
 // --- tiny audio: a soft tick whenever a node fires (starts after first tap/key) ---
-let actx = null, master = null, lastTick = 0;
+let actx = null, master = null, lastTick = 0, muted = false;
 function audioOn() {
   if (actx) { if (actx.state === "suspended") actx.resume(); return; }
   try {
@@ -41,7 +41,7 @@ function audioOn() {
 addEventListener("pointerdown", audioOn);
 addEventListener("keydown", audioOn);
 function clickSound(node, spontaneous) {
-  if (!actx || actx.state !== "running" || !master) return;
+  if (!actx || actx.state !== "running" || !master || muted) return;
   const now = actx.currentTime;
   if (now - lastTick < 0.028) return;            // throttle a wall of clicks
   lastTick = now;
@@ -230,7 +230,7 @@ function draw(now) {
     ctx.arc(x, y, 1.8, 0, 6.283);
     ctx.fill();
   }
-  ctx.font = `${ps.cw.toFixed(1)}px ${getComputedStyle(document.body).fontFamily}`;
+  ctx.font = `${ps.cw.toFixed(1)}px ui-monospace, Menlo, Consolas, monospace`;
   ctx.textBaseline = "top";
   for (const N of nodes) {
     const x = px(N) - ps.w / 2;
@@ -345,6 +345,10 @@ seg("zoom", (v) => {
 seg("run", (v) => {
   P.running = v === "run";
 });
+function ensureAudio(){ audioOn(); if(actx && actx.state==="suspended") actx.resume(); }
+function setMuted(m){ muted=m; const b=document.getElementById("audioBtn"); if(b) b.textContent = m ? "\u{1F50A} Sound on" : "\u{1F507} Sound off"; }
+{ const b=document.getElementById("audioBtn"); if(b) b.onclick=()=>{ ensureAudio(); setMuted(!muted); }; }
+setMuted(false);
 window.addEventListener("resize", resize);
 resize();
 buildMesh(P.nodes);

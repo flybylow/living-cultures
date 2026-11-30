@@ -4,89 +4,73 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ceramic Swarm — simulator</title>
+<link rel="stylesheet" href="../shell.css">
 <style>
-  :root{
-    --bg:#111317; --panel:#1a1d23; --line:#2a2e37;
-    --ink:#e8e6e1; --dim:#9aa0ab; --accent:#e0a96d; --glow:#ffdca8;
-    --track:#2a2e37;
-  }
-  *{box-sizing:border-box}
-  html,body{margin:0;background:var(--bg);color:var(--ink);
-    font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-  .wrap{max-width:980px;margin:0 auto;padding:22px 18px 60px}
-  h1{font-size:19px;font-weight:600;margin:0 0 2px}
-  .sub{color:var(--dim);font-size:13px;margin:0 0 18px;line-height:1.5}
-  .stage{background:var(--panel);border:1px solid var(--line);border-radius:14px;
-    padding:26px 20px;display:grid;justify-items:center;align-items:center;gap:14px 10px;min-height:220px}
-  .node{width:100%;max-width:150px;display:flex;flex-direction:column;align-items:center;gap:6px;
-    cursor:pointer;user-select:none;position:relative}
+  .stagewrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:66px 18px 92px}
+  .stage{width:100%;max-width:min(680px,90vmin);display:grid;justify-items:center;align-items:center;gap:14px 10px}
+  .node{width:100%;max-width:150px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;user-select:none;position:relative}
   .node svg{width:100%;max-width:108px;height:auto;aspect-ratio:1;display:block;transition:transform .05s}
   .node:active svg{transform:scale(.95)}
-  .track{fill:none;stroke:var(--track);stroke-width:5}
-  .prog{fill:none;stroke:var(--accent);stroke-width:5;stroke-linecap:round;
-    transform:rotate(-90deg);transform-origin:center;opacity:.45}
-  .core{fill:var(--glow)}
+  .track{fill:none;stroke:#2a2e37;stroke-width:5}
+  .prog{fill:none;stroke:#e0a96d;stroke-width:5;stroke-linecap:round;transform:rotate(-90deg);transform-origin:center;opacity:.45}
+  .core{fill:#ffdca8}
   .label{text-align:center;line-height:1.2}
   .note{font-size:14px;font-weight:600}
-  .meta{font-size:10px;color:var(--dim);font-variant-numeric:tabular-nums}
-  .rec{position:absolute;top:-4px;right:8px;background:#c0493f;color:#fff;font-size:9px;
-    padding:2px 6px;border-radius:20px;opacity:0;transition:opacity .15s;font-weight:600}
+  .meta{font-size:10px;color:#9aa0ab;font-variant-numeric:tabular-nums}
+  .rec{position:absolute;top:-4px;right:8px;background:#c0493f;color:#fff;font-size:9px;padding:2px 6px;border-radius:20px;opacity:0;transition:opacity .15s;font-weight:600}
   .rec.on{opacity:1}
-  .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
-    gap:16px 22px;margin-top:20px;background:var(--panel);border:1px solid var(--line);
-    border-radius:14px;padding:18px 20px}
-  .ctl label{display:block;font-size:12px;color:var(--dim);margin-bottom:6px}
-  .ctl .val{color:var(--ink);font-variant-numeric:tabular-nums}
-  input[type=range]{width:100%;accent-color:var(--accent)}
-  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
-  button{background:#242832;color:var(--ink);border:1px solid var(--line);border-radius:9px;
-    padding:9px 15px;font-size:13px;cursor:pointer;font-weight:500}
-  button:hover{border-color:#3a3f4b}
-  button.primary{background:var(--accent);color:#1a1200;border-color:var(--accent)}
-  .status{margin-top:16px;font-size:13px;color:var(--dim);line-height:1.7}
-  .status b{color:var(--ink);font-weight:600}
-  .phase{display:inline-block;min-width:74px;font-weight:600;color:var(--accent)}
-  .bar{height:8px;background:var(--track);border-radius:6px;overflow:hidden;margin-top:6px;max-width:360px}
-  .bar > i{display:block;height:100%;background:linear-gradient(90deg,#e0a96d,#7fd9a0);width:0%}
-  .how{font-size:13px;color:var(--dim);line-height:1.6;margin-top:18px}
-  .how b{color:var(--ink)}
-  kbd{background:#242832;border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:12px}
+  .phase{display:inline-block;min-width:74px;font-weight:600;color:#e0a96d}
+  .pbar{height:8px;background:#2a2e37;border-radius:6px;overflow:hidden;margin:8px 0;max-width:360px}
+  .pbar > i{display:block;height:100%;background:linear-gradient(90deg,#e0a96d,#7fd9a0);width:0%}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <h1>Ceramic Swarm — simulator</h1>
-  <p class="sub">A composed piece that unfolds from a single tap. Tap a vessel a short rhythm, or hold one down for a longer note. It travels across the grid vessel by vessel, then the whole field answers together and rings away. No conductor; each vessel works out its part from the rules it follows. A green ring means ready to tap, red playing. Edit the rules at the bottom panel.</p>
+<div class="stagewrap"><div class="stage" id="stage"></div></div>
 
-  <div class="stage" id="stage"></div>
+<div class="hdr">
+  <h1>Ceramic Swarm</h1>
+  <button class="iconbtn" id="infoBtn" title="About this sketch">i</button>
+</div>
 
-  <div class="row">
-    <button class="primary" id="audioBtn">🔊 Sound on</button>
-    <button id="reset">Reset</button>
+<div class="bar">
+  <button class="primary" id="audioBtn">🔊 Sound on</button>
+  <button id="reset">Reset</button>
+  <button id="ctrlBtn">Controls</button>
+</div>
+
+<aside class="panel" id="panel">
+  <button class="iconbtn close" id="panelClose" title="Close">✕</button>
+  <h2>Rules</h2>
+  <div class="ctl"><label>Grid size · <span class="val" id="vN"></span></label>
+    <input type="range" id="nn" min="2" max="10" step="1"></div>
+  <div class="ctl"><label>Hop delay — wave speed between neighbours · <span class="val" id="vHop"></span></label>
+    <input type="range" id="hop" min="100" max="2000" step="50"></div>
+  <div class="ctl"><label>Silence between loops · <span class="val" id="vGap"></span></label>
+    <input type="range" id="gap" min="0" max="8000" step="100"></div>
+  <div class="ctl"><label>Canon passes — how many times it trickles round · <span class="val" id="vRounds"></span></label>
+    <input type="range" id="rounds" min="1" max="5" step="1"></div>
+  <div class="ctl"><label>Finale hold — how long the ending note rings · <span class="val" id="vUni"></span></label>
+    <input type="range" id="uni" min="1" max="6" step="0.5"></div>
+  <div class="ctl"><label>Finale bloom — ending ripples out from the tapped vessel · <span class="val" id="vUsp"></span></label>
+    <input type="range" id="usp" min="0" max="600" step="20"></div>
+  <div class="pstat">
+    <span class="phase" id="sPhase">waiting</span> · <b id="sPat">tap a vessel to start</b>
+    <div class="pbar"><i id="sBar"></i></div>
+    Structure — <b id="sStruct">—</b>
   </div>
+</aside>
 
-  <div class="controls">
-    <div class="ctl"><label>Grid size · <span class="val" id="vN"></span></label>
-      <input type="range" id="nn" min="2" max="10" step="1"></div>
-    <div class="ctl"><label>Hop delay — wave speed between neighbours · <span class="val" id="vHop"></span></label>
-      <input type="range" id="hop" min="100" max="2000" step="50"></div>
-    <div class="ctl"><label>Silence between loops · <span class="val" id="vGap"></span></label>
-      <input type="range" id="gap" min="0" max="8000" step="100"></div>
-    <div class="ctl"><label>Canon passes — how many times it trickles round · <span class="val" id="vRounds"></span></label>
-      <input type="range" id="rounds" min="1" max="5" step="1"></div>
-    <div class="ctl"><label>Finale hold — how long the ending note rings · <span class="val" id="vUni"></span></label>
-      <input type="range" id="uni" min="1" max="6" step="0.5"></div>
-    <div class="ctl"><label>Finale bloom — ending ripples out from the tapped vessel · <span class="val" id="vUsp"></span></label>
-      <input type="range" id="usp" min="0" max="600" step="20"></div>
-  </div>
-
-  <div class="status">
-    <span class="phase" id="sPhase">waiting</span> &nbsp;·&nbsp; <b id="sPat">tap a vessel to start</b>
-    <div class="bar"><i id="sBar"></i></div>
-    <div>Structure — <b id="sStruct">—</b></div>
+<div class="modal" id="modal">
+  <div class="card">
+    <button class="iconbtn close" id="modalClose" title="Close">✕</button>
+    <h2>Ceramic Swarm</h2>
+    <p>A composed piece that unfolds from a single tap. Tap a vessel for a short rhythm, or hold one down for a longer note. It travels across the field vessel by vessel, then the whole field answers together and rings away. No conductor; each vessel works out its part from the rules it follows.</p>
+    <p>A green ring means a vessel is ready to tap, red means it is playing. Open <b>Controls</b> to change the grid size and the timing of the piece.</p>
+    <div class="legend">Tap a vessel to begin.</div>
   </div>
 </div>
 
+<script src="../shell.js"></script>
 <script>
 // ---------- constants (mirror the firmware) ----------
 let N = 36;

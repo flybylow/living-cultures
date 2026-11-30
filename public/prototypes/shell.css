@@ -44,3 +44,14 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .legend{font-size:13px;color:var(--dim);line-height:1.9;border-top:1px solid var(--line);padding-top:14px}
 .legend b{color:var(--ink)}
 .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px}
+
+/* segmented toggles (used by some sketches, e.g. mushroom mesh) */
+.seg{display:flex;gap:6px}
+.seg button{flex:1;background:rgba(26,29,35,.6);border:1px solid var(--line);color:var(--dim);
+  border-radius:8px;padding:7px 8px;font-size:12px;cursor:pointer}
+.seg button:hover{border-color:#3a3f4b}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#1a1200;border-color:var(--accent)}
+/* live log overlay (bottom-right), monospace */
+.log{position:fixed;right:16px;bottom:16px;z-index:5;white-space:pre;text-align:right;pointer-events:none;
+  font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;line-height:1.5;color:var(--dim);
+  background:rgba(12,14,17,.4);backdrop-filter:blur(4px);padding:8px 10px;border-radius:8px;max-width:52vw}
