@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New Sketch — simulator</title>
+<link rel="stylesheet" href="../shell.css">
+</head>
+<body>
+<!-- Stage: a full-screen canvas for a sim, OR <div class="stage">…</div> for a DOM grid -->
+<canvas id="c"></canvas>
+
+<div class="hdr">
+  <h1>New Sketch</h1>
+  <button class="iconbtn" id="infoBtn" title="About this sketch">i</button>
+</div>
+
+<div class="bar">
+  <button class="primary" id="audioBtn">🔊 Sound on</button>
+  <button id="toggle">Pause</button>
+  <button id="reset">Reset</button>
+  <button id="ctrlBtn">Controls</button>
+  <!-- zoom: canvas sketches only; delete for DOM-grid sketches -->
+  <span class="zoom">zoom <button id="zout">−</button><b id="vZoom">1.0×</b><button id="zin">+</button></span>
+</div>
+
+<aside class="panel" id="panel">
+  <button class="iconbtn close" id="panelClose" title="Close">✕</button>
+  <h2>Rules</h2>
+  <!-- TODO: your sliders, one .ctl per parameter -->
+  <div class="ctl"><label>Example · <span class="val" id="vExample"></span></label>
+    <input type="range" id="example" min="0" max="100" step="1"></div>
+  <div class="pstat">a status line</div>
+</aside>
+
+<div class="modal" id="modal">
+  <div class="card">
+    <button class="iconbtn close" id="modalClose" title="Close">✕</button>
+    <h2>New Sketch</h2>
+    <p>TODO: what it is, and how to read and use it.</p>
+    <div class="legend"><span class="sw" style="background:#e0a96d"></span><b>Colour</b> — what it means</div>
+  </div>
+</div>
+
+<script src="../shell.js"></script>   <!-- wires info button + controls panel + Esc -->
+<script>
+// ===== your sketch goes here =====
+// Pause/Reset: wire #toggle and #reset to your loop.
+//
+// Sound (same pattern as every sketch — build your own audio graph in audioInit):
+//   let actx=null, muted=false;
+//   function audioInit(){ actx=new (window.AudioContext||window.webkitAudioContext)(); /* …graph… */ return actx; }
+//   function ensureAudio(){ if(!actx) audioInit(); if(actx&&actx.state==="suspended") actx.resume(); }
+//   function setMuted(m){ muted=m; document.getElementById("audioBtn").textContent=m?"🔊 Sound on":"🔇 Sound off"; }
+//   document.getElementById("audioBtn").onclick=()=>{ if(!actx) audioInit(); setMuted(!muted); };
+//   setMuted(false);            // sound on by default; audio starts on first interaction
+//
+// Zoom/pan (canvas sketches): keep a ZOOM var + cam{x,y}; wire #zin/#zout/#vZoom and drag on #c.
+</script>
+</body>
+</html>
