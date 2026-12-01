@@ -16,6 +16,14 @@ function getLanHosts(): string[] {
 
 const nextConfig: NextConfig = {
   allowedDevOrigins: getLanHosts(),
+  async rewrites() {
+    // Serve a sketch from its bare folder URL (/prototypes/<name> or /<name>/).
+    // :name excludes dots so real files (shell.css, main.js, README.md) still serve directly.
+    return [
+      { source: "/prototypes/:name([^./]+)/", destination: "/prototypes/:name/index.html" },
+      { source: "/prototypes/:name([^./]+)", destination: "/prototypes/:name/index.html" },
+    ];
+  },
 };
 
 export default nextConfig;

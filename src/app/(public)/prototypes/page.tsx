@@ -16,24 +16,24 @@ type Prototype = {
 const prototypes: Prototype[] = [
   {
     name: "Mushroom Mesh",
-    href: "/prototypes/mushroom-mesh/index.html",
+    href: "/prototypes/mushroom-mesh/",
     image: "/images/mushrooms.png",
     text: "Nodes firing and passing signals to their neighbours.",
   },
   {
     name: "Ceramic Swarm",
-    href: "/prototypes/ceramic-swarm/index.html",
+    href: "/prototypes/ceramic-swarm/",
     image: "/images/swarm.png",
     text: "Tap a cell and the signal ripples across the field.",
   },
   {
     name: "Airport Teleport",
-    href: "/prototypes/airport-teleport/index.html",
+    href: "/prototypes/airport-teleport/",
     text: "Brussels departures painted by the live temperature of each destination.",
   },
   {
     name: "Ant Stigmergy",
-    href: "/prototypes/ant-stigmergy/index.html",
+    href: "/prototypes/ant-stigmergy/",
     image: "/images/ants.png",
     text: "Ants lay scent trails and the colony finds the path on its own.",
   },
