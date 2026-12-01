@@ -1,0 +1,13 @@
+# keep deploys small and private — Vercel installs deps and builds itself
+node_modules
+.next
+.git
+.vercel
+
+# private / heavy — never deploy
+data
+docs
+scripts
+*.bak
+.env*
+.DS_Store

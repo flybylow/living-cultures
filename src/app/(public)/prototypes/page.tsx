@@ -29,6 +29,7 @@ const prototypes: Prototype[] = [
   {
     name: "Airport Teleport",
     href: "/prototypes/airport-teleport/",
+    image: "/images/airport.png",
     text: "Brussels departures painted by the live temperature of each destination.",
   },
   {
