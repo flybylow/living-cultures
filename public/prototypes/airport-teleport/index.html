@@ -109,7 +109,7 @@ const DEST = [
 // --- state / params
 let W=0,H=0,DPR=1, ZOOM=1, cam={x:0,y:0};
 let COLS=8, BLEED=55, WARM=0, labelsOn=false;
-let cells=[], live=false, updated="";
+let cells=[], live=false, updated="", flightsLive=false;
 let dragging=false,lastX=0,lastY=0,downX=0,downY=0,moved=0;
 
 // --- deterministic seasonal fallback temperature (used offline / on fetch error)
@@ -125,6 +125,16 @@ function fallbackTemp(d){
 }
 function setFallback(){ for(const d of DEST) d.temp=fallbackTemp(d); live=false; updated=new Date().toLocaleTimeString(); status(); }
 
+async function fetchFlights(){      // real BRU departures via the server route (API key stays server-side)
+  try{
+    const r=await fetch("/api/flights"); const j=await r.json();
+    if(j && j.ok && Array.isArray(j.destinations) && j.destinations.length>6){
+      DEST.length=0;
+      for(const d of j.destinations) DEST.push({iata:d.iata, city:d.city, lat:d.lat, lon:d.lon});
+      flightsLive=true;
+    }
+  }catch(e){ /* keep the bundled sample */ }
+}
 async function fetchTemps(){
   document.getElementById("sMode").textContent="loading…";
   try{
@@ -143,7 +153,8 @@ async function fetchTemps(){
 }
 function status(){
   document.getElementById("sMode").textContent = live ? "live (open-meteo)" : "offline estimate";
-  document.getElementById("sUpd").textContent = updated ? ("updated "+updated) : "";
+  const fl = flightsLive ? "BRU departures (airlabs)" : "sample destinations";
+  document.getElementById("sUpd").textContent = (updated ? ("updated "+updated+" · ") : "") + fl;
 }
 
 // --- temperature -> colour (cold blue -> warm red), warmth shifts the scale
@@ -309,11 +320,14 @@ window.addEventListener("resize",resize);
 
 // init: render the fallback immediately so it is never blank, then fetch live temps
 cam={x:0,y:0};
-setFallback();
-resize(); cam={x:W/2,y:H/2};
-setMuted(false);
-draw();
-fetchTemps();
+(async ()=>{
+  await fetchFlights();          // swap in today's real departures if the API has a key; else bundled sample
+  setFallback();                 // seed temperatures immediately so it is never blank
+  resize(); cam={x:W/2,y:H/2};
+  setMuted(false);
+  draw();
+  fetchTemps();                  // live temps for whatever destinations we have
+})();
 </script>
 </body>
 </html>
