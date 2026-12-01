@@ -27,6 +27,11 @@ const prototypes: Prototype[] = [
     text: "Tap a cell and the signal ripples across the field.",
   },
   {
+    name: "Airport Teleport",
+    href: "/prototypes/airport-teleport/index.html",
+    text: "Brussels departures painted by the live temperature of each destination.",
+  },
+  {
     name: "Ant Stigmergy",
     href: "/prototypes/ant-stigmergy/index.html",
     image: "/images/ants.png",

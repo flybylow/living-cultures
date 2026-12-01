@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Airport Teleport — simulator</title>
+<link rel="stylesheet" href="../shell.css">
+<style>
+  .pbtn{background:#242832;color:#e8e6e1;border:1px solid #2a2e37;border-radius:9px;padding:8px 13px;
+    font-size:13px;cursor:pointer;width:100%;margin-top:6px}
+  .pbtn:hover{border-color:#3a3f4b}
+  .scale{height:12px;border-radius:4px;margin:8px 0 4px;
+    background:linear-gradient(90deg,#2b4a8a,#4a7fb5,#5fae9e,#9fc46b,#e0b45e,#e0772e,#c0392b)}
+  .scalerow{display:flex;justify-content:space-between;font-size:11px;color:#9aa0ab}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div class="hdr">
+  <a class="iconbtn" href="../" title="Back to prototypes">←</a>
+  <h1>Airport Teleport</h1>
+  <button class="iconbtn" id="infoBtn" title="About this sketch">i</button>
+</div>
+
+<div class="bar">
+  <button class="primary" id="audioBtn">🔊 Sound on</button>
+  <button id="reset">Reset view</button>
+  <button id="ctrlBtn">Controls</button>
+  <span class="zoom">zoom <button id="zout">−</button><b id="vZoom">1.0×</b><button id="zin">+</button></span>
+</div>
+
+<aside class="panel" id="panel">
+  <button class="iconbtn close" id="panelClose" title="Close">✕</button>
+  <h2>Painting</h2>
+  <div class="ctl"><label>Columns · <span class="val" id="vCols"></span></label>
+    <input type="range" id="cols" min="4" max="12" step="1"></div>
+  <div class="ctl"><label>Bleed — how far the washes spread · <span class="val" id="vBleed"></span></label>
+    <input type="range" id="bleed" min="0" max="100" step="1"></div>
+  <div class="ctl"><label>Warmth — shifts the colour scale · <span class="val" id="vWarm"></span></label>
+    <input type="range" id="warm" min="-10" max="10" step="1"></div>
+  <div class="ctl"><div class="seg" id="labels">
+    <button data-v="off" aria-pressed="true">labels off</button>
+    <button data-v="on" aria-pressed="false">labels on</button>
+  </div></div>
+  <div class="ctl"><button class="pbtn" id="refresh">Refresh temperatures</button></div>
+  <div class="pstat">
+    data: <b id="sMode">loading…</b><br>
+    <span id="sUpd"></span><br>
+    <span style="opacity:.8">tap a cell to hear its destination</span>
+  </div>
+</aside>
+
+<div class="modal" id="modal">
+  <div class="card">
+    <button class="iconbtn close" id="modalClose" title="Close">✕</button>
+    <h2>Airport Teleport</h2>
+    <p>A remake of an academy piece (the original is lost). Each cell is a city that Brussels Airport flies to. Its colour is that city's temperature right now, so the painting is a live weather map of everywhere you could teleport to from one runway — cold places blue, warm places red, laid out as overlapping watercolour washes on a Paul&nbsp;Klee grid.</p>
+    <p>Destinations are a bundled sample of real Brussels departures; temperatures are fetched live from open-meteo.com (no key). Offline, it falls back to a seasonal estimate so the painting always renders. Tap a cell to hear it; open <b>Controls</b> to reshape the grid, spread the washes, or shift the palette.</p>
+    <div class="scale"></div>
+    <div class="scalerow"><span>cold</span><span>warm</span></div>
+  </div>
+</div>
+
+<script src="../shell.js"></script>
+<script>
+/* Possible upgrade (not built): Brussels -> destinations is a transport network,
+   which maps to Nuria Gomez Blas's ant-colony-on-the-underground / membrane-computing
+   work. Later: flow agents along the real route network, or let each destination's
+   temperature diffuse into its grid neighbours (a field, echoing her transport work),
+   so the painting slowly mixes rather than sitting static. */
+
+const cv = document.getElementById("c");
+const ctx = cv.getContext("2d", { alpha:false });
+
+// --- Brussels Airport (BRU) departure sample. lat/lon ~city; good enough for temperature.
+//     Later this static list could be replaced by a live feed, e.g. airlabs.co (needs a key).
+const DEST = [
+  {iata:"LHR",city:"London",lat:51.47,lon:-0.45},{iata:"CDG",city:"Paris",lat:49.01,lon:2.55},
+  {iata:"AMS",city:"Amsterdam",lat:52.31,lon:4.76},{iata:"FRA",city:"Frankfurt",lat:50.04,lon:8.56},
+  {iata:"MUC",city:"Munich",lat:48.35,lon:11.79},{iata:"BER",city:"Berlin",lat:52.37,lon:13.50},
+  {iata:"ZRH",city:"Zurich",lat:47.46,lon:8.55},{iata:"GVA",city:"Geneva",lat:46.24,lon:6.11},
+  {iata:"VIE",city:"Vienna",lat:48.11,lon:16.57},{iata:"MAD",city:"Madrid",lat:40.47,lon:-3.56},
+  {iata:"BCN",city:"Barcelona",lat:41.30,lon:2.08},{iata:"LIS",city:"Lisbon",lat:38.77,lon:-9.13},
+  {iata:"FCO",city:"Rome",lat:41.80,lon:12.24},{iata:"MXP",city:"Milan",lat:45.63,lon:8.72},
+  {iata:"VCE",city:"Venice",lat:45.50,lon:12.35},{iata:"NAP",city:"Naples",lat:40.88,lon:14.29},
+  {iata:"NCE",city:"Nice",lat:43.66,lon:7.21},{iata:"CPH",city:"Copenhagen",lat:55.62,lon:12.65},
+  {iata:"ARN",city:"Stockholm",lat:59.65,lon:17.92},{iata:"OSL",city:"Oslo",lat:60.19,lon:11.10},
+  {iata:"HEL",city:"Helsinki",lat:60.32,lon:24.96},{iata:"DUB",city:"Dublin",lat:53.42,lon:-6.27},
+  {iata:"MAN",city:"Manchester",lat:53.35,lon:-2.27},{iata:"EDI",city:"Edinburgh",lat:55.95,lon:-3.37},
+  {iata:"WAW",city:"Warsaw",lat:52.17,lon:20.97},{iata:"PRG",city:"Prague",lat:50.10,lon:14.26},
+  {iata:"BUD",city:"Budapest",lat:47.44,lon:19.26},{iata:"OTP",city:"Bucharest",lat:44.57,lon:26.10},
+  {iata:"ATH",city:"Athens",lat:37.94,lon:23.94},{iata:"IST",city:"Istanbul",lat:41.26,lon:28.74},
+  {iata:"MLA",city:"Malta",lat:35.86,lon:14.48},{iata:"PMI",city:"Palma",lat:39.55,lon:2.73},
+  {iata:"AGP",city:"Malaga",lat:36.67,lon:-4.50},{iata:"FAO",city:"Faro",lat:37.01,lon:-7.97},
+  {iata:"JFK",city:"New York",lat:40.64,lon:-73.78},{iata:"YUL",city:"Montreal",lat:45.47,lon:-73.74},
+  {iata:"IAD",city:"Washington",lat:38.95,lon:-77.46},{iata:"GRU",city:"Sao Paulo",lat:-23.43,lon:-46.47},
+  {iata:"DXB",city:"Dubai",lat:25.25,lon:55.36},{iata:"DOH",city:"Doha",lat:25.27,lon:51.61},
+  {iata:"TLV",city:"Tel Aviv",lat:32.01,lon:34.89},{iata:"CAI",city:"Cairo",lat:30.11,lon:31.40},
+  {iata:"CMN",city:"Casablanca",lat:33.37,lon:-7.59},{iata:"RAK",city:"Marrakesh",lat:31.61,lon:-8.04},
+  {iata:"DKR",city:"Dakar",lat:14.67,lon:-17.49},{iata:"ABJ",city:"Abidjan",lat:5.26,lon:-3.93},
+  {iata:"ADD",city:"Addis Ababa",lat:8.98,lon:38.80},{iata:"NBO",city:"Nairobi",lat:-1.32,lon:36.93},
+  {iata:"KGL",city:"Kigali",lat:-1.97,lon:30.14},{iata:"EBB",city:"Entebbe",lat:0.04,lon:32.44},
+  {iata:"FIH",city:"Kinshasa",lat:-4.39,lon:15.44},{iata:"LAD",city:"Luanda",lat:-8.86,lon:13.23},
+  {iata:"JNB",city:"Johannesburg",lat:-26.13,lon:28.24},{iata:"BKK",city:"Bangkok",lat:13.69,lon:100.75},
+  {iata:"DEL",city:"Delhi",lat:28.56,lon:77.10},{iata:"PVG",city:"Shanghai",lat:31.14,lon:121.80}
+];
+
+// --- state / params
+let W=0,H=0,DPR=1, ZOOM=1, cam={x:0,y:0};
+let COLS=8, BLEED=55, WARM=0, labelsOn=false;
+let cells=[], live=false, updated="";
+let dragging=false,lastX=0,lastY=0,downX=0,downY=0,moved=0;
+
+// --- deterministic seasonal fallback temperature (used offline / on fetch error)
+function fallbackTemp(d){
+  const now=new Date();
+  const doy=Math.floor((now-new Date(now.getFullYear(),0,0))/86400000);
+  const seasonal=Math.cos((doy-15)/365*2*Math.PI);           // ~+1 at new year (NH winter)
+  const hemi=d.lat>=0?-1:1;
+  const base=30-0.52*Math.abs(d.lat);
+  const season=hemi*seasonal*(Math.abs(d.lat)/90)*26;
+  let h=Math.sin(d.lat*12.9898+d.lon*78.233)*43758.5453; h-=Math.floor(h);
+  return Math.round((base+season+(h-0.5)*6)*10)/10;
+}
+function setFallback(){ for(const d of DEST) d.temp=fallbackTemp(d); live=false; updated=new Date().toLocaleTimeString(); status(); }
+
+async function fetchTemps(){
+  document.getElementById("sMode").textContent="loading…";
+  try{
+    const lat=DEST.map(d=>d.lat).join(","), lon=DEST.map(d=>d.lon).join(",");
+    const url=`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m`;
+    const r=await fetch(url); if(!r.ok) throw new Error(r.status);
+    let j=await r.json(); if(!Array.isArray(j)) j=[j];
+    let ok=0;
+    for(let i=0;i<DEST.length;i++){
+      const t=j[i] && j[i].current && j[i].current.temperature_2m;
+      if(typeof t==="number"){ DEST[i].temp=t; ok++; } else { DEST[i].temp=fallbackTemp(DEST[i]); }
+    }
+    live=ok>DEST.length/2; updated=new Date().toLocaleTimeString();
+  }catch(e){ setFallback(); draw(); return; }
+  status(); draw();
+}
+function status(){
+  document.getElementById("sMode").textContent = live ? "live (open-meteo)" : "offline estimate";
+  document.getElementById("sUpd").textContent = updated ? ("updated "+updated) : "";
+}
+
+// --- temperature -> colour (cold blue -> warm red), warmth shifts the scale
+const STOPS=[[-10,43,74,138],[0,74,127,181],[8,95,174,158],[16,159,196,107],[22,224,180,94],[28,224,119,46],[36,192,57,43]];
+function colour(t){
+  const x=t-WARM;
+  if(x<=STOPS[0][0]) return STOPS[0].slice(1);
+  if(x>=STOPS[STOPS.length-1][0]) return STOPS[STOPS.length-1].slice(1);
+  for(let i=0;i<STOPS.length-1;i++){
+    const a=STOPS[i],b=STOPS[i+1];
+    if(x>=a[0]&&x<=b[0]){ const k=(x-a[0])/(b[0]-a[0]);
+      return [a[1]+(b[1]-a[1])*k, a[2]+(b[2]-a[2])*k, a[3]+(b[3]-a[3])*k]; }
+  }
+  return STOPS[STOPS.length-1].slice(1);
+}
+const rgba=(c,a)=>`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a})`;
+
+// --- layout: a grid that fills the viewport (minus chrome), each cell one destination
+function layout(){
+  const mTop=96,mBot=112,mSide=42;
+  const x0=mSide,y0=mTop, gw=Math.max(60,W-mSide*2), gh=Math.max(60,H-mTop-mBot);
+  const cols=COLS, rows=Math.ceil(DEST.length/cols);
+  const cw=gw/cols, ch=gh/rows;
+  cells=DEST.map((d,i)=>{
+    const c=i%cols, r=(i/cols)|0;
+    // deterministic jitter so redraws don't flicker
+    let h=Math.sin(i*127.1+d.lon*0.7)*43758.5453; h-=Math.floor(h);
+    let h2=Math.sin(i*311.7+d.lat*0.9)*24634.6345; h2-=Math.floor(h2);
+    return { d, x:x0+c*cw, y:y0+r*ch, w:cw, h:ch, jx:(h-0.5), jy:(h2-0.5) };
+  });
+}
+
+function draw(){
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  ctx.fillStyle="#0c0e11"; ctx.fillRect(0,0,W,H);
+  ctx.save();
+  ctx.translate(W/2,H/2); ctx.scale(ZOOM,ZOOM); ctx.translate(-cam.x,-cam.y);
+
+  // watercolour washes — a few translucent blobs per cell, larger than the cell so they bleed
+  const spread=0.55+BLEED/100*0.9;
+  for(const cell of cells){
+    if(cell.d.temp===undefined) continue;
+    const col=colour(cell.d.temp);
+    const cx=cell.x+cell.w/2, cy=cell.y+cell.h/2;
+    const base=Math.min(cell.w,cell.h)*spread;
+    for(let k=0;k<3;k++){
+      const rad=base*(0.75+0.3*k);
+      const ox=cell.jx*cell.w*0.35*(k+1)*0.5, oy=cell.jy*cell.h*0.35*(k+1)*0.5;
+      const g=ctx.createRadialGradient(cx+ox,cy+oy,rad*0.12,cx+ox,cy+oy,rad);
+      g.addColorStop(0,rgba(col,0.30)); g.addColorStop(0.7,rgba(col,0.14)); g.addColorStop(1,rgba(col,0));
+      ctx.fillStyle=g;
+      ctx.beginPath(); ctx.arc(cx+ox,cy+oy,rad,0,6.283); ctx.fill();
+    }
+  }
+
+  // Klee grid lines — thin, slightly irregular, drawn over the washes
+  ctx.strokeStyle="rgba(8,10,13,.5)"; ctx.lineWidth=1.1/ZOOM;
+  for(const cell of cells){
+    const jx=cell.jx*3, jy=cell.jy*3;
+    ctx.strokeRect(cell.x+jx*0.3, cell.y+jy*0.3, cell.w, cell.h);
+  }
+
+  if(labelsOn){
+    ctx.fillStyle="rgba(240,240,235,.62)"; ctx.textAlign="center"; ctx.textBaseline="middle";
+    for(const cell of cells){
+      if(cell.d.temp===undefined) continue;
+      const cx=cell.x+cell.w/2, cy=cell.y+cell.h/2;
+      ctx.font=`${Math.max(9,Math.min(13,cell.w*0.14))}px ui-sans-serif,system-ui,sans-serif`;
+      ctx.fillText(cell.d.city, cx, cy-6);
+      ctx.fillStyle="rgba(240,240,235,.9)";
+      ctx.font=`${Math.max(9,Math.min(15,cell.w*0.16))}px ui-sans-serif,system-ui,sans-serif`;
+      ctx.fillText(Math.round(cell.d.temp)+"°", cx, cy+10);
+      ctx.fillStyle="rgba(240,240,235,.62)";
+    }
+  }
+  ctx.restore();
+}
+
+// --- audio: calm, sparse. temperature -> pitch (cold low/dark, warm high/bright)
+let actx=null,master=null,muted=false,shimmerOn=false;
+const SCALE_HZ=[130.81,146.83,164.81,196.00,220.00,261.63,293.66,329.63,392.00,440.00,523.25,587.33,659.25,783.99,880.00];
+function audioInit(){
+  actx=new (window.AudioContext||window.webkitAudioContext)();
+  const comp=actx.createDynamicsCompressor(); comp.threshold.value=-18; comp.ratio.value=8; comp.connect(actx.destination);
+  master=actx.createGain(); master.gain.value=0.5; master.connect(comp);
+  return actx;
+}
+function ensureAudio(){ if(!actx) audioInit(); if(actx&&actx.state==="suspended") actx.resume(); if(!shimmerOn){ shimmerOn=true; shimmer(); } }
+function setMuted(m){ muted=m; document.getElementById("audioBtn").textContent=m?"🔊 Sound on":"🔇 Sound off"; }
+function temp2hz(t){
+  const n=Math.max(0,Math.min(1,(t-WARM+12)/50));           // -12..38 -> 0..1
+  return SCALE_HZ[Math.floor(n*(SCALE_HZ.length-1))];
+}
+function voice(hz,vol,dur,warmth){
+  if(muted||!actx) return;
+  const now=actx.currentTime, o=actx.createOscillator(), g=actx.createGain(), f=actx.createBiquadFilter();
+  o.type="triangle"; o.frequency.value=hz;
+  f.type="lowpass"; f.frequency.value=500+warmth*2600;       // warmer dest -> brighter tone
+  g.gain.setValueAtTime(0.0001,now);
+  g.gain.exponentialRampToValueAtTime(vol,now+0.05);
+  g.gain.exponentialRampToValueAtTime(0.0001,now+dur);
+  o.connect(f); f.connect(g); g.connect(master); o.start(now); o.stop(now+dur+0.05);
+}
+function playCell(cell){
+  if(cell.d.temp===undefined) return;
+  const w=Math.max(0,Math.min(1,(cell.d.temp-WARM+12)/50));
+  voice(temp2hz(cell.d.temp),0.16,1.1,w);
+}
+function shimmer(){                                           // sparse ambient wash, one soft voice at a time
+  if(actx && !muted && cells.length){
+    const c=cells[(Math.random()*cells.length)|0];
+    if(c.d.temp!==undefined){ const w=Math.max(0,Math.min(1,(c.d.temp-WARM+12)/50)); voice(temp2hz(c.d.temp),0.05,1.6,w); }
+  }
+  setTimeout(shimmer, 900+Math.random()*900);
+}
+
+// --- controls
+function bind(id,valId,get,set,fmt){
+  const e=document.getElementById(id),v=document.getElementById(valId);
+  e.value=get(); const show=()=>v.textContent=fmt(+e.value);
+  e.addEventListener("input",()=>{ set(+e.value); show(); layout(); draw(); }); show();
+}
+bind("cols","vCols",()=>COLS,x=>COLS=x,x=>x);
+bind("bleed","vBleed",()=>BLEED,x=>BLEED=x,x=>x);
+bind("warm","vWarm",()=>WARM,x=>WARM=x,x=>(x>0?"+":"")+x+"°");
+(function(){ const box=document.getElementById("labels");
+  box.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
+    box.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+    labelsOn=b.dataset.v==="on"; draw();
+  }));
+})();
+document.getElementById("refresh").onclick=()=>fetchTemps();
+document.getElementById("audioBtn").onclick=()=>{ if(!actx) audioInit(); ensureAudio(); setMuted(!muted); };
+document.getElementById("reset").onclick=()=>{ ZOOM=1; cam={x:W/2,y:H/2}; setZoom(1); draw(); };
+
+function setZoom(z){ ZOOM=Math.max(1,Math.min(4,z)); document.getElementById("vZoom").textContent=ZOOM.toFixed(1)+"×"; draw(); }
+document.getElementById("zin").onclick=()=>setZoom(ZOOM+0.5);
+document.getElementById("zout").onclick=()=>setZoom(ZOOM-0.5);
+
+cv.addEventListener("pointerdown",(ev)=>{ if(!muted) ensureAudio();
+  dragging=true; moved=0; lastX=downX=ev.clientX; lastY=downY=ev.clientY; cv.classList.add("drag"); cv.setPointerCapture(ev.pointerId); });
+cv.addEventListener("pointermove",(ev)=>{ if(!dragging) return;
+  cam.x-=(ev.clientX-lastX)/ZOOM; cam.y-=(ev.clientY-lastY)/ZOOM;
+  moved+=Math.abs(ev.clientX-lastX)+Math.abs(ev.clientY-lastY); lastX=ev.clientX; lastY=ev.clientY; draw(); });
+cv.addEventListener("pointerup",(ev)=>{ dragging=false; cv.classList.remove("drag");
+  if(moved<6){                                               // a tap, not a drag -> play the cell
+    const r=cv.getBoundingClientRect();
+    const sx=(ev.clientX-r.left)*(W/r.width), sy=(ev.clientY-r.top)*(H/r.height);
+    const wx=cam.x+(sx-W/2)/ZOOM, wy=cam.y+(sy-H/2)/ZOOM;
+    for(const cell of cells){ if(wx>=cell.x&&wx<=cell.x+cell.w&&wy>=cell.y&&wy<=cell.y+cell.h){ playCell(cell); break; } }
+  }});
+cv.addEventListener("pointercancel",()=>{ dragging=false; cv.classList.remove("drag"); });
+
+function resize(){
+  const cssW=window.innerWidth, cssH=window.innerHeight;
+  DPR=Math.min(2,window.devicePixelRatio||1);
+  cv.width=Math.round(cssW*DPR); cv.height=Math.round(cssH*DPR);
+  W=cssW; H=cssH;
+  if(!cam.x && !cam.y){ cam={x:W/2,y:H/2}; }
+  layout(); draw();
+}
+window.addEventListener("resize",resize);
+
+// init: render the fallback immediately so it is never blank, then fetch live temps
+cam={x:0,y:0};
+setFallback();
+resize(); cam={x:W/2,y:H/2};
+setMuted(false);
+draw();
+fetchTemps();
+</script>
+</body>
+</html>
