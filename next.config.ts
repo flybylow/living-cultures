@@ -15,6 +15,7 @@ function getLanHosts(): string[] {
 }
 
 const nextConfig: NextConfig = {
+  trailingSlash: true,   // keep /prototypes/<name>/ so sketches' relative ../shell.css resolve
   allowedDevOrigins: getLanHosts(),
   async rewrites() {
     // Serve a sketch from its bare folder URL (/prototypes/<name> or /<name>/).
