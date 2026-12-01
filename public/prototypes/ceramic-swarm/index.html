@@ -7,16 +7,16 @@
 <link rel="stylesheet" href="../shell.css">
 <style>
   .stagewrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:74px 24px 98px}
-  .stage{position:static;width:min(640px,82vmin);display:grid;justify-items:center;align-items:center;gap:14px 10px}
-  .node{width:100%;max-width:150px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;user-select:none;position:relative}
+  .stage{position:static;width:min(620px,80vmin);display:grid;justify-items:center;align-items:center;gap:8px}
+  .node{position:relative;width:100%;max-width:120px;display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none}
   .node svg{width:100%;max-width:108px;height:auto;aspect-ratio:1;display:block;transition:transform .05s}
   .node:active svg{transform:scale(.95)}
   .track{fill:none;stroke:#2a2e37;stroke-width:5}
   .prog{fill:none;stroke:#e0a96d;stroke-width:5;stroke-linecap:round;transform:rotate(-90deg);transform-origin:center;opacity:.45}
   .core{fill:#ffdca8}
-  .label{text-align:center;line-height:1.2}
-  .note{font-size:14px;font-weight:600}
-  .meta{font-size:10px;color:#9aa0ab;font-variant-numeric:tabular-nums}
+  .label{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-align:center;line-height:1.1;pointer-events:none;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+  .note{font-size:13px;font-weight:700;color:#eef1ee}
+  .meta{font-size:8.5px;color:#cfd6cf;font-variant-numeric:tabular-nums;opacity:.9}
   .rec{position:absolute;top:-4px;right:8px;background:#c0493f;color:#fff;font-size:9px;padding:2px 6px;border-radius:20px;opacity:0;transition:opacity .15s;font-weight:600}
   .rec.on{opacity:1}
   .phase{display:inline-block;min-width:74px;font-weight:600;color:#e0a96d}
