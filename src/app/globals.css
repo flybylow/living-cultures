@@ -18,8 +18,8 @@ nav a:hover { color: var(--ink); }
 h1, h2 { font-family: "Playfair Display", serif; font-weight: 700; margin: 0; }
 h1 { font-size: clamp(44px, 7vw, 88px); line-height: 1; margin: 14px 0 18px; }
 h2 { font-size: 30px; margin: 64px 0 20px; }
-.hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; }
-.hero img { width: 100%; aspect-ratio: 4/5; object-fit: cover; display: block; background: var(--panel); }
+.hero { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: center; min-height: 60vh; }
+.hero img { width: 100%; aspect-ratio: 1/1; object-fit: cover; display: block; background: var(--panel); }
 .line { font: 400 clamp(20px, 2.2vw, 26px)/1.4 "Playfair Display", serif; margin: 0 0 18px; }
 .tags { color: var(--dim); font-size: 14px; letter-spacing: .06em; }
 .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
@@ -32,7 +32,7 @@ h2 { font-size: 30px; margin: 64px 0 20px; }
 .card div { padding: 14px 16px 18px; }
 .card b { display: block; font-weight: 500; margin-bottom: 4px; }
 .card p { margin: 0; color: var(--dim); font-size: 14px; }
-footer { margin-top: 80px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--dim); font-size: 13px; }
+footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--dim); font-size: 13px; }
 @media (max-width: 800px) {
   .hero { grid-template-columns: 1fr; }
   .hero img { aspect-ratio: 4/3; }
