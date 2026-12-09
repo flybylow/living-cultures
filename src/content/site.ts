@@ -3,8 +3,9 @@
 export const site = {
   name: "Human Machine",
   artist: "Ward De Muynck",
+  role: "Multidisciplinary artist working with clay and code.",
   description:
-    "Ward De Muynck works where the oldest data container meets the newest: clay and the microchip.",
+    "Ceramics, electronics, sound and living cultures: the oldest data container, clay, meets the newest, the microchip.",
 };
 
 export type Project = {

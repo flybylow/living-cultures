@@ -38,3 +38,16 @@ footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line);
   .hero img { aspect-ratio: 4/3; }
   header.top { margin-bottom: 32px; }
 }
+
+.intro h1 { font-size: clamp(40px, 6vw, 72px); margin: 0 0 14px; }
+.intro .line { margin: 0 0 10px; color: var(--ink); }
+.intro .tags { max-width: 620px; margin: 0; }
+.pcard { display: grid; grid-template-columns: 180px 1fr; gap: 24px; align-items: center; max-width: 720px; margin-top: 14px;
+  padding: 14px; border: 1px solid var(--line); text-decoration: none; transition: border-color .2s, background .2s; }
+.pcard:hover { border-color: var(--accent); background: var(--panel); }
+.pcard img { width: 180px; height: 180px; object-fit: cover; display: block; }
+.pcard .tags { line-height: 1.4; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; }
+.pcard b { display: block; font: 700 30px/1.1 "Playfair Display", serif; margin: 6px 0 8px; }
+.pcard p { margin: 0 0 12px; color: var(--dim); font-size: 15px; line-height: 1.5; }
+.pcard .more { color: var(--accent); font-size: 13px; font-weight: 500; }
+@media (max-width: 600px) { .pcard { grid-template-columns: 96px 1fr; gap: 14px; } .pcard img { width: 96px; height: 96px; } .pcard b { font-size: 24px; } .pcard p { display: none; } }
