@@ -51,3 +51,8 @@ footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line);
 .pcard p { margin: 0 0 12px; color: var(--dim); font-size: 15px; line-height: 1.5; }
 .pcard .more { color: var(--accent); font-size: 13px; font-weight: 500; }
 @media (max-width: 600px) { .pcard { grid-template-columns: 96px 1fr; gap: 14px; } .pcard img { width: 96px; height: 96px; } .pcard b { font-size: 24px; } .pcard p { display: none; } }
+.foot-protos { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-bottom: 14px; }
+.foot-protos span { text-transform: uppercase; letter-spacing: .16em; font-size: 11px; color: var(--accent); align-self: center; }
+.foot-protos a { text-decoration: none; color: var(--dim); }
+.foot-protos a:hover { color: var(--ink); }
+.pcard .tags { display: block; }

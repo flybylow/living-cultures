@@ -1,4 +1,4 @@
-import { projects, prototypes, site } from "@/content/site";
+import { projects, site } from "@/content/site";
 
 export default function Home() {
   return (
@@ -9,7 +9,9 @@ export default function Home() {
         <p className="tags">{site.description}</p>
       </section>
 
-      <div className="kicker" style={{ marginTop: 56 }}>Current project</div>
+      <a className="kicker" href="/projects/" style={{ marginTop: 56, display: "inline-block", textDecoration: "none" }}>
+        Projects →
+      </a>
       {projects.map((p) => (
         <a key={p.slug} className="pcard" href={`/projects/${p.slug}/`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -23,15 +25,6 @@ export default function Home() {
         </a>
       ))}
 
-      <p id="prototypes" className="tags" style={{ marginTop: 40 }}>
-        Prototypes:{" "}
-        {prototypes.map((s, i) => (
-          <span key={s.slug}>
-            {i > 0 && " · "}
-            <a href={`/prototypes/${s.slug}/`}>{s.name}</a>
-          </span>
-        ))}
-      </p>
     </>
   );
 }

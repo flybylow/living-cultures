@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
-import { site } from "@/content/site";
+import { prototypes, site } from "@/content/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -29,7 +29,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </header>
           <main>{children}</main>
           <footer>
-            © {site.artist} · {site.name}
+            <div id="prototypes" className="foot-protos">
+              <span>Prototypes</span>
+              {prototypes.map((s) => (
+                <a key={s.slug} href={`/prototypes/${s.slug}/`}>{s.name}</a>
+              ))}
+            </div>
+            <div>© {site.artist} · {site.name}</div>
           </footer>
         </div>
       </body>
