@@ -1,28 +1,25 @@
 import type { NextConfig } from "next";
-import os from "os";
 
-/** LAN IPs so phone/tablet can load JS when using the Network URL in dev. */
-function getLanHosts(): string[] {
-  const hosts = new Set<string>();
-  for (const interfaces of Object.values(os.networkInterfaces())) {
-    for (const iface of interfaces ?? []) {
-      if (iface.family === "IPv4" && !iface.internal) {
-        hosts.add(iface.address);
-      }
-    }
-  }
-  return [...hosts];
-}
-
+/**
+ * humanmachine.art
+ * Next.js pages live in src/app. Exported, self-contained pages (the Wild Cultures board,
+ * the prototypes) are plain static files in public/ and are served from their folder URL.
+ */
 const nextConfig: NextConfig = {
-  trailingSlash: true,   // keep /prototypes/<name>/ so sketches' relative ../shell.css resolve
-  allowedDevOrigins: getLanHosts(),
-  async rewrites() {
-    // Serve a sketch from its bare folder URL (/prototypes/<name> or /<name>/).
-    // :name excludes dots so real files (shell.css, main.js, README.md) still serve directly.
+  trailingSlash: true,
+  async redirects() {
     return [
+      // short link for the EHIN jury; stays valid when the board becomes a regular project page
+      { source: "/ehin", destination: "/projects/wild-cultures/", permanent: false },
+      { source: "/wild-cultures", destination: "/projects/wild-cultures/", permanent: false },
+      { source: "/prototypes", destination: "/#prototypes", permanent: false },
+    ];
+  },
+  async rewrites() {
+    // serve a static page from its bare folder URL; :name excludes dots so real files still serve directly
+    return [
+      { source: "/projects/:name([^./]+)/", destination: "/projects/:name/index.html" },
       { source: "/prototypes/:name([^./]+)/", destination: "/prototypes/:name/index.html" },
-      { source: "/prototypes/:name([^./]+)", destination: "/prototypes/:name/index.html" },
     ];
   },
 };

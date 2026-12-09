@@ -1,55 +1,40 @@
-@import "tailwindcss";
+@font-face { font-family: "Playfair Display"; src: url(/projects/wild-cultures/footage/fonts/playfair-400.ttf); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Playfair Display"; src: url(/projects/wild-cultures/footage/fonts/playfair-700.ttf); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Inter"; src: url(/projects/wild-cultures/footage/fonts/inter-400.ttf); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Inter"; src: url(/projects/wild-cultures/footage/fonts/inter-500.ttf); font-weight: 500; font-display: swap; }
 
-:root {
-  --background: #f7f3ee;
-  --foreground: #2c2419;
-  --clay-50: #faf7f2;
-  --clay-100: #f1ebe2;
-  --clay-200: #e3d8c9;
-  --clay-300: #cdbba4;
-  --clay-400: #b39a7d;
-  --clay-500: #96795d;
-  --clay-600: #7a604a;
-  --clay-700: #624c3c;
-  --clay-800: #4f3d31;
-  --clay-900: #3f3128;
-  --font-arty: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-clay-50: var(--clay-50);
-  --color-clay-100: var(--clay-100);
-  --color-clay-200: var(--clay-200);
-  --color-clay-300: var(--clay-300);
-  --color-clay-400: var(--clay-400);
-  --color-clay-500: var(--clay-500);
-  --color-clay-600: var(--clay-600);
-  --color-clay-700: var(--clay-700);
-  --color-clay-800: var(--clay-800);
-  --color-clay-900: var(--clay-900);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-arty: var(--font-arty);
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
-}
-
-input,
-textarea,
-button,
-a {
-  touch-action: manipulation;
-}
-
-input,
-textarea,
-select,
-button {
-  font-size: 16px;
+:root { --bg: #0b0a09; --panel: #141210; --ink: #f2ebe3; --dim: #a89f94; --accent: #c67b4e; --line: #2a2622; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.55 Inter, system-ui, sans-serif; }
+a { color: inherit; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 28px 24px 64px; }
+header.top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 56px; }
+.brand { text-decoration: none; display: flex; flex-direction: column; line-height: 1.1; }
+.brand b { font: 700 24px/1.1 "Playfair Display", serif; }
+.brand span { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--dim); margin-top: 4px; }
+nav a { text-decoration: none; color: var(--dim); margin-left: 20px; font-size: 14px; font-weight: 500; }
+nav a:hover { color: var(--ink); }
+.kicker { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); }
+h1, h2 { font-family: "Playfair Display", serif; font-weight: 700; margin: 0; }
+h1 { font-size: clamp(44px, 7vw, 88px); line-height: 1; margin: 14px 0 18px; }
+h2 { font-size: 30px; margin: 64px 0 20px; }
+.hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; }
+.hero img { width: 100%; aspect-ratio: 4/5; object-fit: cover; display: block; background: var(--panel); }
+.line { font: 400 clamp(20px, 2.2vw, 26px)/1.4 "Playfair Display", serif; margin: 0 0 18px; }
+.tags { color: var(--dim); font-size: 14px; letter-spacing: .06em; }
+.btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.btn { text-decoration: none; padding: 12px 18px; border: 1px solid var(--line); font-size: 14px; font-weight: 500; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #140e0a; }
+.btn:hover { border-color: var(--ink); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+.card { text-decoration: none; background: var(--panel); display: block; }
+.card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+.card div { padding: 14px 16px 18px; }
+.card b { display: block; font-weight: 500; margin-bottom: 4px; }
+.card p { margin: 0; color: var(--dim); font-size: 14px; }
+footer { margin-top: 80px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--dim); font-size: 13px; }
+@media (max-width: 800px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero img { aspect-ratio: 4/3; }
+  header.top { margin-bottom: 32px; }
 }

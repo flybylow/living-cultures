@@ -1,32 +1,30 @@
-# Living Cultures
+# humanmachine.art
 
-A work in progress by Ward De Muynck / Human Machine.
+Site of Ward De Muynck / Human Machine. Every push to `main` deploys to humanmachine.art (Vercel);
+every other branch gets its own preview URL.
 
-An installation of ceramic vessels, each carrying a small microcontroller. The
-vessels do not move. They respond through light and sound, so a field of them
-behaves as one system with no central control.
+## What lives where
 
-This repository holds the public site and a set of small, interactive
-prototypes that explore how such a field might behave.
+| URL | Source | How it changes |
+| --- | --- | --- |
+| `/` and `/projects/` | `src/app/`, copy in `src/content/site.ts` | edit the text in `site.ts` |
+| `/projects/wild-cultures/` | `public/projects/wild-cultures/` (exported, don't edit by hand) | `python3 tools/publish_board.py` |
+| `/ehin`, `/wild-cultures` | redirects in `next.config.ts` | — |
+| `/prototypes/<name>/` | static sketches in `public/prototypes/` (see its README) | edit the sketch |
 
-## Prototypes
+The video editor (HyperFrames Studio, raw footage, renders) stays local in `~/dev/videoEdits`.
+Only finished exports come into this repo.
 
-- **Mushroom Mesh** — nodes firing and passing signals to their neighbours.
-- **Ceramic Swarm** — tap a cell and the signal ripples across the field.
+## Update the board or its videos
 
-Both run in the browser as self-contained pages under `public/prototypes/`.
+1. Edit texts in Studio, or re-render a video and copy it into `footage/board/` as before.
+2. `python3 tools/publish_board.py` (runs export_web.py, copies only the files the board uses,
+   makes web-sized videos if ffmpeg is installed, takes the newest PDF from `renders/`).
+3. Check locally with `npm run dev`, then `python3 tools/publish_board.py --push`.
 
-## Development
+## Develop
 
 ```bash
 npm install
 npm run dev
 ```
-
-Then open http://localhost:3000
-
-Built with Next.js.
-
----
-
-© Ward De Muynck — Human Machine. All rights reserved.

@@ -1,50 +1,38 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import { projectOneLine } from "@/content/public-copy";
+import Link from "next/link";
+import { site } from "@/content/site";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-const description = projectOneLine;
-
 export const metadata: Metadata = {
-  title: {
-    default: "Living Container",
-    template: "%s · Living Container",
-  },
-  description,
-  openGraph: {
-    title: "Living Container",
-    description,
-    type: "website",
-  },
-  appleWebApp: {
-    capable: true,
-    title: "Grog",
-  },
+  metadataBase: new URL("https://humanmachine.art"),
+  title: { default: `${site.name} · ${site.artist}`, template: `%s · ${site.name}` },
+  description: site.description,
+  openGraph: { title: `${site.name} · ${site.artist}`, description: site.description, type: "website" },
 };
 
-export const viewport: Viewport = {
-  width: "device-width",
-  initialScale: 1,
-  themeColor: "#f7f3ee",
-};
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#0b0a09" };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full bg-background text-foreground">{children}</body>
+    <html lang="en">
+      <body>
+        <div className="wrap">
+          <header className="top">
+            <Link href="/" className="brand">
+              <b>{site.artist}</b>
+              <span>{site.name}</span>
+            </Link>
+            <nav aria-label="Primary">
+              <Link href="/projects/">Projects</Link>
+              <Link href="/#prototypes">Prototypes</Link>
+            </nav>
+          </header>
+          <main>{children}</main>
+          <footer>
+            © {site.artist} · {site.name}
+          </footer>
+        </div>
+      </body>
     </html>
   );
 }
