@@ -312,6 +312,130 @@
 .tl .row span { color:#a89f93; }
 .plan .thumbs { position:absolute; left:96px; top:690px; width:700px; height:270px; display:grid; grid-template-columns:1.6fr 1fr 1fr; gap:12px; }
 
+.ctrl { margin-top:18px; background:#1d1a17; border-left:3px solid #a89f93; padding:16px 20px; display:flex; gap:20px; align-items:baseline; }
+.ctrl b { font-size:14px; letter-spacing:0.2em; text-transform:uppercase; color:#c67b4e; font-weight:500; white-space:nowrap; }
+.ctrl span { font-size:18px; line-height:1.45; color:#d9d0c5; }
+    #root .pg { position:absolute; inset:0; overflow:hidden; background:#141210; }
+  
+.steps { display:grid; gap:14px; height:100%; }
+.steps .stage { background:#1d1a17; padding:24px 24px 26px; border-top:3px solid #c67b4e; display:flex; flex-direction:column; }
+.steps .stage .n { font-size:15px; letter-spacing:0.2em; color:#c67b4e; margin-bottom:10px; }
+.steps .stage h3 { font-family:'Playfair Display',serif; font-size:30px; color:#f2ebe3; margin-bottom:10px; }
+.steps .stage p { font-size:18px; line-height:1.45; color:#a89f93; }
+.steps .stage .wk { margin-top:auto; padding-top:14px; font-size:15px; letter-spacing:0.16em; text-transform:uppercase; color:#f2ebe3; }
+.flowcell { position:relative; }
+
+:host{display:block}
+
+@media (max-width: 900px) {
+  #root { width:100% !important; height:auto !important; position:relative !important; }
+  .pg { position:relative !important; inset:auto !important; height:auto !important; overflow:visible !important; padding:36px 22px 28px; }
+  .glow { display:none; }
+  .copy, .grid, .stages, .tl, .thumbs, .foot, .cover .bg { position:static !important; width:auto !important; left:auto; right:auto; top:auto; bottom:auto; }
+  .copy { display:flex; }
+  .kicker { font-size:13px; } .rule { width:56px; margin-bottom:16px; }
+  .head { font-size:34px !important; } .cover .head { font-size:52px !important; }
+  .sub, .pt { font-size:17px; } .body { font-size:15px; } .cover .line { font-size:22px; margin-top:24px; }
+  .cover .sub { font-size:13px; }
+  .pill { font-size:12px; margin-top:18px; } .credit { font-size:12px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr !important; grid-template-rows:none !important; gap:8px; margin-top:24px; }
+  .grid .cell { aspect-ratio:4/3; grid-row:auto !important; grid-column:auto !important; }
+  .grid .cell:only-child { grid-column:span 2 !important; aspect-ratio:16/10; }
+  .cover .bg { height:62vw; margin:-36px -22px 28px; position:relative !important; }
+  .stages { display:grid; grid-template-columns:1fr !important; gap:10px; margin-top:24px; }
+  .tl { margin-top:24px; } .tl .row, .tl.big .row { grid-template-columns:100px 1fr !important; font-size:15px !important; padding:10px 0 !important; }
+  .thumbs { display:grid; height:auto !important; margin-top:20px; } .thumbs .cell { aspect-ratio:4/3; }
+  .foot { margin-top:26px; font-size:10px; display:flex; justify-content:space-between; gap:10px; }
+  .todo { font-size:13px; padding:12px; }
+}
+</style><div id="root">
+    <div id="p04-stage" class="clip pg" data-start="0" data-duration="4.0" data-track-index="0"><div class="glow"></div><div class="copy"><div class="kicker"><b>02</b>The installation</div><div class="rule"></div><h2 class="head" data-var-text="p04_head">A floor that keeps a record.</h2><p class="sub" data-var-text="p04_sub">Wild clay is cast into vessels and a culture is introduced. While it lives, a sensor in each vessel measures its breathing: CO₂, temperature and humidity. The printer turns that record into glaze lines on fresh tiles. Once fired, each tile is a permanent page of one culture’s life, and the floor grows with every vessel.</p><span class="pill open">During the residency</span></div><div class="grid" style="left:auto; right:96px; top:96px; bottom:auto; width:860px; height:860px; grid-template-columns:1fr;"><div class="cell"><img src="footage/board/install-rig.jpg" alt="" style="object-position:55% 46%;"></div></div><div class="foot"><span>Wild Cultures · EHIN 2026 · Kersnikova, Ljubljana</span><span>02 / 10</span></div></div>
+  </div></template></lc-page>
+<lc-page><template><style>
+@font-face { font-family:'Playfair Display'; src:url(footage/fonts/playfair-400.ttf); font-weight:400; }
+@font-face { font-family:'Playfair Display'; src:url(footage/fonts/playfair-700.ttf); font-weight:700; }
+@font-face { font-family:'Inter'; src:url(footage/fonts/inter-400.ttf); font-weight:400; }
+@font-face { font-family:'Inter'; src:url(footage/fonts/inter-500.ttf); font-weight:500; }
+* { box-sizing:border-box; margin:0; padding:0; }
+#root { width:1920px; height:1080px; position:relative; overflow:hidden; background:#141210; color:#f2ebe3; font-family:Inter,sans-serif; }
+.pg { position:absolute; inset:0; }
+.stepgrid { position:absolute; left:96px; right:96px; top:96px; display:grid; grid-template-columns:repeat(5,1fr); gap:16px; }
+.stepgrid .cell { position:relative; display:flex; flex-direction:column; }
+.stepgrid img { width:100%; height:784px; object-fit:cover; display:block; background:#1d1a17; cursor:zoom-in; }
+.tag { margin-top:18px; font-size:15px; font-weight:500; letter-spacing:.18em; text-transform:uppercase; color:#f2ebe3; }
+.tag b { color:#c67b4e; font-weight:500; margin-right:12px; }
+.foot { position:absolute; left:96px; right:96px; bottom:44px; display:flex; justify-content:space-between; font-size:14px; letter-spacing:.18em; text-transform:uppercase; color:#6f675e; }
+@media (max-width: 900px) {
+  #root { width:100% !important; height:auto !important; position:relative !important; }
+  .pg { position:relative !important; inset:auto !important; padding:28px 16px 24px; }
+  .stepgrid { position:static; grid-template-columns:1fr 1fr; gap:10px; }
+  .stepgrid img { height:auto; aspect-ratio:3/5; }
+  .tag { margin-top:8px; font-size:11px; letter-spacing:.14em; }
+  .foot { position:static; margin-top:24px; font-size:10px; gap:10px; }
+}
+</style><div id="root">
+    <div id="p04b-stage" class="clip pg"><div class="stepgrid"><figure class="cell"><img src="footage/board/co2-clay-soil-cups.jpg" alt="" style="object-position:40% 55%"><figcaption class="tag cap"><b>01</b>Seed</figcaption></figure><figure class="cell"><img src="footage/board/step-pot.jpg" alt="" style="object-position:50% 50%"><figcaption class="tag cap"><b>02</b>Alive in the vessel</figcaption></figure><figure class="cell"><img src="footage/board/co2-sensor.jpg" alt="" style="object-position:22% 42%"><figcaption class="tag cap"><b>03</b>Sense and store</figcaption></figure><figure class="cell"><img src="footage/board/install-syringe.jpg" alt="" style="object-position:50% 30%"><figcaption class="tag cap"><b>04</b>Print</figcaption></figure><figure class="cell"><img src="footage/board/step-vessels.jpg" alt="" style="object-fit:contain; object-position:50% 0%; background:transparent"><figcaption class="tag cap"><b>05</b>The record</figcaption></figure></div><div class="foot"><span>Wild Cultures · EHIN 2026 · Kersnikova, Ljubljana</span><span>03 / 10</span></div></div>
+  </div></template></lc-page>
+
+<lc-page><template><style>
+    
+@font-face { font-family:'Playfair Display'; src:url(footage/fonts/playfair-400.ttf); font-weight:400; }
+@font-face { font-family:'Playfair Display'; src:url(footage/fonts/playfair-700.ttf); font-weight:700; }
+@font-face { font-family:'Inter'; src:url(footage/fonts/inter-400.ttf); font-weight:400; }
+@font-face { font-family:'Inter'; src:url(footage/fonts/inter-500.ttf); font-weight:500; }
+@page { size:1920px 1080px; margin:0; }
+* { box-sizing:border-box; margin:0; padding:0; }
+
+#root { width:1920px; height:1080px; position:relative; overflow:hidden; background:#141210; color:#f2ebe3;
+  font-family:Inter,sans-serif;  }
+
+.glow { position:absolute; inset:0; background:radial-gradient(900px 700px at 78% 40%, rgba(198,123,78,0.10), rgba(20,18,16,0) 70%); }
+.copy { position:absolute; left:96px; top:110px; width:620px; display:flex; flex-direction:column; }
+.rule { width:96px; height:2px; background:#c67b4e; margin-bottom:26px; }
+.kicker { font-size:22px; letter-spacing:0.22em; text-transform:uppercase; color:#c67b4e; margin-bottom:20px; }
+.kicker b { font-weight:500; color:#f2ebe3; margin-right:14px; }
+.head { font-family:'Playfair Display',serif; font-weight:700; font-size:64px; line-height:1.08; letter-spacing:-0.02em; }
+.sub { margin-top:28px; font-size:26px; line-height:1.45; color:#f2ebe3; }
+.body { margin-top:22px; font-size:22px; line-height:1.5; color:#a89f93; }
+.pill { display:inline-block; margin-top:34px; padding:9px 20px; border-radius:40px; font-size:18px; letter-spacing:0.14em;
+  text-transform:uppercase; align-self:flex-start; }
+.pill.solid { background:#c67b4e; color:#141210; }
+.pill.half { background:rgba(198,123,78,0.25); color:#f2ebe3; border:1.5px solid #c67b4e; }
+.pill.open { border:1.5px dashed #c67b4e; color:#c67b4e; }
+.foot { position:absolute; left:96px; right:96px; bottom:44px; display:flex; justify-content:space-between;
+  font-size:16px; letter-spacing:0.16em; text-transform:uppercase; color:#6f675e; }
+.grid { position:absolute; left:780px; top:80px; right:80px; bottom:110px; display:grid; gap:14px; }
+.cell { position:relative; overflow:hidden; background:#1d1a17; border-radius:2px; }
+.cell img, .cell video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.todo { border:2px dashed #5a524a; background:transparent; display:flex; align-items:center; justify-content:center;
+  text-align:center; padding:24px; color:#a89f93; font-size:20px; line-height:1.4; }
+.todo span { color:#c67b4e; display:block; font-size:15px; letter-spacing:0.2em; text-transform:uppercase; margin-bottom:8px; }
+/* cover */
+.cover .bg { position:absolute; right:0; top:0; bottom:0; width:52%; }
+.cover .bg img { width:100%; height:100%; object-fit:cover; }
+.cover .copy { top:170px; width:780px; }
+.cover .head { font-size:132px; }
+.cover .sub { font-size:28px; letter-spacing:0.18em; text-transform:uppercase; color:#a89f93; }
+.cover .line { margin-top:56px; font-family:'Playfair Display',serif; font-size:36px; line-height:1.3; max-width:760px; }
+/* plan */
+.credit { margin-top:22px; font-size:16px; color:#6f675e; }
+.pt { margin-top:16px; font-size:22px; line-height:1.45; color:#f2ebe3; }
+.pt b { color:#c67b4e; font-weight:500; }
+.tl.big { top:150px; left:820px; }
+.tl.big .row { grid-template-columns:220px 1fr; padding:22px 0; font-size:30px; }
+.plan .copy { width:700px; }
+.plan .head { font-size:56px; }
+.stages { position:absolute; left:860px; right:80px; top:96px; display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+.stage { background:#1d1a17; padding:26px 26px 30px; border-top:3px solid #c67b4e; }
+.stage h3 { font-family:'Playfair Display',serif; font-size:34px; margin-bottom:12px; }
+.stage p { font-size:19px; line-height:1.45; color:#a89f93; }
+.tl { position:absolute; left:860px; right:80px; top:400px; }
+.tl h4, .plan .mapcap { font-size:16px; letter-spacing:0.2em; text-transform:uppercase; color:#c67b4e; margin-bottom:14px; }
+.tl .row { display:grid; grid-template-columns:150px 1fr; padding:9px 0; border-bottom:1px solid #2c2824; font-size:20px; }
+.tl .row b { font-weight:500; color:#f2ebe3; }
+.tl .row span { color:#a89f93; }
+.plan .thumbs { position:absolute; left:96px; top:690px; width:700px; height:270px; display:grid; grid-template-columns:1.6fr 1fr 1fr; gap:12px; }
+
 .cell .cap { position:absolute; left:10px; bottom:10px; font-size:13px; letter-spacing:0.12em; text-transform:uppercase; color:#f2ebe3; background:rgba(20,18,16,0.72); padding:5px 9px; pointer-events:none; }
     #root .pg { position:absolute; inset:0; overflow:hidden; background:#141210; }
   
@@ -339,7 +463,7 @@
   .todo { font-size:13px; padding:12px; }
 }
 </style><div id="root">
-    <div data-hf-id="hf-7hrg" id="p02-stage" class="clip pg" data-start="0" data-duration="4.0" data-track-index="0"><div data-hf-id="hf-2s7n" class="glow"></div><div data-hf-id="hf-bdx3" class="copy"><div data-hf-id="hf-6ouw" class="kicker"><b data-hf-id="hf-2ll3">02</b>Locations</div><div data-hf-id="hf-a46i" class="rule"></div><h2 data-hf-id="hf-028q" class="head" data-var-text="p02_head">Wild clay and cultures.</h2><p data-hf-id="hf-tx2t" class="sub" data-var-text="p02_sub">Mudflats, the farm in Oedelem, riverbanks. Every source carries its own microbes and minerals.</p><p data-hf-id="hf-pxzs" class="body" data-var-text="p02_body">Clay is dug, slaked (soaked until it falls apart) and mixed by hand, then kept wet as a living sample. In Ljubljana the source is the Ljubljana Marsh.</p><span data-hf-id="hf-ja7t" class="pill solid">Done · ongoing</span></div><div class="grid" style="grid-template-columns:1.9fr 1fr; grid-template-rows:1fr 1fr;"><div class="cell" style="grid-row:span 2; background:#201d1a;"><img src="footage/board/map-wild-clay-dark.jpg" alt="" style="object-fit:contain; object-position:50% 85%;"><div class="maplegend" style="position:absolute; left:14px; top:14px; background:rgba(20,18,16,0.88); padding:14px 16px; font-size:15px; line-height:1.55; color:#e9e1d6; pointer-events:none; max-width:330px;"><div style="font-size:12px; letter-spacing:0.18em; text-transform:uppercase; color:#c67b4e; margin-bottom:6px;">Wild clay around Ljubljana</div><div><span style="color:#c0432c">●</span> Clay sample, marsh and city edge</div><div><span style="color:#d18a2c">●</span> Clay sample, north of the city</div><div><span style="color:#cfd8ea">★</span> Kersnikova, the host</div><div><span style="color:#a9b8a8">- -</span> Ljubljana Marsh (schematic)</div><div style="font-size:13px; color:#a89f93; margin-top:6px;">Numbers: samples in the Slovenian clay catalogue (katalogglin.si). Click for the full map.</div></div><span class="cap">Ljubljana Marsh · clay map</span></div><div class="cell"><img src="footage/board/mudflat.jpg" alt=""><span class="cap">Mudflats, North Sea coast</span></div><div class="cell"><img src="footage/board/oedelem-garden.jpg" alt=""><span class="cap">Family farm, Oedelem</span></div></div><div data-hf-id="hf-mlgk" class="foot"><span data-hf-id="hf-80qc">Wild Cultures · EHIN 2026 · Kersnikova, Ljubljana</span><span data-hf-id="hf-s46m">02 / 10</span></div></div>
+    <div data-hf-id="hf-7hrg" id="p02-stage" class="clip pg" data-start="0" data-duration="4.0" data-track-index="0"><div data-hf-id="hf-2s7n" class="glow"></div><div data-hf-id="hf-bdx3" class="copy"><div data-hf-id="hf-6ouw" class="kicker"><b data-hf-id="hf-2ll3">04</b>Locations</div><div data-hf-id="hf-a46i" class="rule"></div><h2 data-hf-id="hf-028q" class="head" data-var-text="p02_head">Wild clay and cultures.</h2><p data-hf-id="hf-tx2t" class="sub" data-var-text="p02_sub">Mudflats, the farm in Oedelem, riverbanks. Every source carries its own microbes and minerals.</p><p data-hf-id="hf-pxzs" class="body" data-var-text="p02_body">Clay is dug, slaked (soaked until it falls apart) and mixed by hand, then kept wet as a living sample. In Ljubljana the source is the Ljubljana Marsh.</p><span data-hf-id="hf-ja7t" class="pill solid">Done · ongoing</span></div><div class="grid" style="grid-template-columns:1.9fr 1fr; grid-template-rows:1fr 1fr;"><div class="cell" style="grid-row:span 2; background:#201d1a;"><img src="footage/board/map-wild-clay-dark.jpg" alt="" style="object-fit:contain; object-position:50% 85%;"><div class="maplegend" style="position:absolute; left:14px; top:14px; background:rgba(20,18,16,0.88); padding:14px 16px; font-size:15px; line-height:1.55; color:#e9e1d6; pointer-events:none; max-width:330px;"><div style="font-size:12px; letter-spacing:0.18em; text-transform:uppercase; color:#c67b4e; margin-bottom:6px;">Wild clay around Ljubljana</div><div><span style="color:#c0432c">●</span> Clay sample, marsh and city edge</div><div><span style="color:#d18a2c">●</span> Clay sample, north of the city</div><div><span style="color:#cfd8ea">★</span> Kersnikova, the host</div><div><span style="color:#a9b8a8">- -</span> Ljubljana Marsh (schematic)</div><div style="font-size:13px; color:#a89f93; margin-top:6px;">Numbers: samples in the Slovenian clay catalogue (katalogglin.si). Click for the full map.</div></div><span class="cap">Ljubljana Marsh · clay map</span></div><div class="cell"><img src="footage/board/mudflat.jpg" alt=""><span class="cap">Mudflats, North Sea coast</span></div><div class="cell"><img src="footage/board/oedelem-garden.jpg" alt=""><span class="cap">Family farm, Oedelem</span></div></div><div data-hf-id="hf-mlgk" class="foot"><span data-hf-id="hf-80qc">Wild Cultures · EHIN 2026 · Kersnikova, Ljubljana</span><span data-hf-id="hf-s46m">04 / 10</span></div></div>
   </div></template></lc-page>
 <lc-page><template><style>
     
@@ -441,7 +565,7 @@
   .todo { font-size:13px; padding:12px; }
 }
 </style><div id="root">
-    <div id="p03-stage" class="clip pg" data-start="0" data-duration="4.0" data-track-index="0"><div class="glow"></div><div class="copy"><div class="kicker"><b>03</b>Capturing the cultures</div><div class="rule"></div><h2 class="head" data-var-text="p03_head">Capturing the life in the clay.</h2><p class="sub" data-var-text="p03_sub">The wild clay is the source of life, and soil is added to feed it. Five cultures side by side, and one sensor logs them all.</p><div class="cell" style="position:relative; width:100%; aspect-ratio:860/290; margin-top:18px;"><img src="footage/board/co2-five-boxes.jpg" alt=""><span class="cap">Five cultures side by side</span></div><p class="body" data-var-text="p03_body">The steamed clay and the control show what happens without that life. A CO₂ sensor (SCD41 on an ESP32, logged in our own Sensor Recorder) reads how much each culture breathes: the more life, the more breath.</p><div class="stat"><div><b>2,079</b><span>ppm CO₂ · mixed clay (with mould)</span></div><div class="vs">vs</div><div><b class="dim">984</b><span>ppm CO₂ · steamed clay</span></div><div class="vs" style="padding-bottom:4px;font-size:14px;line-height:1.4">one test, 3 Dec 2026<br>a first sign, not proof</div></div><span class="pill solid" style="margin-top:18px">Done</span></div><div class="grid" style="grid-template-columns:1.25fr 0.8fr 1.35fr; grid-template-rows:0.5fr 1fr;"><div class="flowcell" style="grid-column:span 3;"><div class="steps" style="grid-template-columns:repeat(4,1fr);"><div class="stage"><div class="n">01</div><h3>Shape</h3><p>The wild clay is shaped into a vessel.</p></div><div class="stage"><div class="n">02</div><h3>Feed</h3><p>Soil is added to feed the microbes.</p></div><div class="stage"><div class="n">03</div><h3>Five cultures</h3><p>Raw · steamed · control · clay mixed with soil · layered soil.</p></div><div class="stage"><div class="n">04</div><h3>Log</h3><p>A CO₂ sensor records how much each one breathes.</p></div></div></div><div class="cell"><img src="footage/board/co2-sensor.jpg" alt=""><span class="cap">CO₂ sensor (SCD41)</span></div><div class="cell"><img src="footage/board/co2-clay-soil-cups.jpg" alt=""><span class="cap">Clay mixed with soil</span></div><div class="cell"><img src="footage/board/co2-graph.jpg" alt=""><span class="cap">Sensor Recorder</span></div></div><div class="foot"><span>Wild Cultures · EHIN 2026 · Kersnikova, Ljubljana</span><span>03 / 10</span></div></div>
+    <div id="p03-stage" class="clip pg" data-start="0" data-duration="4.0" data-track-index="0"><div class="glow"></div><div class="copy"><div class="kicker"><b>05</b>Capturing the cultures</div><div class="rule"></div><h2 class="head" data-var-text="p03_head">Capturing the life in the clay.</h2><p class="sub" data-var-text="p03_sub">The wild clay is the source of life, and soil is added to feed it. Five cultures side by side, and one sensor logs them all.</p><div class="cell" style="position:relative; width:100%; aspect-ratio:860/290; margin-top:18px;"><img src="footage/board/co2-five-boxes.jpg" alt=""><span class="cap">Five cultures side by side</span></div><p class="body" data-var-text="p03_body">The steamed clay and the control show what happens without that life. A CO₂ sensor (SCD41 on an ESP32, logged in our own Sensor Recorder) reads how much each culture breathes: the more life, the more breath.</p><div class="stat"><div><b>2,079</b><span>ppm CO₂ · mixed clay (with mould)</span></div><div class="vs">vs</div><div><b class="dim">984</b><span>ppm CO₂ · steamed clay</span></div><div class="vs" style="padding-bottom:4px;font-size:14px;line-height:1.4">one test, 3 Dec 2026<br>a first sign, not proof</div></div><span class="pill solid" style="margin-top:18px">Done</span></div><div class="grid" style="grid-template-columns:1.25fr 0.8fr 1.35fr; grid-template-rows:0.5fr 1fr;"><div class="flowcell" style="grid-column:span 3;"><div class="steps" style="grid-template-columns:repeat(4,1fr);"><div class="stage"><div class="n">01</div><h3>Shape</h3><p>The wild clay is shaped into a vessel.</p></div><div class="stage"><div class="n">02</div><h3>Feed</h3><p>Soil is added to feed the microbes.</p></div><div class="stage"><div class="n">03</div><h3>Five cultures</h3><p>Raw · steamed · control · clay mixed with soil · layered soil.</p></div><div class="stage"><div class="n">04</div><h3>Log</h3><p>A CO₂ sensor records how much each one breathes.</p></div></div></div><div class="cell"><img src="footage/board/co2-sensor.jpg" alt=""><span class="cap">CO₂ sensor (SCD41)</span></div><div class="cell"><img src="footage/board/co2-clay-soil-cups.jpg" alt=""><span class="cap">Clay mixed with soil</span></div><div class="cell"><img src="footage/board/co2-graph.jpg" alt=""><span class="cap">Sensor Recorder</span></div></div><div class="foot"><span>Wild Cultures · EHIN 2026 · Kersnikova, Ljubljana</span><span>05 / 10</span></div></div>
   </div></template></lc-page>
 <lc-page><template><style>
     
@@ -561,7 +685,7 @@
   .todo { font-size:13px; padding:12px; }
 }
 </style><div id="root">
-    <div id="p09-stage" class="clip pg" data-start="0" data-duration="4.0" data-track-index="0"><div class="glow"></div><div class="lv-head"><div class="copy"><div class="kicker"><b>04</b>Life of a vessel</div><div class="rule"></div><h2 class="head" data-var-text="p09_head">The life of one vessel.</h2></div><p class="sub" data-var-text="p09_sub">A culture grows in the clay, is sensed in real time, then fired: the living record turns back into mineral.</p></div><div class="lv"><div></div><div class="st" style="--c:#8fa57c"><h3>Seeding</h3><span>Day 0</span></div><div class="st" style="--c:#d9a03b"><h3>Bloom</h3><span>Days 1–3</span></div><div class="st" style="--c:#b06c9b"><h3>Gradient &amp; succession</h3><span>Days 3–10</span></div><div class="st" style="--c:#a89584"><h3>Decline &amp; death</h3><span>Days 10–28</span></div><div class="st" style="--c:#d0503f"><h3>Firing</h3><span>The end</span></div><div class="rl">What happens</div><div class="c">Microbes from the wild clay and soil wake up in the moist clay; little activity.</div><div class="c">Fast feeders multiply; the culture breathes harder.</div><div class="c">Oxygen runs out at depth: air-breathers on top, iron- and sulphate-breathers inside; biofilms thicken.</div><div class="c">Food runs out; cells die and release minerals, feeding a last slow wave.</div><div class="c">The kiln fires the vessel (~1180 °C; for example at Center Rog, whose kilns go up to 1280 °C); all organic life is burned away.</div><div class="rl">Chemistry</div><div class="c">Oxygen saturated, pH neutral, nutrients intact.</div><div class="c">O₂ consumed, CO₂ builds up, acids lower the pH.</div><div class="c">Redox splits into zones; iron and manganese are used and moved.</div><div class="c">Proteins and metal residues settle into the clay body.</div><div class="c">Organics burn off at 300–400 °C; iron and manganese fuse into colour.</div><div class="rl">Sensor</div><div class="c">Temperature, humidity, O₂: the baseline.</div><div class="c">O₂ falling, CO₂ rising, pH.</div><div class="c">Redox (ORP), conductivity, electrode current.</div><div class="c">Falling CO₂ and activity; conductivity levels off.</div><div class="c">Logging ends; the archived series becomes the pattern.</div><div class="rl">Vessel output</div><div class="c">Near silent: slow pulse, dim light.</div><div class="c">Rising tempo, brighter and warmer light.</div><div class="c">Polyphony: layered voices, shifting colour fields.</div><div class="c">Thinning and slowing, fading to a drone.</div><div class="c">Silence: the record is now the object.</div><div class="rl">Visual state</div><div class="c">Raw damp clay, unchanged.</div><div class="c">Surface sheen; first biofilm.</div><div class="c">Clay discolours: iron browns, manganese purples.</div><div class="c">Settled stains; mineral ghosts in the body.</div><div class="c">Permanent fired record: the trace turned to mineral.</div></div><div class="mvl">Movements</div><div class="mv"><div class="living"><b>LIVING</b><span>real-time state → light + sound</span><svg viewBox="0 0 600 44" preserveAspectRatio="none"><polyline fill="none" stroke="#c67b4e" stroke-width="2" points="0,38 60,37 120,26 170,12 230,14 280,10 340,18 400,13 450,24 510,31 560,35 600,36"/></svg><span>sensor history → glaze pattern</span></div><div class="firing"><b>FIRING</b><span>the pattern frozen into the ceramic</span></div></div><div class="sn"><div class="box"><h4>Sensors · what the cultures give off</h4><div class="chips"><div class="chip" style="--c:#8fa57c"><i></i>Temp &amp; humidity<small>working now</small></div><div class="chip" style="--c:#d9a03b"><i></i>Oxygen (O₂)<small>planned with the lab</small></div><div class="chip" style="--c:#d9a03b"><i></i>CO₂<small>working now</small></div><div class="chip" style="--c:#a89584"><i></i>pH<small>planned with the lab</small></div><div class="chip" style="--c:#b06c9b"><i></i>Redox (ORP)<small>planned with the lab</small></div><div class="chip" style="--c:#c67b4e"><i></i>Conductivity<small>planned with the lab</small></div><div class="chip" style="--c:#b06c9b"><i></i>Electrode current<small>planned with the lab</small></div></div></div><div class="arr">→</div><div class="mcu"><img src="footage/board/co2-sensor.jpg" alt=""><span>ESP32</span></div><div class="arr">→</div><div class="out"><b>Light + sound</b><span>one microcontroller per vessel; it responds as its community changes</span></div></div><div class="foot"><span>Wild Cultures · EHIN 2026 · Kersnikova, Ljubljana</span><span>04 / 10</span></div></div>
+    <div id="p09-stage" class="clip pg" data-start="0" data-duration="4.0" data-track-index="0"><div class="glow"></div><div class="lv-head"><div class="copy"><div class="kicker"><b>06</b>Life of a vessel</div><div class="rule"></div><h2 class="head" data-var-text="p09_head">The life of one vessel.</h2></div><p class="sub" data-var-text="p09_sub">A culture grows in the clay, is sensed in real time, then fired: the living record turns back into mineral.</p></div><div class="lv"><div></div><div class="st" style="--c:#8fa57c"><h3>Seeding</h3><span>Day 0</span></div><div class="st" style="--c:#d9a03b"><h3>Bloom</h3><span>Days 1–3</span></div><div class="st" style="--c:#b06c9b"><h3>Gradient &amp; succession</h3><span>Days 3–10</span></div><div class="st" style="--c:#a89584"><h3>Decline &amp; death</h3><span>Days 10–28</span></div><div class="st" style="--c:#d0503f"><h3>Firing</h3><span>The end</span></div><div class="rl">What happens</div><div class="c">Microbes from the wild clay and soil wake up in the moist clay; little activity.</div><div class="c">Fast feeders multiply; the culture breathes harder.</div><div class="c">Oxygen runs out at depth: air-breathers on top, iron- and sulphate-breathers inside; biofilms thicken.</div><div class="c">Food runs out; cells die and release minerals, feeding a last slow wave.</div><div class="c">The kiln fires the vessel (~1180 °C; for example at Center Rog, whose kilns go up to 1280 °C); all organic life is burned away.</div><div class="rl">Chemistry</div><div class="c">Oxygen saturated, pH neutral, nutrients intact.</div><div class="c">O₂ consumed, CO₂ builds up, acids lower the pH.</div><div class="c">Redox splits into zones; iron and manganese are used and moved.</div><div class="c">Proteins and metal residues settle into the clay body.</div><div class="c">Organics burn off at 300–400 °C; iron and manganese fuse into colour.</div><div class="rl">Sensor</div><div class="c">Temperature, humidity, O₂: the baseline.</div><div class="c">O₂ falling, CO₂ rising, pH.</div><div class="c">Redox (ORP), conductivity, electrode current.</div><div class="c">Falling CO₂ and activity; conductivity levels off.</div><div class="c">Logging ends; the archived series becomes the pattern.</div><div class="rl">Vessel output</div><div class="c">Near silent: slow pulse, dim light.</div><div class="c">Rising tempo, brighter and warmer light.</div><div class="c">Polyphony: layered voices, shifting colour fields.</div><div class="c">Thinning and slowing, fading to a drone.</div><div class="c">Silence: the record is now the object.</div><div class="rl">Visual state</div><div class="c">Raw damp clay, unchanged.</div><div class="c">Surface sheen; first biofilm.</div><div class="c">Clay discolours: iron browns, manganese purples.</div><div class="c">Settled stains; mineral ghosts in the body.</div><div class="c">Permanent fired record: the trace turned to mineral.</div></div><div class="mvl">Movements</div><div class="mv"><div class="living"><b>LIVING</b><span>real-time state → light + sound</span><svg viewBox="0 0 600 44" preserveAspectRatio="none"><polyline fill="none" stroke="#c67b4e" stroke-width="2" points="0,38 60,37 120,26 170,12 230,14 280,10 340,18 400,13 450,24 510,31 560,35 600,36"/></svg><span>sensor history → glaze pattern</span></div><div class="firing"><b>FIRING</b><span>the pattern frozen into the ceramic</span></div></div><div class="sn"><div class="box"><h4>Sensors · what the cultures give off</h4><div class="chips"><div class="chip" style="--c:#8fa57c"><i></i>Temp &amp; humidity<small>working now</small></div><div class="chip" style="--c:#d9a03b"><i></i>Oxygen (O₂)<small>planned with the lab</small></div><div class="chip" style="--c:#d9a03b"><i></i>CO₂<small>working now</small></div><div class="chip" style="--c:#a89584"><i></i>pH<small>planned with the lab</small></div><div class="chip" style="--c:#b06c9b"><i></i>Redox (ORP)<small>planned with the lab</small></div><div class="chip" style="--c:#c67b4e"><i></i>Conductivity<small>planned with the lab</small></div><div class="chip" style="--c:#b06c9b"><i></i>Electrode current<small>planned with the lab</small></div></div></div><div class="arr">→</div><div class="mcu"><img src="footage/board/co2-sensor.jpg" alt=""><span>ESP32</span></div><div class="arr">→</div><div class="out"><b>Light + sound</b><span>one microcontroller per vessel; it responds as its community changes</span></div></div><div class="foot"><span>Wild Cultures · EHIN 2026 · Kersnikova, Ljubljana</span><span>06 / 10</span></div></div>
   </div></template></lc-page>
 <lc-page><template><style>
     
@@ -649,132 +773,8 @@
   .todo { font-size:13px; padding:12px; }
 }
 </style><div id="root">
-    <div data-hf-id="hf-pd4n" id="p05-stage" class="clip pg" data-start="0" data-duration="4.0" data-track-index="0"><div data-hf-id="hf-2s7n" class="glow"></div><div data-hf-id="hf-bdx3" class="copy"><div data-hf-id="hf-oovb" class="kicker"><b data-hf-id="hf-3e75">05</b>Writing back</div><div data-hf-id="hf-a46i" class="rule"></div><h2 data-hf-id="hf-eovu" class="head" data-var-text="p05_head">Full circle</h2><p data-hf-id="hf-c84z" class="sub" data-var-text="p05_sub">Clay has always kept the record of life. Now we try to write back into it.</p><p data-hf-id="hf-2c93" class="body" data-var-text="p05_body">While its cultures live, each vessel gathers data. That record is printed back onto tiles in glaze, and the fire fixes it. What the clay recorded returns to the clay.</p><span data-hf-id="hf-tevk" class="pill half">Done + in progress</span></div><div data-hf-id="hf-l9t5" class="grid" style="grid-template-columns:1fr 1fr 1fr; grid-template-rows:1fr 1fr;"><div data-hf-id="hf-27v4" class="cell"><img data-hf-id="hf-0rva" src="footage/board/ultimaker.jpg" alt=""><span class="cap">Old Ultimaker, reused</span></div><div data-hf-id="hf-ir6w" class="cell"><video src="footage/board/videos/glazing-printer.mp4" poster="footage/board/videos/glazing-printer.jpg" muted loop playsinline preload="metadata"></video><span class="cap">Glazing printer</span></div><div data-hf-id="hf-hk9t" class="cell"><img data-hf-id="hf-5yow" src="footage/board/plotter-lines.jpg" alt=""><span class="cap">First printed lines · test on paper, before glaze on clay</span></div><div data-hf-id="hf-hyku" class="cell"><img data-hf-id="hf-aa2p" src="footage/board/mould-mother.jpg" alt=""><span class="cap">Plaster mother mould</span></div><div data-hf-id="hf-grnr" class="cell"><img data-hf-id="hf-3x34" src="footage/board/cast-wet.jpg" alt=""><span class="cap">Slip-cast vessel</span></div><div data-hf-id="hf-h5ys" class="cell"><img data-hf-id="hf-a9jr" src="footage/board/vessels-green-line.jpg" alt="" style="object-position:58% 42%;"><span class="cap">The green line</span></div></div><div data-hf-id="hf-mlgk" class="foot"><span data-hf-id="hf-80qc">Wild Cultures · EHIN 2026 · Kersnikova, Ljubljana</span><span data-hf-id="hf-x6jc">05 / 10</span></div></div>
+    <div data-hf-id="hf-pd4n" id="p05-stage" class="clip pg" data-start="0" data-duration="4.0" data-track-index="0"><div data-hf-id="hf-2s7n" class="glow"></div><div data-hf-id="hf-bdx3" class="copy"><div data-hf-id="hf-oovb" class="kicker"><b data-hf-id="hf-3e75">07</b>Writing back</div><div data-hf-id="hf-a46i" class="rule"></div><h2 data-hf-id="hf-eovu" class="head" data-var-text="p05_head">Full circle</h2><p data-hf-id="hf-c84z" class="sub" data-var-text="p05_sub">Clay has always kept the record of life. Now we try to write back into it.</p><p data-hf-id="hf-2c93" class="body" data-var-text="p05_body">While its cultures live, each vessel gathers data. That record is printed back onto tiles in glaze, and the fire fixes it. What the clay recorded returns to the clay.</p><span data-hf-id="hf-tevk" class="pill half">Done + in progress</span></div><div data-hf-id="hf-l9t5" class="grid" style="grid-template-columns:1fr 1fr 1fr; grid-template-rows:1fr 1fr;"><div data-hf-id="hf-27v4" class="cell"><img data-hf-id="hf-0rva" src="footage/board/ultimaker.jpg" alt=""><span class="cap">Old Ultimaker, reused</span></div><div data-hf-id="hf-ir6w" class="cell"><video src="footage/board/videos/glazing-printer.mp4" poster="footage/board/videos/glazing-printer.jpg" muted loop playsinline preload="metadata"></video><span class="cap">Glazing printer</span></div><div data-hf-id="hf-hk9t" class="cell"><img data-hf-id="hf-5yow" src="footage/board/plotter-lines.jpg" alt=""><span class="cap">First printed lines · test on paper, before glaze on clay</span></div><div data-hf-id="hf-hyku" class="cell"><img data-hf-id="hf-aa2p" src="footage/board/mould-mother.jpg" alt=""><span class="cap">Plaster mother mould</span></div><div data-hf-id="hf-grnr" class="cell"><img data-hf-id="hf-3x34" src="footage/board/cast-wet.jpg" alt=""><span class="cap">Slip-cast vessel</span></div><div data-hf-id="hf-h5ys" class="cell"><img data-hf-id="hf-a9jr" src="footage/board/vessels-green-line.jpg" alt="" style="object-position:58% 42%;"><span class="cap">The green line</span></div></div><div data-hf-id="hf-mlgk" class="foot"><span data-hf-id="hf-80qc">Wild Cultures · EHIN 2026 · Kersnikova, Ljubljana</span><span data-hf-id="hf-x6jc">07 / 10</span></div></div>
   </div></template></lc-page>
-<lc-page><template><style>
-    
-@font-face { font-family:'Playfair Display'; src:url(footage/fonts/playfair-400.ttf); font-weight:400; }
-@font-face { font-family:'Playfair Display'; src:url(footage/fonts/playfair-700.ttf); font-weight:700; }
-@font-face { font-family:'Inter'; src:url(footage/fonts/inter-400.ttf); font-weight:400; }
-@font-face { font-family:'Inter'; src:url(footage/fonts/inter-500.ttf); font-weight:500; }
-@page { size:1920px 1080px; margin:0; }
-* { box-sizing:border-box; margin:0; padding:0; }
-
-#root { width:1920px; height:1080px; position:relative; overflow:hidden; background:#141210; color:#f2ebe3;
-  font-family:Inter,sans-serif;  }
-
-.glow { position:absolute; inset:0; background:radial-gradient(900px 700px at 78% 40%, rgba(198,123,78,0.10), rgba(20,18,16,0) 70%); }
-.copy { position:absolute; left:96px; top:110px; width:620px; display:flex; flex-direction:column; }
-.rule { width:96px; height:2px; background:#c67b4e; margin-bottom:26px; }
-.kicker { font-size:22px; letter-spacing:0.22em; text-transform:uppercase; color:#c67b4e; margin-bottom:20px; }
-.kicker b { font-weight:500; color:#f2ebe3; margin-right:14px; }
-.head { font-family:'Playfair Display',serif; font-weight:700; font-size:64px; line-height:1.08; letter-spacing:-0.02em; }
-.sub { margin-top:28px; font-size:26px; line-height:1.45; color:#f2ebe3; }
-.body { margin-top:22px; font-size:22px; line-height:1.5; color:#a89f93; }
-.pill { display:inline-block; margin-top:34px; padding:9px 20px; border-radius:40px; font-size:18px; letter-spacing:0.14em;
-  text-transform:uppercase; align-self:flex-start; }
-.pill.solid { background:#c67b4e; color:#141210; }
-.pill.half { background:rgba(198,123,78,0.25); color:#f2ebe3; border:1.5px solid #c67b4e; }
-.pill.open { border:1.5px dashed #c67b4e; color:#c67b4e; }
-.foot { position:absolute; left:96px; right:96px; bottom:44px; display:flex; justify-content:space-between;
-  font-size:16px; letter-spacing:0.16em; text-transform:uppercase; color:#6f675e; }
-.grid { position:absolute; left:780px; top:80px; right:80px; bottom:110px; display:grid; gap:14px; }
-.cell { position:relative; overflow:hidden; background:#1d1a17; border-radius:2px; }
-.cell img, .cell video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-.todo { border:2px dashed #5a524a; background:transparent; display:flex; align-items:center; justify-content:center;
-  text-align:center; padding:24px; color:#a89f93; font-size:20px; line-height:1.4; }
-.todo span { color:#c67b4e; display:block; font-size:15px; letter-spacing:0.2em; text-transform:uppercase; margin-bottom:8px; }
-/* cover */
-.cover .bg { position:absolute; right:0; top:0; bottom:0; width:52%; }
-.cover .bg img { width:100%; height:100%; object-fit:cover; }
-.cover .copy { top:170px; width:780px; }
-.cover .head { font-size:132px; }
-.cover .sub { font-size:28px; letter-spacing:0.18em; text-transform:uppercase; color:#a89f93; }
-.cover .line { margin-top:56px; font-family:'Playfair Display',serif; font-size:36px; line-height:1.3; max-width:760px; }
-/* plan */
-.credit { margin-top:22px; font-size:16px; color:#6f675e; }
-.pt { margin-top:16px; font-size:22px; line-height:1.45; color:#f2ebe3; }
-.pt b { color:#c67b4e; font-weight:500; }
-.tl.big { top:150px; left:820px; }
-.tl.big .row { grid-template-columns:220px 1fr; padding:22px 0; font-size:30px; }
-.plan .copy { width:700px; }
-.plan .head { font-size:56px; }
-.stages { position:absolute; left:860px; right:80px; top:96px; display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
-.stage { background:#1d1a17; padding:26px 26px 30px; border-top:3px solid #c67b4e; }
-.stage h3 { font-family:'Playfair Display',serif; font-size:34px; margin-bottom:12px; }
-.stage p { font-size:19px; line-height:1.45; color:#a89f93; }
-.tl { position:absolute; left:860px; right:80px; top:400px; }
-.tl h4, .plan .mapcap { font-size:16px; letter-spacing:0.2em; text-transform:uppercase; color:#c67b4e; margin-bottom:14px; }
-.tl .row { display:grid; grid-template-columns:150px 1fr; padding:9px 0; border-bottom:1px solid #2c2824; font-size:20px; }
-.tl .row b { font-weight:500; color:#f2ebe3; }
-.tl .row span { color:#a89f93; }
-.plan .thumbs { position:absolute; left:96px; top:690px; width:700px; height:270px; display:grid; grid-template-columns:1.6fr 1fr 1fr; gap:12px; }
-
-.ctrl { margin-top:18px; background:#1d1a17; border-left:3px solid #a89f93; padding:16px 20px; display:flex; gap:20px; align-items:baseline; }
-.ctrl b { font-size:14px; letter-spacing:0.2em; text-transform:uppercase; color:#c67b4e; font-weight:500; white-space:nowrap; }
-.ctrl span { font-size:18px; line-height:1.45; color:#d9d0c5; }
-    #root .pg { position:absolute; inset:0; overflow:hidden; background:#141210; }
-  
-.steps { display:grid; gap:14px; height:100%; }
-.steps .stage { background:#1d1a17; padding:24px 24px 26px; border-top:3px solid #c67b4e; display:flex; flex-direction:column; }
-.steps .stage .n { font-size:15px; letter-spacing:0.2em; color:#c67b4e; margin-bottom:10px; }
-.steps .stage h3 { font-family:'Playfair Display',serif; font-size:30px; color:#f2ebe3; margin-bottom:10px; }
-.steps .stage p { font-size:18px; line-height:1.45; color:#a89f93; }
-.steps .stage .wk { margin-top:auto; padding-top:14px; font-size:15px; letter-spacing:0.16em; text-transform:uppercase; color:#f2ebe3; }
-.flowcell { position:relative; }
-
-:host{display:block}
-
-@media (max-width: 900px) {
-  #root { width:100% !important; height:auto !important; position:relative !important; }
-  .pg { position:relative !important; inset:auto !important; height:auto !important; overflow:visible !important; padding:36px 22px 28px; }
-  .glow { display:none; }
-  .copy, .grid, .stages, .tl, .thumbs, .foot, .cover .bg { position:static !important; width:auto !important; left:auto; right:auto; top:auto; bottom:auto; }
-  .copy { display:flex; }
-  .kicker { font-size:13px; } .rule { width:56px; margin-bottom:16px; }
-  .head { font-size:34px !important; } .cover .head { font-size:52px !important; }
-  .sub, .pt { font-size:17px; } .body { font-size:15px; } .cover .line { font-size:22px; margin-top:24px; }
-  .cover .sub { font-size:13px; }
-  .pill { font-size:12px; margin-top:18px; } .credit { font-size:12px; }
-  .grid { display:grid; grid-template-columns:1fr 1fr !important; grid-template-rows:none !important; gap:8px; margin-top:24px; }
-  .grid .cell { aspect-ratio:4/3; grid-row:auto !important; grid-column:auto !important; }
-  .grid .cell:only-child { grid-column:span 2 !important; aspect-ratio:16/10; }
-  .cover .bg { height:62vw; margin:-36px -22px 28px; position:relative !important; }
-  .stages { display:grid; grid-template-columns:1fr !important; gap:10px; margin-top:24px; }
-  .tl { margin-top:24px; } .tl .row, .tl.big .row { grid-template-columns:100px 1fr !important; font-size:15px !important; padding:10px 0 !important; }
-  .thumbs { display:grid; height:auto !important; margin-top:20px; } .thumbs .cell { aspect-ratio:4/3; }
-  .foot { margin-top:26px; font-size:10px; display:flex; justify-content:space-between; gap:10px; }
-  .todo { font-size:13px; padding:12px; }
-}
-</style><div id="root">
-    <div id="p04-stage" class="clip pg" data-start="0" data-duration="4.0" data-track-index="0"><div class="glow"></div><div class="copy"><div class="kicker"><b>06</b>The installation</div><div class="rule"></div><h2 class="head" data-var-text="p04_head">A floor that keeps a record.</h2><p class="sub" data-var-text="p04_sub">Wild clay is cast into vessels and a culture is introduced. While it lives, a sensor in each vessel measures its breathing: CO₂, temperature and humidity. The printer turns that record into glaze lines on fresh tiles. Once fired, each tile is a permanent page of one culture’s life, and the floor grows with every vessel.</p><span class="pill open">During the residency</span></div><div class="grid" style="left:auto; right:96px; top:96px; bottom:auto; width:860px; height:860px; grid-template-columns:1fr;"><div class="cell"><img src="footage/board/install-rig.jpg" alt="" style="object-position:55% 46%;"></div></div><div class="foot"><span>Wild Cultures · EHIN 2026 · Kersnikova, Ljubljana</span><span>06 / 10</span></div></div>
-  </div></template></lc-page>
-<lc-page><template><style>
-@font-face { font-family:'Playfair Display'; src:url(footage/fonts/playfair-400.ttf); font-weight:400; }
-@font-face { font-family:'Playfair Display'; src:url(footage/fonts/playfair-700.ttf); font-weight:700; }
-@font-face { font-family:'Inter'; src:url(footage/fonts/inter-400.ttf); font-weight:400; }
-@font-face { font-family:'Inter'; src:url(footage/fonts/inter-500.ttf); font-weight:500; }
-* { box-sizing:border-box; margin:0; padding:0; }
-#root { width:1920px; height:1080px; position:relative; overflow:hidden; background:#141210; color:#f2ebe3; font-family:Inter,sans-serif; }
-.pg { position:absolute; inset:0; }
-.stepgrid { position:absolute; left:96px; right:96px; top:96px; display:grid; grid-template-columns:repeat(5,1fr); gap:16px; }
-.stepgrid .cell { position:relative; display:flex; flex-direction:column; }
-.stepgrid img { width:100%; height:784px; object-fit:cover; display:block; background:#1d1a17; cursor:zoom-in; }
-.tag { margin-top:18px; font-size:15px; font-weight:500; letter-spacing:.18em; text-transform:uppercase; color:#f2ebe3; }
-.tag b { color:#c67b4e; font-weight:500; margin-right:12px; }
-.foot { position:absolute; left:96px; right:96px; bottom:44px; display:flex; justify-content:space-between; font-size:14px; letter-spacing:.18em; text-transform:uppercase; color:#6f675e; }
-@media (max-width: 900px) {
-  #root { width:100% !important; height:auto !important; position:relative !important; }
-  .pg { position:relative !important; inset:auto !important; padding:28px 16px 24px; }
-  .stepgrid { position:static; grid-template-columns:1fr 1fr; gap:10px; }
-  .stepgrid img { height:auto; aspect-ratio:3/5; }
-  .tag { margin-top:8px; font-size:11px; letter-spacing:.14em; }
-  .foot { position:static; margin-top:24px; font-size:10px; gap:10px; }
-}
-</style><div id="root">
-    <div id="p04b-stage" class="clip pg"><div class="stepgrid"><figure class="cell"><img src="footage/board/co2-clay-soil-cups.jpg" alt="" style="object-position:40% 55%"><figcaption class="tag cap"><b>01</b>Seed</figcaption></figure><figure class="cell"><img src="footage/board/step-pot.jpg" alt="" style="object-position:50% 50%"><figcaption class="tag cap"><b>02</b>Alive in the vessel</figcaption></figure><figure class="cell"><img src="footage/board/co2-sensor.jpg" alt="" style="object-position:22% 42%"><figcaption class="tag cap"><b>03</b>Sense and store</figcaption></figure><figure class="cell"><img src="footage/board/install-syringe.jpg" alt="" style="object-position:50% 30%"><figcaption class="tag cap"><b>04</b>Print</figcaption></figure><figure class="cell"><img src="footage/board/step-vessels.jpg" alt="" style="object-position:50% 50%"><figcaption class="tag cap"><b>05</b>The record</figcaption></figure></div><div class="foot"><span>Wild Cultures · EHIN 2026 · Kersnikova, Ljubljana</span><span>07 / 10</span></div></div>
-  </div></template></lc-page>
-
 <section class="vindex" id="videos">
   <div class="vindex-grid">
 <figure><video src="footage/board/videos/glazing-printer.mp4" poster="footage/board/videos/glazing-printer.jpg" muted loop playsinline preload="none"></video><img class="shot" src="footage/board/videos/glazing-printer.jpg" alt=""><figcaption>Glazing printer</figcaption></figure>
