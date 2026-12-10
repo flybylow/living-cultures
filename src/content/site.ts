@@ -33,8 +33,8 @@ export const projects: Project[] = [
 export type Prototype = { name: string; slug: string; text: string; image: string };
 
 export const prototypes: Prototype[] = [
+  { name: "Ant Stigmergy", slug: "ant-stigmergy", text: "Ants lay scent trails and the colony finds the path on its own.", image: "/images/ants.png" },
   { name: "Mushroom Mesh", slug: "mushroom-mesh", text: "Nodes firing and passing signals to their neighbours.", image: "/images/mushrooms.png" },
   { name: "Ceramic Swarm", slug: "ceramic-swarm", text: "Tap a cell and the signal ripples across the field.", image: "/images/swarm.png" },
   { name: "Airport Teleport", slug: "airport-teleport", text: "Brussels departures painted by the live temperature of each destination.", image: "/images/airport.png" },
-  { name: "Ant Stigmergy", slug: "ant-stigmergy", text: "Ants lay scent trails and the colony finds the path on its own.", image: "/images/ants.png" },
 ];

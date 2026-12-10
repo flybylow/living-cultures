@@ -51,6 +51,15 @@ footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line);
 .pcard p { margin: 0 0 12px; color: var(--dim); font-size: 15px; line-height: 1.5; }
 .pcard .more { color: var(--accent); font-size: 13px; font-weight: 500; }
 @media (max-width: 600px) { .pcard { grid-template-columns: 96px 1fr; gap: 14px; } .pcard img { width: 96px; height: 96px; } .pcard b { font-size: 24px; } .pcard p { display: none; } }
+.plist { max-width: 720px; margin-top: 0; }
+.plist h1 { font-size: clamp(44px, 7vw, 80px); margin: 0; }
+.plist .subline { margin: 10px 0 28px; color: var(--dim); font-size: 15px; letter-spacing: .01em; }
+.plist a { display: grid; grid-template-columns: 11rem 1fr; gap: 8px 28px; align-items: baseline; text-decoration: none; padding: 14px 0; border-top: 1px solid var(--line); }
+.plist a:last-child { border-bottom: 1px solid var(--line); }
+.plist b { font-weight: 500; }
+.plist span { color: var(--dim); font-size: 14px; }
+.plist a:hover b { color: var(--accent); }
+@media (max-width: 600px) { .plist a { grid-template-columns: 1fr; gap: 2px; } }
 .foot-protos { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-bottom: 14px; }
 .foot-protos span { text-transform: uppercase; letter-spacing: .16em; font-size: 11px; color: var(--accent); align-self: center; }
 .foot-protos a { text-decoration: none; color: var(--dim); }

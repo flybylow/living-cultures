@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
-import { projects } from "@/content/site";
+import { projects, prototypes, site } from "@/content/site";
 
 export const metadata: Metadata = { title: "Projects" };
 
 export default function Projects() {
   return (
     <>
-      <div className="kicker">Projects</div>
-      <h2 style={{ marginTop: 12 }}>Work in progress</h2>
-      <div className="grid">
+      <section className="intro">
+        <div className="kicker">Projects</div>
+        <p className="line">{site.role}</p>
+        <p className="tags">{site.description}</p>
+      </section>
+      <div className="grid" style={{ marginTop: 36 }}>
         {projects.map((p) => (
           <a key={p.slug} className="card" href={`/projects/${p.slug}/`}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -20,6 +23,12 @@ export default function Projects() {
           </a>
         ))}
       </div>
+      <footer className="foot-protos" style={{ marginTop: 48 }}>
+        <span>Prototypes</span>
+        {prototypes.map((s) => (
+          <a key={s.slug} href={`/prototypes/${s.slug}/`}>{s.name}</a>
+        ))}
+      </footer>
     </>
   );
 }
