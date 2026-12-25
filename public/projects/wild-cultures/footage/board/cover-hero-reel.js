@@ -2,14 +2,14 @@
 (function () {
   const LOOP = 15;
   const SEGMENTS = [
-    { hold: true, d: 1.35, z0: 1, z1: 1.05 },
+    { hold: true, d: 1.35, z0: 1.02, z1: 1.1 },
     { file: 'installation-square-6.mp4', d: 1.85, at: 0 },
     { file: 'update-specimens-2.mp4', d: 1.75, at: 5 },
     { file: 'update-organisms.mp4', d: 2.05, at: 0 },
     { file: 'update-printed.mp4', d: 1.85, at: 14 },
     { file: 'update-clay-printer.mp4', d: 1.7, at: 0 },
     { file: 'printer-first-prints.mp4', d: 1.65, at: 3 },
-    { hold: true, d: 0.65, z0: 1.06, z1: 1.12 },
+    { hold: true, d: 0.65, z0: 1.08, z1: 1.14 },
   ];
 
   function videoBase() {
@@ -61,12 +61,13 @@
         va.classList.remove('on');
         vb.classList.remove('on');
         photo.style.opacity = '1';
+        reel.style.opacity = '';
         va.pause();
         vb.pause();
         return;
       }
       reel.classList.add('show');
-      photo.style.opacity = '0.35';
+      photo.style.opacity = '0';
       flip = !flip;
       cur = flip ? va : vb;
       nxt = flip ? vb : va;
@@ -102,8 +103,8 @@
         photo.style.transform = `scale(${z})`;
         reel.style.transform = `scale(${1 + p * 0.04})`;
       } else {
-        reel.style.transform = `scale(${1 + p * 0.07})`;
-        photo.style.transform = `scale(${1.04 + p * 0.04})`;
+        reel.style.transform = `scale(${1.06 + p * 0.1})`;
+        photo.style.transform = `scale(${1.08 + p * 0.06})`;
       }
       requestAnimationFrame(tick);
     };
