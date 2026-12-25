@@ -1,19 +1,25 @@
 /* Wild Cultures · cover right panel — ~15 s loop: vessel dive + project footage montage. */
 (function () {
   const LOOP = 15;
-  const BASE = 'footage/board/videos/';
   const SEGMENTS = [
     { hold: true, d: 1.35, z0: 1, z1: 1.05 },
     { file: 'installation-square-6.mp4', d: 1.85, at: 0 },
     { file: 'update-specimens-2.mp4', d: 1.75, at: 5 },
     { file: 'update-organisms.mp4', d: 2.05, at: 0 },
-    { file: 'update-organism-viewer.mp4', d: 2.25, at: 10 },
     { file: 'update-printed.mp4', d: 1.85, at: 14 },
     { file: 'update-clay-printer.mp4', d: 1.7, at: 0 },
     { file: 'printer-first-prints.mp4', d: 1.65, at: 3 },
     { hold: true, d: 0.65, z0: 1.06, z1: 1.12 },
   ];
-  let t0 = performance.now();
+
+  function videoBase() {
+    let p = location.pathname.replace(/\/index\.html$/i, '');
+    if (!p.endsWith('/')) {
+      const i = p.lastIndexOf('/');
+      p = i >= 0 ? p.slice(0, i + 1) : '/';
+    }
+    return p + 'footage/board/videos/';
+  }
 
   function schedule(bg) {
     const photo = bg.querySelector('.cover-photo');
@@ -22,13 +28,31 @@
     const va = reel.querySelector('video.a');
     const vb = reel.querySelector('video.b');
     if (!va || !vb) return;
+    [va, vb].forEach(v => { v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', ''); });
 
-    let cur = va, nxt = vb, flip = false, segi = -1;
+    const BASE = videoBase();
+    let cur = va, nxt = vb, flip = false, segi = -1, t0 = performance.now(), active = false;
+
+    const seek = (el, t) => {
+      const run = () => { try { el.currentTime = t; } catch (_) { /* wait for data */ } };
+      if (el.readyState >= 1) run();
+      else el.addEventListener('loadedmetadata', run, { once: true });
+    };
+
+    const playEl = el => {
+      const go = () => el.play().catch(() => setTimeout(() => el.play().catch(() => {}), 400));
+      if (el.readyState >= 2) go();
+      else el.addEventListener('canplay', go, { once: true });
+    };
 
     const loadSeg = (seg, el) => {
-      if (seg.hold) return;
-      el.src = BASE + seg.file;
-      el.currentTime = seg.at || 0;
+      const url = BASE + seg.file;
+      if (el.dataset.loaded !== url) {
+        el.dataset.loaded = url;
+        el.src = url;
+        el.load();
+      }
+      seek(el, seg.at || 0);
     };
 
     const playSeg = seg => {
@@ -37,6 +61,8 @@
         va.classList.remove('on');
         vb.classList.remove('on');
         photo.style.opacity = '1';
+        va.pause();
+        vb.pause();
         return;
       }
       reel.classList.add('show');
@@ -45,17 +71,15 @@
       cur = flip ? va : vb;
       nxt = flip ? vb : va;
       nxt.classList.remove('on');
+      nxt.pause();
       loadSeg(seg, cur);
       cur.loop = true;
-      cur.muted = true;
-      cur.playsInline = true;
-      const go = () => cur.play().catch(() => {});
-      cur.addEventListener('loadeddata', go, { once: true });
-      go();
+      playEl(cur);
       cur.classList.add('on');
     };
 
     const tick = () => {
+      if (!active) return;
       const t = ((performance.now() - t0) / 1000) % LOOP;
       let acc = 0;
       let si = SEGMENTS.length - 1;
@@ -78,14 +102,23 @@
         photo.style.transform = `scale(${z})`;
         reel.style.transform = `scale(${1 + p * 0.04})`;
       } else {
-        const z = 1 + p * 0.07;
-        reel.style.transform = `scale(${z})`;
+        reel.style.transform = `scale(${1 + p * 0.07})`;
         photo.style.transform = `scale(${1.04 + p * 0.04})`;
       }
-
       requestAnimationFrame(tick);
     };
-    requestAnimationFrame(tick);
+
+    const start = () => {
+      if (active) return;
+      active = true;
+      t0 = performance.now();
+      requestAnimationFrame(tick);
+    };
+    const stop = () => { active = false; };
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(es => es.forEach(e => (e.isIntersecting ? start() : stop())), { threshold: 0.15, rootMargin: '40px' }).observe(bg);
+    } else start();
   }
 
   function initRoot(root) {
@@ -95,5 +128,5 @@
     schedule(bg);
   }
 
-  window.CoverHeroReel = { LOOP, initRoot };
+  window.CoverHeroReel = { LOOP, initRoot, videoBase };
 })();
