@@ -14,10 +14,7 @@
 
   function videoBase() {
     let p = location.pathname.replace(/\/index\.html$/i, '');
-    if (!p.endsWith('/')) {
-      const i = p.lastIndexOf('/');
-      p = i >= 0 ? p.slice(0, i + 1) : '/';
-    }
+    if (!p.endsWith('/')) p += '/';
     return p + 'footage/board/videos/';
   }
 
@@ -57,6 +54,7 @@
 
     const playSeg = seg => {
       if (seg.hold) {
+        bg.classList.remove('montage');
         reel.classList.remove('show');
         va.classList.remove('on');
         vb.classList.remove('on');
@@ -66,6 +64,7 @@
         vb.pause();
         return;
       }
+      bg.classList.add('montage');
       reel.classList.add('show');
       photo.style.opacity = '0';
       flip = !flip;
@@ -117,9 +116,19 @@
     };
     const stop = () => { active = false; };
 
+    const watch = bg.getRootNode().host || bg;
+    const vis = () => {
+      const r = watch.getBoundingClientRect();
+      return r.bottom > 0 && r.top < window.innerHeight * 0.92;
+    };
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver(es => es.forEach(e => (e.isIntersecting ? start() : stop())), { threshold: 0.15, rootMargin: '40px' }).observe(bg);
-    } else start();
+      new IntersectionObserver(
+        es => es.forEach(e => (e.isIntersecting ? start() : stop())),
+        { threshold: 0.12, rootMargin: '80px 0px' }
+      ).observe(watch);
+    }
+    if (vis()) start();
+    else document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && vis()) start(); });
   }
 
   function initRoot(root) {
