@@ -31,25 +31,34 @@
   }
 
 
-  .bf{max-width:1920px;margin:0 auto;background:#141210;border-top:1px solid #2c2824;color:#a89f93;font-family:Inter,system-ui,sans-serif}
-  .bf-in{display:flex;align-items:center;justify-content:space-between;gap:48px;padding:40px 5%}
-  .bf-l{display:flex;align-items:center;gap:32px;min-width:0}
-  .bf-vid{position:relative;flex:0 0 auto;width:min(360px,22vw);aspect-ratio:16/9;background:#0b0a09;overflow:hidden}
+  .bf{position:relative;max-width:1920px;margin:12px auto 0;background:#141210;color:#a89f93;font-family:Inter,system-ui,sans-serif;overflow:hidden}
+  .bf-hero{position:relative;width:100%;aspect-ratio:16/7;max-height:min(56vh,560px);overflow:hidden;background:#0b0a09}
+  .bf-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;display:block;cursor:zoom-in}
+  .bf-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,10,9,.08) 0%,rgba(11,10,9,.55) 45%,rgba(20,18,16,.97) 88%,#141210 100%);pointer-events:none}
+  .bf-hero .bf-hero-cap{position:absolute;z-index:1;left:clamp(16px,5%,96px);bottom:18%;margin:0;font-size:clamp(10px,1vw,13px);letter-spacing:.24em;text-transform:uppercase;color:rgba(242,235,227,.65)}
+  .bf-in{position:relative;z-index:2;display:flex;align-items:flex-end;justify-content:space-between;gap:48px;padding:0 clamp(16px,5%,96px) clamp(32px,4vw,52px);margin-top:max(-22vw,-200px)}
+  .bf-l{display:flex;align-items:flex-end;gap:clamp(20px,2.5vw,36px);min-width:0;flex:1}
+  .bf-vid{position:relative;flex:0 0 auto;width:min(380px,28vw);aspect-ratio:16/9;background:#0b0a09;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.45);border:1px solid rgba(198,123,78,.22)}
   .bf-vid video{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
   .bf-k{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#c67b4e;margin-bottom:10px}
   .bf-k b{font-weight:500;color:#f2ebe3;margin-right:10px}
-  .bf h3{margin:0 0 8px;font:700 26px/1.2 'Playfair Display',Georgia,serif;color:#f2ebe3}
-  .bf p{margin:0;font-size:15px;line-height:1.5;max-width:620px}
-  .bf-nav{display:flex;flex-direction:column;align-items:flex-end;gap:12px;flex:0 0 auto}
-  .bf-nav a{color:#f2ebe3;text-decoration:none;font-size:13px;letter-spacing:.2em;text-transform:uppercase;border-bottom:1px solid transparent;padding-bottom:2px}
-  .bf-nav a:first-child{color:#c67b4e}
+  .bf h3{margin:0 0 10px;font:700 clamp(22px,2.2vw,30px)/1.15 'Playfair Display',Georgia,serif;color:#f2ebe3;max-width:14ch}
+  .bf p{margin:0;font-size:clamp(14px,1.05vw,16px);line-height:1.55;max-width:36em;color:#a89f93}
+  .bf-nav{display:flex;flex-direction:column;align-items:flex-end;gap:14px;flex:0 0 auto;padding-bottom:4px}
+  .bf-nav a{color:#a89f93;text-decoration:none;font-size:13px;letter-spacing:.2em;text-transform:uppercase;border-bottom:1px solid transparent;padding-bottom:2px}
+  .bf-nav a.bf-top{color:#c67b4e}
   .bf-nav a:hover{border-bottom-color:currentColor}
-  @media (max-width:900px){.bf-in{flex-direction:column;align-items:stretch;gap:28px;padding:32px 22px}
-    .bf-l{flex-direction:column;align-items:stretch;gap:18px}.bf-vid{width:100%}
-    .bf h3{font-size:22px}.bf-nav{align-items:flex-start}}
+  @media (max-width:900px){
+    .bf-hero{aspect-ratio:4/3;max-height:none}
+    .bf-hero .bf-hero-cap{bottom:14%}
+    .bf-in{flex-direction:column;align-items:stretch;gap:24px;margin-top:-72px;padding:0 22px 36px}
+    .bf-l{flex-direction:column;align-items:stretch}
+    .bf-vid{width:100%}
+    .bf h3{max-width:none;font-size:24px}
+    .bf-nav{align-items:flex-start}}
 
 </style></head><body>
-<main>
+<main id="top">
 <lc-page><template><style>
     
 @font-face { font-family:'Playfair Display'; src:url(footage/fonts/playfair-400.ttf); font-weight:400; }
@@ -1627,7 +1636,7 @@
 </div>
 
 </main>
-<footer class="bf"><div class="bf-in"><div class="bf-l"><div class="bf-vid"><video src="footage/board/where-do-we-come-from.mp4" poster="footage/board/where-do-we-come-from.jpg" data-cap="Where it started" muted loop playsinline preload="none"></video><img class="shot" src="footage/board/where-do-we-come-from.jpg" alt=""></div><div class="bf-txt"><div class="bf-k"><b>11</b>Where it started</div><h3>Clay holds a pattern.</h3></div></div><nav class="bf-nav"><a href="/#prototypes">Prototypes &rarr;</a></nav></div></footer>
+<footer class="bf"><div class="bf-hero"><img src="footage/board/footer-petri-table.jpg" alt="Petri table on the studio floor: round colony screen, cone lamps, electronics on wood." data-cap="Petri table · colony simulator"><p class="bf-hero-cap">Petri table · floor test</p></div><div class="bf-in"><div class="bf-l"><div class="bf-vid"><video src="footage/board/where-do-we-come-from.mp4" poster="footage/board/where-do-we-come-from.jpg" data-cap="Where it started · lossless reconstruction" muted loop playsinline preload="none" aria-label="Where it started"></video><img class="shot" src="footage/board/where-do-we-come-from.jpg" alt=""></div><div class="bf-txt"><div class="bf-k"><b>11</b>Where it started</div><h3>Pattern back into clay.</h3><p>Lossless reconstruction asked whether a digital trace could return to mineral. Wild Cultures grew from that loop — bench, vessels, sensors, and the colony you see above.</p></div></div><nav class="bf-nav" aria-label="Footer"><a class="bf-top" href="#top">Go to top ↑</a><a href="/#prototypes">Prototypes →</a></nav></div></footer>
 <script>
 class LcPage extends HTMLElement {
   connectedCallback() {
@@ -1668,7 +1677,7 @@ customElements.define('lc-page', LcPage);
   <div class="bar"></div></div>
 <script>
 (() => {
-  const LARGE = new Set(["update-shewanella-cell.jpg", "update-shewanella-mtrcab.jpg", "update-shewanella-omca.jpg", "update-shewanella-motor.jpg", "update-viewer-section.jpg", "update-organism-viewer.jpg", "update-bamboo.jpg", "update-exploded.jpg", "update-render-side.jpg", "update-render-grove.jpg", "update-print-assembled.jpg", "update-print-pieces.jpg", "update-render-stack.jpg", "update-wasp.jpg", "update-clay-balls.jpg", "update-old-clay.jpg", "update-coils.jpg", "update-family-tree.jpg", "update-stack.jpg", "update-stack-list.jpg", "update-grove.jpg", "update-syringe.jpg", "update-first-lines.jpg", "update-blue-sheets.jpg", "update-blue-fine.jpg", "fired-vessels-top.jpg", "fired-vessel-side.jpg", "orange-bowl.jpg", "cast-wet.jpg", "clay-figures.jpg", "co2-clay-soil-cups.jpg", "co2-five-boxes.jpg", "co2-graph.jpg", "co2-mixed-soil.jpg", "co2-sensor.jpg", "cover-vessel.jpg", "glaze-tiles-rows.jpg", "glaze-workshop-hands.jpg", "glazed-vase.jpg", "led-ring.jpg", "led-strip.jpg", "map-wild-clay-dark.jpg", "mould-mother.jpg", "mudflat.jpg", "oedelem-garden.jpg", "plotter-lines.jpg", "ring-sketch.jpg", "riverbank-naz.jpg", "syringe-extruder.jpg", "tile-frame.jpg", "tile-moulds.jpg", "tile-pressed.jpg", "ultimaker.jpg", "install-rig.jpg", "install-syringe.jpg", "vessels-green-line.jpg", "install-tile.jpg", "sketch-dark.jpg", "step-cups.jpg", "step-vessels.jpg"]);
+  const LARGE = new Set(["footer-petri-table.jpg", "update-shewanella-cell.jpg", "update-shewanella-mtrcab.jpg", "update-shewanella-omca.jpg", "update-shewanella-motor.jpg", "update-viewer-section.jpg", "update-organism-viewer.jpg", "update-bamboo.jpg", "update-exploded.jpg", "update-render-side.jpg", "update-render-grove.jpg", "update-print-assembled.jpg", "update-print-pieces.jpg", "update-render-stack.jpg", "update-wasp.jpg", "update-clay-balls.jpg", "update-old-clay.jpg", "update-coils.jpg", "update-family-tree.jpg", "update-stack.jpg", "update-stack-list.jpg", "update-grove.jpg", "update-syringe.jpg", "update-first-lines.jpg", "update-blue-sheets.jpg", "update-blue-fine.jpg", "fired-vessels-top.jpg", "fired-vessel-side.jpg", "orange-bowl.jpg", "cast-wet.jpg", "clay-figures.jpg", "co2-clay-soil-cups.jpg", "co2-five-boxes.jpg", "co2-graph.jpg", "co2-mixed-soil.jpg", "co2-sensor.jpg", "cover-vessel.jpg", "glaze-tiles-rows.jpg", "glaze-workshop-hands.jpg", "glazed-vase.jpg", "led-ring.jpg", "led-strip.jpg", "map-wild-clay-dark.jpg", "mould-mother.jpg", "mudflat.jpg", "oedelem-garden.jpg", "plotter-lines.jpg", "ring-sketch.jpg", "riverbank-naz.jpg", "syringe-extruder.jpg", "tile-frame.jpg", "tile-moulds.jpg", "tile-pressed.jpg", "ultimaker.jpg", "install-rig.jpg", "install-syringe.jpg", "vessels-green-line.jpg", "install-tile.jpg", "sketch-dark.jpg", "step-cups.jpg", "step-vessels.jpg"]);
   const lb = document.getElementById('lb'), fig = lb.querySelector('figure'), bar = lb.querySelector('.bar');
   let items = [], i = 0, title = '';
   const big = el => { const s = el.getAttribute('src') || ''; const n = s.split('/').pop();
@@ -1709,7 +1718,8 @@ customElements.define('lc-page', LcPage);
     // full-width video sections between pages
     const vids = [...document.querySelectorAll('.vindex video')];
     vids.forEach((el, n) => { el.addEventListener('click', () => open(vids, n, 'Films')); });
-    document.querySelectorAll('.bf video').forEach(el => { el.style.cursor = 'zoom-in'; el.addEventListener('click', () => open([el], 0, 'Video')); });
+    document.querySelectorAll('.bf video').forEach(el => { el.style.cursor = 'zoom-in'; el.addEventListener('click', () => open([el], 0, 'Where it started')); });
+    document.querySelectorAll('.bf-hero img').forEach(el => { el.addEventListener('click', () => open([el], 0, 'Petri table')); });
   }, 0));
 })();
 </script>
