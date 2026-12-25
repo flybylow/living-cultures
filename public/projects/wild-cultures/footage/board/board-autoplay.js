@@ -4,7 +4,7 @@
     '.cell .shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;pointer-events:none;transition:opacity .2s}' +
     '.cell:hover .shot{opacity:0}.cell .cap{z-index:2}';
   const AUTO =
-    /installation-square|printer-first-prints|update-clay-printer|update-specimens|update-printed|update-organisms|update-viewer-section|update-organism-viewer/;
+    /installation-square|printer-first-prints|update-clay-printer|update-specimens|update-printed|update-organisms|update-viewer-section|update-organism-viewer|where-do-we-come-from/;
 
   const absSrc = (v) => {
     const s = v.getAttribute('src') || '';
