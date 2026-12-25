@@ -4,7 +4,7 @@
    function of t (0..LOOP s), so HyperFrames can seek it and the PDF snapshot is stable.
    Geometry is in panel pixels (998 x 1080, the right 52% of the 1920x1080 cover). */
 (function () {
-  const LOOP = 12, W = 998, H = 1080;
+  const LOOP = 15, W = 998, H = 1080;
   // fitted to the photo: floor disc and inner lip (ellipses in panel px)
   const FLOOR = { x: 330, y: 560, rx: 200, ry: 150 };
   const RIM   = { x: 300, y: 250, rx: 635, ry: 505 };
@@ -47,8 +47,8 @@
   function draw(ctx, t) {
     t = ((t % LOOP) + LOOP) % LOOP;
     const s = ctx.canvas.width / W; ctx.setTransform(s, 0, 0, s, 0, 0); ctx.clearRect(0, 0, W, H);
-    const front = ease((t - 0.4) / 8.6) * Tmax;          // grows 0.4 s .. 9 s
-    const fade = t < 10.4 ? 1 : Math.max(0, 1 - (t - 10.4) / 1.4);
+    const front = ease((t - 0.12) / 2.6) * Tmax;
+    const fade = t < 13.1 ? 1 : Math.max(0, 1 - (t - 13.1) / 1.5);
     const on = i => T[i] <= front;
     // resting nodes: faint paper dots everywhere the culture could live
     ctx.fillStyle = `rgba(${PAPER},0.16)`;
