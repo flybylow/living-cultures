@@ -40,7 +40,7 @@
         return;
       }
       reel.classList.add('show');
-      photo.style.opacity = '0.22';
+      photo.style.opacity = '0.35';
       flip = !flip;
       cur = flip ? va : vb;
       nxt = flip ? vb : va;

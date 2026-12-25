@@ -51,11 +51,11 @@
     const fade = t < 13.1 ? 1 : Math.max(0, 1 - (t - 13.1) / 1.5);
     const on = i => T[i] <= front;
     // resting nodes: faint paper dots everywhere the culture could live
-    ctx.fillStyle = `rgba(${PAPER},0.16)`;
+    ctx.fillStyle = `rgba(${PAPER},0.1)`;
     for (let i = 0; i < N; i++) { if (on(i) && fade > 0) continue; const n = nodes[i]; ctx.fillRect(n.x - 0.8, n.y - 0.8, 1.6, 1.6); }
     if (fade <= 0) return;
     // links between active neighbours
-    ctx.lineWidth = 1; ctx.strokeStyle = `rgba(${CLAY},${0.42 * fade})`; ctx.beginPath();
+    ctx.lineWidth = 1; ctx.strokeStyle = `rgba(${CLAY},${0.28 * fade})`; ctx.beginPath();
     for (const [i, j] of edges) if (on(i) && on(j)) { ctx.moveTo(nodes[i].x, nodes[i].y); ctx.lineTo(nodes[j].x, nodes[j].y); }
     ctx.stroke();
     // active nodes; the newest glow paper-white at the growing front

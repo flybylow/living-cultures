@@ -104,21 +104,25 @@
 .todo { border:2px dashed #5a524a; background:transparent; display:flex; align-items:center; justify-content:center;
   text-align:center; padding:24px; color:#a89f93; font-size:20px; line-height:1.4; }
 .todo span { color:#c67b4e; display:block; font-size:15px; letter-spacing:0.2em; text-transform:uppercase; margin-bottom:8px; }
-/* cover */
+/* cover · masked cup (soft, not a hard crop) */
 .cover .bg { overflow:hidden; position:absolute; right:0; top:0; bottom:0; width:52%; background:#141210; }
-.cover-well { position:absolute; left:50%; top:50%; width:min(98%,1220px); height:min(98%,1040px); transform:translate(-50%,-50%); overflow:hidden;
-  -webkit-mask-image:radial-gradient(ellipse 102% 100% at 50% 51%,#000 0%,#000 64%,rgba(0,0,0,.82) 78%,rgba(0,0,0,.35) 90%,rgba(0,0,0,.12) 100%);
-  mask-image:radial-gradient(ellipse 102% 100% at 50% 51%,#000 0%,#000 64%,rgba(0,0,0,.82) 78%,rgba(0,0,0,.35) 90%,rgba(0,0,0,.12) 100%); }
-.cover .bg::after { content:''; position:absolute; inset:0; z-index:4; pointer-events:none;
-  background:radial-gradient(ellipse 98% 96% at 50% 50%,transparent 44%,rgba(20,18,16,.18) 68%,rgba(20,18,16,.42) 100%); }
+.cover-well { position:absolute; left:50%; top:50%; width:min(86%,1080px); height:min(90%,960px); transform:translate(-50%,-50%);
+  overflow:hidden; border-radius:50%;
+  -webkit-mask-image:radial-gradient(ellipse 94% 92% at 50% 53%,#000 0%,#000 50%,rgba(0,0,0,.75) 68%,rgba(0,0,0,.28) 82%,transparent 94%);
+  mask-image:radial-gradient(ellipse 94% 92% at 50% 53%,#000 0%,#000 50%,rgba(0,0,0,.75) 68%,rgba(0,0,0,.28) 82%,transparent 94%);
+  box-shadow:0 0 0 1px rgba(242,235,227,.06), inset 0 0 100px 48px rgba(20,18,16,.5); }
+.cover-well::before { content:''; position:absolute; inset:0; z-index:3; pointer-events:none; border-radius:50%;
+  background:radial-gradient(ellipse 90% 88% at 50% 54%,transparent 42%,rgba(20,18,16,.12) 72%,rgba(20,18,16,.55) 100%); }
+.cover .bg::after { content:''; position:absolute; inset:0; z-index:5; pointer-events:none;
+  background:radial-gradient(ellipse 78% 76% at 50% 52%,transparent 30%,rgba(20,18,16,.35) 58%,rgba(20,18,16,.92) 88%); }
 .cover-photo { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 46%; transform-origin:50% 52%;
-  transition:opacity .6s ease; will-change:transform; filter:saturate(.92) contrast(.94); }
-.cover-reel { position:absolute; inset:0; z-index:1; opacity:0; transition:opacity .55s ease; transform-origin:50% 52%; will-change:transform; }
-.cover-reel.show { opacity:.88; }
-.cover-reel video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 48%; opacity:0; transition:opacity .45s ease;
-  transform-origin:50% 50%; filter:saturate(.86) contrast(.9) brightness(.96); }
-.cover-reel video.on { opacity:1; }
-.cover .bg canvas[data-culture] { z-index:2; opacity:.38; mix-blend-mode:screen; pointer-events:none; }
+  transition:opacity .7s ease; will-change:transform; filter:saturate(.85) contrast(.88) brightness(.94); }
+.cover-reel { position:absolute; inset:0; z-index:1; opacity:0; transition:opacity .65s ease; transform-origin:50% 52%; will-change:transform; }
+.cover-reel.show { opacity:.72; }
+.cover-reel video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 48%; opacity:0; transition:opacity .55s ease;
+  transform-origin:50% 50%; filter:saturate(.78) contrast(.84) brightness(.93); }
+.cover-reel video.on { opacity:.92; }
+.cover .bg canvas[data-culture] { z-index:2; opacity:.26; mix-blend-mode:screen; pointer-events:none; }
 .cover .bg img.cover-photo { z-index:0; }
 .cover .copy { top:150px; width:820px; }
 .cover .q { margin-top:26px; font-size:21px; line-height:1.5; color:#a89f93; max-width:780px; }
