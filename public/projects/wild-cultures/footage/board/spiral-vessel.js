@@ -1,7 +1,6 @@
-/* Parent vessel · one spiral, four colony phases (deterministic draw). */
+/* Parent vessel · one spiral, three colony phases (deterministic draw). */
 (function () {
   const PHASES = [
-    { name: 'Seed', sub: 'Lag', rgb: [143, 165, 124] },
     { name: 'Bloom', sub: 'Boom', rgb: [217, 160, 59] },
     { name: 'Shift', sub: 'Succession', rgb: [176, 108, 155] },
     { name: 'Death', sub: 'Decline', rgb: [208, 80, 63] },
@@ -23,7 +22,8 @@
     const N = 480;
     for (let i = 1; i < N; i++) {
       const t0 = (i - 1) / N, t1 = i / N;
-      const pi = Math.min(3, Math.floor(t1 * 4));
+      const n = PHASES.length;
+      const pi = Math.min(n - 1, Math.floor(t1 * n));
       const [r, g, b] = PHASES[pi].rgb;
       const p0 = point(t0, cx, cy, span), p1 = point(t1, cx, cy, span);
       const grad = ctx.createLinearGradient(p0[0], p0[1], p1[0], p1[1]);
@@ -40,7 +40,7 @@
     ctx.font = '500 11px Inter, system-ui, sans-serif';
     ctx.textAlign = 'left';
     PHASES.forEach((ph, i) => {
-      const t = (i + 0.5) / 4;
+      const t = (i + 0.5) / PHASES.length;
       const [x, y] = point(t, cx, cy, span);
       const [r, g, b] = ph.rgb;
       ctx.fillStyle = `rgba(${r},${g},${b},0.95)`;
