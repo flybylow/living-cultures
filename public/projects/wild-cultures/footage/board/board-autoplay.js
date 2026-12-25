@@ -110,7 +110,7 @@
       p.shadowRoot.querySelectorAll('video').forEach(arm);
     });
     kickWv();
-    scrollToViewerFilm();
+    scrollToViewerBlock();
   }
 
   const scheduleBoot = () => {
