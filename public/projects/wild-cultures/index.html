@@ -133,6 +133,14 @@
 .cover .head { font-size:128px; }
 .cover .sub { font-size:28px; letter-spacing:0.18em; text-transform:uppercase; color:#a89f93; }
 .cover .line { margin-top:40px; font-family:'Playfair Display',serif; font-size:36px; line-height:1.3; max-width:760px; }
+#p00-stage .copy { top:128px; width:min(600px,44%); }
+#p00-stage .kicker { font-size:17px; letter-spacing:.26em; margin-bottom:14px; }
+#p00-stage .rule { width:64px; margin-bottom:20px; }
+#p00-stage .head { font-size:clamp(68px,5.8vw,92px); line-height:1.05; letter-spacing:-.03em; }
+#p00-stage .sub { margin-top:18px; font-size:20px; letter-spacing:.22em; }
+#p00-stage .line { margin-top:26px; font-size:clamp(21px,1.45vw,27px); line-height:1.42; max-width:32em; color:#a89f93; }
+#p00-stage .cta { display:inline-block; margin-top:24px; font-size:13px; letter-spacing:.2em; text-transform:uppercase; color:#c67b4e; text-decoration:none; border-bottom:1px solid #c67b4e; padding-bottom:3px; align-self:flex-start; }
+#p00-stage > .foot { font-size:12px; letter-spacing:.14em; color:#6f675e; max-width:520px; line-height:1.55; }
 /* plan */
 .credit { margin-top:22px; font-size:16px; color:#6f675e; }
 .pt { margin-top:16px; font-size:22px; line-height:1.45; color:#f2ebe3; }
@@ -164,8 +172,12 @@
   .copy { display:flex; }
   .kicker { font-size:13px; } .rule { width:56px; margin-bottom:16px; }
   .head { font-size:34px !important; } .cover .head { font-size:52px !important; }
+  #p00-stage .head { font-size:38px !important; }
   .sub, .pt { font-size:17px; } .body { font-size:15px; } .cover .line { font-size:22px; margin-top:24px; }
+  #p00-stage .line { font-size:18px !important; margin-top:20px; }
   .cover .sub { font-size:13px; }
+  #p00-stage .sub { font-size:12px !important; letter-spacing:.18em; }
+  #p00-stage .kicker { font-size:11px; }
   .pill { font-size:12px; margin-top:18px; } .credit { font-size:12px; }
   .grid { display:grid; grid-template-columns:1fr 1fr !important; grid-template-rows:none !important; gap:8px; margin-top:24px; }
   .grid .cell { aspect-ratio:4/3; grid-row:auto !important; grid-column:auto !important; }
@@ -178,7 +190,7 @@
   .todo { font-size:13px; padding:12px; }
 }
 </style><div id="root">
-    <div id="p00-stage" class="clip pg cover" data-start="0" data-duration="4.0" data-track-index="0"><div class="bg"><div class="cover-well"><img class="cover-photo" src="footage/board/cover-vessel.jpg" alt="A vessel of wild clay, photographed in the Bruges studio."><div class="cover-reel" aria-hidden="true"><video class="a" muted playsinline webkit-playsinline preload="auto"></video><video class="b" muted playsinline webkit-playsinline preload="auto"></video></div><canvas id="p00-culture" data-culture></canvas></div></div><div class="copy"><div class="kicker">Ward De Muynck · Human Machine</div><div class="rule"></div><h1 class="head" data-var-text="p00_head">Wild Cultures</h1><p class="sub" data-var-text="p00_sub">Clay · microbes · sensors · fire</p><p class="line" data-var-text="p00_line">Intelligence without a central brain: wild clay’s microbes may work together through iron, and the fire keeps the record.</p><a href="#update-viewer" style="display:inline-block;margin-top:30px;font-size:18px;letter-spacing:0.14em;text-transform:uppercase;color:#c67b4e;text-decoration:none;border-bottom:1px solid #c67b4e;padding-bottom:4px;align-self:flex-start">Latest update ↓</a></div><div class="foot" style="right:auto;max-width:760px;line-height:1.6"><span>Photographs made in the Bruges studio · Residency at Kersnikova, Ljubljana</span></div></div>
+    <div id="p00-stage" class="clip pg cover" data-start="0" data-duration="4.0" data-track-index="0"><div class="bg"><div class="cover-well"><img class="cover-photo" src="footage/board/cover-vessel.jpg" alt="A vessel of wild clay, photographed in the Bruges studio."><div class="cover-reel" aria-hidden="true"><video class="a" muted playsinline webkit-playsinline preload="auto"></video><video class="b" muted playsinline webkit-playsinline preload="auto"></video></div><canvas id="p00-culture" data-culture></canvas></div></div><div class="copy"><div class="kicker">Ward De Muynck · Human Machine</div><div class="rule"></div><h1 class="head" data-var-text="p00_head">Wild Cultures</h1><p class="sub" data-var-text="p00_sub">Clay · microbes · sensors · fire</p><p class="line" data-var-text="p00_line">Intelligence without a central brain: wild clay’s microbes may work together through iron, and the fire keeps the record.</p><a class="cta" href="#update-viewer">Latest update ↓</a></div><div class="foot"><span>Photographs made in the Bruges studio · Residency at Kersnikova, Ljubljana</span></div></div>
   </div></template></lc-page>
 <lc-page><template><style>
     
