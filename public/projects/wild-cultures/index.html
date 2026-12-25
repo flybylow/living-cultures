@@ -13,6 +13,10 @@
   .wv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
   .wv-label{position:absolute;left:5%;bottom:4.5%;font:500 clamp(10px,1.05vw,20px)/1 Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#f2ebe3;background:rgba(20,18,16,.55);padding:.7em 1.1em;border-left:2px solid #c67b4e}
   @media (max-width:900px){ .wv{margin-bottom:2px} }
+  .wi{position:relative;width:100%;max-width:1920px;margin:0 auto 12px;aspect-ratio:16/9;background:#0b0a09;overflow:hidden}
+  .wi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 36%;display:block;cursor:zoom-in}
+  .wi-label{position:absolute;left:5%;bottom:4.5%;z-index:1;font:500 clamp(10px,1.05vw,20px)/1 Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#f2ebe3;background:rgba(20,18,16,.55);padding:.7em 1.1em;border-left:2px solid #c67b4e}
+  @media (max-width:900px){ .wi{margin-bottom:2px} }
   .updates-band{max-width:1920px;margin:40px auto 4px;padding:0 clamp(16px,5%,96px);font-family:Inter,sans-serif;display:flex;align-items:center;gap:clamp(12px,2vw,28px);color:#6f675e}
   .updates-band .updates-type{font-size:clamp(12px,1.15vw,20px);letter-spacing:.26em;text-transform:uppercase;color:#c67b4e;font-weight:500;white-space:nowrap}
   .updates-band .updates-rule{flex:1;height:1px;background:#2c2824}
@@ -1408,7 +1412,9 @@
 </style><div id="root">
     <div id="up3-stage" class="clip pg" data-start="0" data-duration="4.0" data-track-index="0"><div class="glow"></div><div class="copy"><div class="kicker"><b>Update</b>18 Dec 2026</div><div class="rule"></div><h2 class="head">One family, one vessel.</h2><p class="sub">Start from one cell. Children grow from the parent’s rim, so the generations can stack.</p><p class="body">Keep a line, stack it into one vessel, and plant that family as a grove.</p><span class="pill solid">Done</span></div><div class="grid" style="grid-template-columns:1fr 1fr 1fr 1fr; grid-template-rows:596px 1fr;"><style>@media (max-width:900px){#up3-stage .grid .cell.wide{grid-column:1 / -1 !important;aspect-ratio:16/9}}</style><div class="cell wide" style="grid-column:span 4; background:#141210;"><video style="object-fit:contain" src="footage/board/videos/update-specimens-2.mp4" poster="footage/board/videos/update-specimens.jpg" muted autoplay loop playsinline preload="metadata" aria-label="Specimen playground: a family tree, one stacked vessel, then a grove"></video><span class="cap" style="top:10px;bottom:auto">Specimens</span></div><div class="cell"><img src="footage/board/update-family-tree.jpg" alt="A family tree of vessel forms, five generations"><span class="cap">Family tree</span></div><div class="cell"><img src="footage/board/update-stack.jpg" alt="Five generations stacked into one tall vessel"><span class="cap">Stacked</span></div><div class="cell"><img src="footage/board/update-stack-list.jpg" alt="The five pieces of the stack, each with its height and lean"><span class="cap">Five pieces</span></div><div class="cell"><img src="footage/board/update-grove.jpg" alt="Twenty stacked vessels planted as a grove"><span class="cap">A grove</span></div></div><div class="foot"><span>Wild Cultures · EHIN 2026 · Added after submission</span><span>Update</span></div></div></div>
   </div></template></lc-page>
-<lc-page id="update-printed"><template><style>
+<div id="update-printed">
+<section class="wi" aria-label="Glossy vessel render, close-up"><img src="footage/board/large/update-render-stack.jpg?v=1" alt="Glossy 3D printed vessel forms, close-up." data-cap="19 Dec · glossy render close-up"><span class="wi-label">19 Dec · glossy render</span></section>
+<lc-page><template><style>
     
 @font-face { font-family:'Playfair Display'; src:url(footage/fonts/playfair-400.ttf); font-weight:400; }
 @font-face { font-family:'Playfair Display'; src:url(footage/fonts/playfair-700.ttf); font-weight:700; }
@@ -1496,6 +1502,7 @@
 </style><div id="root">
     <div id="up4-stage" class="clip pg" data-start="0" data-duration="4.0" data-track-index="0"><div class="glow"></div><div class="copy"><div class="kicker"><b>Printed</b> · 19 Dec 2026</div><div class="rule"></div><h2 class="head">Rendered, then printed.</h2><p class="sub">The data from the bacteria becomes a 3D printed vessel.</p><p class="body">Now in plastic. In the future, with a clay printer. Each section can stand for a stage of the colony. The printer draws one spiral upward, not separate layers.</p><span class="pill solid">Done</span></div><div class="grid" style="grid-template-columns:repeat(6,1fr); grid-template-rows:596px 1fr;"><style>@media (max-width:900px){#up4-stage .grid .cell.wide{grid-column:1 / -1 !important;aspect-ratio:16/9}}</style><div class="cell wide" style="grid-column:span 6; background:#141210;"><video style="object-fit:contain" src="footage/board/videos/update-printed.mp4?v=4" poster="footage/board/videos/update-printed.jpg?v=4" muted autoplay loop playsinline preload="metadata" aria-label="A circle of vessels, then a view from above"></video><span class="cap" style="top:10px;bottom:auto">The circle</span></div><div class="cell"><img src="footage/board/update-bamboo.jpg?v=2" alt="Bamboo-like stacks standing upright"><span class="cap">Standing</span></div><div class="cell"><img src="footage/board/update-exploded.jpg?v=2" alt="The same stacks opened out"><span class="cap">Opened out</span></div><div class="cell"><img src="footage/board/update-render-grove.jpg" alt="A close glossy render of stacked vessels"><span class="cap">Glossy grove</span></div><div class="cell"><img src="footage/board/update-render-side.jpg" alt="A glossy celadon vessel, seen from the side"><span class="cap">Glossy vessel</span></div><div class="cell print" style="background:#1a120c;"><img style="object-fit:contain" src="footage/board/update-print-pieces.jpg" alt="Printed pieces laid apart on a wooden table"><span class="cap">Separate</span></div><div class="cell print" style="background:#1a120c;"><img style="object-fit:contain" src="footage/board/update-print-assembled.jpg" alt="The printed pieces stacked into one vessel"><span class="cap">Stacked</span></div></div><div class="foot"><span>Wild Cultures · EHIN 2026 · Added after submission</span><span>Update</span></div></div></div>
   </div></template></lc-page>
+</div>
 <lc-page id="update-organisms"><template><style>
     
 @font-face { font-family:'Playfair Display'; src:url(footage/fonts/playfair-400.ttf); font-weight:400; }
@@ -1708,6 +1715,7 @@ customElements.define('lc-page', LcPage);
     // full-width video sections between pages
     const vids = [...document.querySelectorAll('.vindex video')];
     vids.forEach((el, n) => { el.addEventListener('click', () => open(vids, n, 'Films')); });
+    document.querySelectorAll('.wi img').forEach(el => { el.addEventListener('click', () => open([el], 0, 'Render')); });
   }, 0));
 })();
 </script>
