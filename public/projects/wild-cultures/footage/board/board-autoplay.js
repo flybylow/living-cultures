@@ -85,11 +85,16 @@
     });
   };
 
-  const scrollToViewerFilm = () => {
-    if (location.hash !== '#update-viewer') return;
-    const block = document.getElementById('update-viewer');
-    if (block) block.scrollIntoView({ block: 'start' });
-    kickWv();
+  const scrollToViewerBlock = () => {
+    const id =
+      location.hash === '#update-viewer'
+        ? 'update-viewer'
+        : location.hash === '#update-colony-viewer'
+          ? 'update-colony-viewer'
+          : '';
+    if (!id) return;
+    document.getElementById(id)?.scrollIntoView({ block: 'start' });
+    if (id === 'update-viewer') kickWv();
   };
 
   function boot() {
@@ -124,10 +129,10 @@
 
   window.addEventListener('load', () => {
     [0, 200, 800, 2000].forEach((ms) => setTimeout(() => {
-      scrollToViewerFilm();
+      scrollToViewerBlock();
       kickWv();
     }, ms));
   });
   window.addEventListener('pageshow', () => setTimeout(kickWv, 0));
-  window.addEventListener('hashchange', () => setTimeout(scrollToViewerFilm, 0));
+  window.addEventListener('hashchange', () => setTimeout(scrollToViewerBlock, 0));
 })();
