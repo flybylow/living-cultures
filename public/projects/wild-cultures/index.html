@@ -104,9 +104,9 @@
 .todo { border:2px dashed #5a524a; background:transparent; display:flex; align-items:center; justify-content:center;
   text-align:center; padding:24px; color:#a89f93; font-size:20px; line-height:1.4; }
 .todo span { color:#c67b4e; display:block; font-size:15px; letter-spacing:0.2em; text-transform:uppercase; margin-bottom:8px; }
-/* cover · lab glass — true circle, crisp rim */
-.cover .bg { overflow:hidden; position:absolute; right:0; top:0; bottom:0; width:52%; background:#141210; }
-.cover-well { position:absolute; left:50%; top:50%; width:min(84vmin,920px); height:min(84vmin,920px); max-height:min(84vh,920px); max-width:min(84vh,920px);
+/* cover · lab glass circle over full-bleed field */
+.cover .bg { overflow:hidden; position:absolute; inset:0; width:100%; background:#141210; }
+.cover-well { position:absolute; left:63%; top:50%; width:min(78vmin,880px); height:min(78vmin,880px); max-height:min(82vh,880px); max-width:min(82vh,880px);
   transform:translate(-50%,-50%); overflow:hidden; border-radius:50%; aspect-ratio:1/1;
   -webkit-mask-image:radial-gradient(circle at 50% 50%,#000 0%,#000 72%,rgba(0,0,0,.92) 80%,rgba(0,0,0,.35) 90%,transparent 96%);
   mask-image:radial-gradient(circle at 50% 50%,#000 0%,#000 72%,rgba(0,0,0,.92) 80%,rgba(0,0,0,.35) 90%,transparent 96%);
@@ -172,12 +172,13 @@
   .copy { display:flex; }
   .kicker { font-size:13px; } .rule { width:56px; margin-bottom:16px; }
   .head { font-size:34px !important; } .cover .head { font-size:52px !important; }
-  #p00-stage .head { font-size:38px !important; }
+  #p00-stage .head { font-size:46px !important; }
   .sub, .pt { font-size:17px; } .body { font-size:15px; } .cover .line { font-size:22px; margin-top:24px; }
-  #p00-stage .line { font-size:18px !important; margin-top:20px; }
+  #p00-stage .line { font-size:21px !important; margin-top:24px; }
   .cover .sub { font-size:13px; }
-  #p00-stage .sub { font-size:12px !important; letter-spacing:.18em; }
-  #p00-stage .kicker { font-size:11px; }
+  #p00-stage .sub { font-size:13px !important; letter-spacing:.16em; }
+  #p00-stage .kicker { font-size:12px; }
+  #p00-stage > .foot { position:static !important; margin-top:28px; }
   .pill { font-size:12px; margin-top:18px; } .credit { font-size:12px; }
   .grid { display:grid; grid-template-columns:1fr 1fr !important; grid-template-rows:none !important; gap:8px; margin-top:24px; }
   .grid .cell { aspect-ratio:4/3; grid-row:auto !important; grid-column:auto !important; }
