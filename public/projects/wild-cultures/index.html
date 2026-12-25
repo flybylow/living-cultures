@@ -104,21 +104,20 @@
 .todo { border:2px dashed #5a524a; background:transparent; display:flex; align-items:center; justify-content:center;
   text-align:center; padding:24px; color:#a89f93; font-size:20px; line-height:1.4; }
 .todo span { color:#c67b4e; display:block; font-size:15px; letter-spacing:0.2em; text-transform:uppercase; margin-bottom:8px; }
-/* cover · lab glass vessel (oval, feathered) */
+/* cover · lab glass — true circle, crisp rim */
 .cover .bg { overflow:hidden; position:absolute; right:0; top:0; bottom:0; width:52%; background:#141210; }
-.cover-well { position:absolute; left:50%; top:50%; width:min(90%,1120px); height:min(68%,820px); transform:translate(-50%,-50%);
-  overflow:hidden; border-radius:50% / 44%;
-  -webkit-mask-image:radial-gradient(ellipse 100% 100% at 50% 51%,#000 0%,#000 46%,rgba(0,0,0,.88) 60%,rgba(0,0,0,.52) 74%,rgba(0,0,0,.18) 86%,transparent 97%);
-  mask-image:radial-gradient(ellipse 100% 100% at 50% 51%,#000 0%,#000 46%,rgba(0,0,0,.88) 60%,rgba(0,0,0,.52) 74%,rgba(0,0,0,.18) 86%,transparent 97%);
-  box-shadow:inset 0 0 0 1px rgba(214,228,236,.14),inset 0 2px 0 rgba(255,255,255,.07),inset 0 -48px 90px rgba(8,10,12,.45); }
-.cover-well::before { content:''; position:absolute; inset:0; z-index:3; pointer-events:none; border-radius:inherit;
-  background:radial-gradient(ellipse 96% 94% at 50% 55%,transparent 38%,rgba(20,18,16,.06) 68%,rgba(20,18,16,.38) 100%); }
-.cover-well::after { content:''; position:absolute; inset:0; z-index:4; pointer-events:none; border-radius:inherit;
-  background:radial-gradient(ellipse 98% 96% at 48% 42%,rgba(255,255,255,.09) 0%,transparent 42%),
-    radial-gradient(ellipse 100% 100% at 50% 52%,transparent 54%,rgba(176,205,214,.1) 76%,rgba(20,18,16,.22) 94%);
-  box-shadow:inset 0 0 28px rgba(196,215,224,.07); }
+.cover-well { position:absolute; left:50%; top:50%; width:min(84vmin,920px); height:min(84vmin,920px); max-height:min(84vh,920px); max-width:min(84vh,920px);
+  transform:translate(-50%,-50%); overflow:hidden; border-radius:50%; aspect-ratio:1/1;
+  -webkit-mask-image:radial-gradient(circle at 50% 50%,#000 0%,#000 72%,rgba(0,0,0,.92) 80%,rgba(0,0,0,.35) 90%,transparent 96%);
+  mask-image:radial-gradient(circle at 50% 50%,#000 0%,#000 72%,rgba(0,0,0,.92) 80%,rgba(0,0,0,.35) 90%,transparent 96%);
+  box-shadow:inset 0 0 0 1px rgba(230,238,242,.22),inset 0 1px 0 rgba(255,255,255,.12); }
+.cover-well::before { content:''; position:absolute; inset:0; z-index:3; pointer-events:none; border-radius:50%;
+  background:radial-gradient(circle at 50% 58%,transparent 55%,rgba(12,11,10,.22) 100%); }
+.cover-well::after { content:''; position:absolute; inset:0; z-index:4; pointer-events:none; border-radius:50%;
+  background:radial-gradient(circle at 38% 32%,rgba(255,255,255,.11) 0%,transparent 38%);
+  box-shadow:inset 0 0 0 1px rgba(200,215,222,.08); }
 .cover .bg::after { content:''; position:absolute; inset:0; z-index:5; pointer-events:none;
-  background:radial-gradient(ellipse 82% 64% at 50% 51%,transparent 28%,rgba(20,18,16,.28) 56%,rgba(20,18,16,.9) 86%); }
+  background:radial-gradient(circle at 50% 50%,transparent 36%,rgba(20,18,16,.32) 58%,rgba(20,18,16,.88) 82%); }
 .cover-photo { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 46%; transform-origin:50% 52%;
   transition:opacity .7s ease; will-change:transform; filter:saturate(.85) contrast(.88) brightness(.94); }
 .cover-reel { position:absolute; inset:0; z-index:1; opacity:0; transition:opacity .65s ease; transform-origin:50% 52%; will-change:transform; }
