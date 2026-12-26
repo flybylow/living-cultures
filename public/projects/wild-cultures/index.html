@@ -868,6 +868,7 @@
 <figure><video src="footage/board/videos/update-organisms.mp4" poster="footage/board/videos/update-organisms.jpg" muted loop playsinline preload="none" aria-label="One organism, up close, 20 Dec 2026"></video><img class="shot" src="footage/board/videos/update-organisms.jpg" alt=""><figcaption>Update · 20 Dec · organism</figcaption></figure>
 <figure><video src="footage/board/videos/update-viewer-section.mp4?v=6" poster="footage/board/videos/update-viewer-section.jpg?v=6" muted loop playsinline preload="metadata" aria-label="25 Dec organism viewer, zoom in"></video><img class="shot" src="footage/board/videos/update-viewer-section.jpg?v=6" alt=""><figcaption>25 Dec · organism viewer · zoom in</figcaption></figure>
 <figure><video src="footage/board/videos/update-organism-viewer.mp4?v=2" poster="footage/board/videos/update-organism-viewer.jpg?v=2" muted loop playsinline preload="metadata" aria-label="25 Dec colony viewer, scope capture"></video><img class="shot" src="footage/board/videos/update-organism-viewer.jpg?v=2" alt=""><figcaption>25 Dec · colony viewer</figcaption></figure>
+<figure><img src="footage/board/installation-overview.jpg?v=1" alt="Installation presentation, 3D render overview."><figcaption>26 Dec · installation · presentation</figcaption></figure>
 <figure><video src="footage/board/where-do-we-come-from.mp4" poster="footage/board/where-do-we-come-from.jpg" muted loop playsinline preload="none" aria-label="Where it started"></video><img class="shot" src="footage/board/where-do-we-come-from.jpg" alt=""><figcaption>Where it started</figcaption></figure>
   </div>
 </section>
@@ -1682,6 +1683,47 @@
   </div></template></lc-page>
 </div>
 
+<lc-page id="update-installation"><template><style>
+@font-face { font-family:'Playfair Display'; src:url(footage/fonts/playfair-400.ttf); font-weight:400; }
+@font-face { font-family:'Playfair Display'; src:url(footage/fonts/playfair-700.ttf); font-weight:700; }
+@font-face { font-family:'Inter'; src:url(footage/fonts/inter-400.ttf); font-weight:400; }
+@font-face { font-family:'Inter'; src:url(footage/fonts/inter-500.ttf); font-weight:500; }
+* { box-sizing:border-box; margin:0; padding:0; }
+#root { width:1920px; height:1080px; position:relative; overflow:hidden; background:#141210; color:#f2ebe3; font-family:Inter,sans-serif; }
+.glow { position:absolute; inset:0; background:radial-gradient(900px 700px at 72% 38%, rgba(198,123,78,0.09), rgba(20,18,16,0) 70%); }
+.copy { position:absolute; left:96px; top:96px; width:600px; display:flex; flex-direction:column; }
+.rule { width:96px; height:2px; background:#c67b4e; margin-bottom:26px; }
+.kicker { font-size:22px; letter-spacing:0.22em; text-transform:uppercase; color:#c67b4e; margin-bottom:20px; }
+.kicker b { font-weight:500; color:#f2ebe3; margin-right:14px; }
+.head { font-family:'Playfair Display',serif; font-weight:700; font-size:56px; line-height:1.08; letter-spacing:-0.02em; }
+.sub { margin-top:22px; font-size:23px; line-height:1.45; color:#a89f93; }
+.body { margin-top:18px; font-size:20px; line-height:1.5; color:#6f675e; font-style:italic; }
+.pill { display:inline-block; margin-top:26px; padding:9px 20px; border-radius:40px; font-size:18px; letter-spacing:0.14em; text-transform:uppercase; align-self:flex-start; border:1.5px dashed #c67b4e; color:#c67b4e; background:transparent; }
+.foot { position:absolute; left:96px; right:96px; bottom:44px; display:flex; justify-content:space-between; font-size:16px; letter-spacing:0.16em; text-transform:uppercase; color:#6f675e; }
+.grid { position:absolute; left:700px; top:80px; right:80px; bottom:110px; display:grid; grid-template-columns:repeat(4,1fr); grid-template-rows:minmax(0,1fr) minmax(0,0.42fr); gap:12px; }
+.cell { position:relative; overflow:hidden; background:#12100e; border-radius:2px; cursor:zoom-in; }
+.cell img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.cell.wide { grid-column:span 4; }
+.cell .cap { position:absolute; left:10px; bottom:10px; font-size:13px; letter-spacing:0.12em; text-transform:uppercase; color:#f2ebe3; background:rgba(20,18,16,0.72); padding:5px 9px; pointer-events:none; }
+#root .pg { position:absolute; inset:0; overflow:hidden; background:#141210; }
+:host{display:block}
+@media (max-width: 900px) {
+  #root { width:100% !important; height:auto !important; position:relative !important; }
+  .pg { position:relative !important; inset:auto !important; height:auto !important; overflow:visible !important; padding:36px 22px 28px; }
+  .glow { display:none; }
+  .copy, .grid, .foot { position:static !important; width:auto !important; }
+  .copy { display:flex; }
+  .head { font-size:34px !important; }
+  .sub, .body { font-size:15px; }
+  .grid { margin-top:20px; grid-template-rows:auto !important; }
+  .grid .cell.wide { grid-column:1 / -1 !important; aspect-ratio:16/10; }
+  .grid .cell:not(.wide) { aspect-ratio:4/3; }
+  .foot { margin-top:26px; font-size:10px; }
+}
+</style><div id="root">
+    <div id="up7-stage" class="clip pg" data-start="0" data-duration="4.0" data-track-index="0"><div class="glow"></div><div class="copy"><div class="kicker"><b>Presentation</b> · 26 Dec 2026</div><div class="rule"></div><h2 class="head">The installation in the room.</h2><p class="sub">How the actual presentation could read in the gallery: vessels and tiles on the bench, the viewing machine, and the work around it as one installation.</p><p class="body">3D renders for inspiration—not photography of a built setup.</p><span class="pill">Visualisation</span></div><div class="grid"><div class="cell wide"><img src="footage/board/installation-overview.jpg?v=1" alt="Gallery presentation of the Wild Cultures installation, 3D render."><span class="cap">Installation · overview</span></div><div class="cell"><img src="footage/board/installation-vessels-tiles.jpg?v=1" alt="Close-up of vessels and tiles on the bench, 3D render."><span class="cap">Vessels &amp; tiles</span></div><div class="cell"><img src="footage/board/installation-motor.jpg?v=1" alt="Close-up of the motor and rotor rig, 3D render."><span class="cap">Rotor · motor</span></div><div class="cell"><img src="footage/board/installation-viewer.jpg?v=1" alt="Close-up of the petri viewing machine, 3D render."><span class="cap">Viewing machine</span></div></div><div class="foot"><span>Wild Cultures · EHIN 2026 · Added after submission</span><span>Presentation</span></div></div></div>
+  </div></template></lc-page>
+
 <section id="parent-vessel" class="gs" aria-labelledby="gs-title">
   <div class="gs-gloss"><img src="footage/board/large/update-render-stack.jpg?v=2" alt="Glossy rendered vessel, close-up." data-cap="Parent vessel · glossy render"></div>
   <canvas class="gs-spiral" data-spiral-vessel aria-hidden="true"></canvas>
@@ -1739,7 +1781,7 @@ customElements.define('lc-page', LcPage);
   <div class="bar"></div></div>
 <script>
 (() => {
-  const LARGE = new Set(["footer-petri-table.jpg", "update-shewanella-cell.jpg", "update-shewanella-mtrcab.jpg", "update-shewanella-omca.jpg", "update-shewanella-motor.jpg", "update-viewer-section.jpg", "update-organism-viewer.jpg", "update-bamboo.jpg", "update-exploded.jpg", "update-render-side.jpg", "update-render-grove.jpg", "update-print-assembled.jpg", "update-print-pieces.jpg", "update-render-stack.jpg", "update-wasp.jpg", "update-clay-balls.jpg", "update-old-clay.jpg", "update-coils.jpg", "update-family-tree.jpg", "update-stack.jpg", "update-stack-list.jpg", "update-grove.jpg", "update-syringe.jpg", "update-first-lines.jpg", "update-blue-sheets.jpg", "update-blue-fine.jpg", "fired-vessels-top.jpg", "fired-vessel-side.jpg", "orange-bowl.jpg", "cast-wet.jpg", "clay-figures.jpg", "co2-clay-soil-cups.jpg", "co2-five-boxes.jpg", "co2-graph.jpg", "co2-mixed-soil.jpg", "co2-sensor.jpg", "cover-vessel.jpg", "glaze-tiles-rows.jpg", "glaze-workshop-hands.jpg", "glazed-vase.jpg", "led-ring.jpg", "led-strip.jpg", "map-wild-clay-dark.jpg", "mould-mother.jpg", "mudflat.jpg", "oedelem-garden.jpg", "plotter-lines.jpg", "ring-sketch.jpg", "riverbank-naz.jpg", "syringe-extruder.jpg", "tile-frame.jpg", "tile-moulds.jpg", "tile-pressed.jpg", "ultimaker.jpg", "install-rig.jpg", "install-syringe.jpg", "vessels-green-line.jpg", "install-tile.jpg", "sketch-dark.jpg", "step-cups.jpg", "step-vessels.jpg"]);
+  const LARGE = new Set(["installation-overview.jpg","installation-vessels-tiles.jpg","installation-motor.jpg","installation-viewer.jpg","footer-petri-table.jpg", "update-shewanella-cell.jpg", "update-shewanella-mtrcab.jpg", "update-shewanella-omca.jpg", "update-shewanella-motor.jpg", "update-viewer-section.jpg", "update-organism-viewer.jpg", "update-bamboo.jpg", "update-exploded.jpg", "update-render-side.jpg", "update-render-grove.jpg", "update-print-assembled.jpg", "update-print-pieces.jpg", "update-render-stack.jpg", "update-wasp.jpg", "update-clay-balls.jpg", "update-old-clay.jpg", "update-coils.jpg", "update-family-tree.jpg", "update-stack.jpg", "update-stack-list.jpg", "update-grove.jpg", "update-syringe.jpg", "update-first-lines.jpg", "update-blue-sheets.jpg", "update-blue-fine.jpg", "fired-vessels-top.jpg", "fired-vessel-side.jpg", "orange-bowl.jpg", "cast-wet.jpg", "clay-figures.jpg", "co2-clay-soil-cups.jpg", "co2-five-boxes.jpg", "co2-graph.jpg", "co2-mixed-soil.jpg", "co2-sensor.jpg", "cover-vessel.jpg", "glaze-tiles-rows.jpg", "glaze-workshop-hands.jpg", "glazed-vase.jpg", "led-ring.jpg", "led-strip.jpg", "map-wild-clay-dark.jpg", "mould-mother.jpg", "mudflat.jpg", "oedelem-garden.jpg", "plotter-lines.jpg", "ring-sketch.jpg", "riverbank-naz.jpg", "syringe-extruder.jpg", "tile-frame.jpg", "tile-moulds.jpg", "tile-pressed.jpg", "ultimaker.jpg", "install-rig.jpg", "install-syringe.jpg", "vessels-green-line.jpg", "install-tile.jpg", "sketch-dark.jpg", "step-cups.jpg", "step-vessels.jpg"]);
   const lb = document.getElementById('lb'), fig = lb.querySelector('figure'), bar = lb.querySelector('.bar');
   let items = [], i = 0, title = '';
   const big = el => { const s = el.getAttribute('src') || ''; const n = s.split('/').pop();
@@ -1780,6 +1822,8 @@ customElements.define('lc-page', LcPage);
     // full-width video sections between pages
     const vids = [...document.querySelectorAll('.vindex video')];
     vids.forEach((el, n) => { el.addEventListener('click', () => open(vids, n, 'Films')); });
+    const filmImgs = [...document.querySelectorAll('.vindex figure>img:not(.shot)')];
+    filmImgs.forEach((el, n) => { el.addEventListener('click', () => open(filmImgs, n, 'Films')); });
     document.querySelectorAll('.wi img, .gs-gloss img').forEach(el => { el.addEventListener('click', () => open([el], 0, 'Parent vessel')); });
     document.querySelectorAll('[data-spiral-vessel]').forEach(c => window.SpiralVessel && SpiralVessel.attach(c));
     const bfHero = document.querySelector('.bf-hero');
