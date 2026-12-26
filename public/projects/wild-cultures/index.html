@@ -35,21 +35,23 @@
     .gs-copy{position:relative;transform:none;top:auto;left:auto;width:auto;padding:28px 22px 24px}
     .gs-gloss{position:relative;aspect-ratio:4/3}
     .gs-gloss::after{background:linear-gradient(180deg,transparent 20%,rgba(20,18,16,.92) 88%)}}
-  .updates-band{max-width:1920px;margin:40px auto 4px;padding:0 clamp(16px,5%,96px);font-family:Inter,sans-serif;display:flex;align-items:center;gap:clamp(12px,2vw,28px);color:#6f675e}
-  .updates-band .updates-type{font-size:clamp(12px,1.15vw,20px);letter-spacing:.26em;text-transform:uppercase;color:#c67b4e;font-weight:500;white-space:nowrap}
-  .updates-band .updates-rule{flex:1;height:1px;background:#2c2824}
-  .updates-band .updates-note{font-size:clamp(10px,.95vw,15px);letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
-  .vindex{position:relative;width:100%;max-width:1920px;margin:0 auto 12px;aspect-ratio:16/9;background:#141210;overflow:hidden;color:#f2ebe3;font-family:Inter,sans-serif}
-  .vindex-grid{position:absolute;left:4%;top:7%;right:4%;bottom:7%;display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:14px}
-  .vindex figure{position:relative;margin:0;overflow:hidden;background:#1d1a17;cursor:zoom-in}
-  .vindex video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .section-band{max-width:1920px;margin:40px auto 4px;padding:0 clamp(16px,5%,96px);font-family:Inter,sans-serif;display:flex;align-items:center;gap:clamp(12px,2vw,28px);color:#6f675e}
+  .section-band .section-type{font-size:clamp(12px,1.15vw,20px);letter-spacing:.26em;text-transform:uppercase;color:#c67b4e;font-weight:500;white-space:nowrap}
+  .section-band .section-rule{flex:1;height:1px;background:#2c2824}
+  .section-band .section-note{font-size:clamp(10px,.95vw,15px);letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+  .section-band--stack{flex-direction:column;align-items:flex-start;gap:10px}
+  .section-band--stack .section-rule{width:96px;flex:0 0 auto}
+  .vindex{position:relative;width:100%;max-width:1920px;margin:0 auto 12px;padding:8px clamp(16px,4%,80px) clamp(24px,3vw,36px);background:#141210;color:#f2ebe3;font-family:Inter,sans-serif}
+  .vindex-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+  .vindex figure{position:relative;margin:0;aspect-ratio:16/10;overflow:hidden;background:#1d1a17;cursor:zoom-in}
+  .vindex video,.vindex figure>img:not(.shot){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
   .vindex figure .shot,.bf-vid .shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;pointer-events:none;transition:opacity .2s}
   .vindex figure:hover .shot,.bf-vid:hover .shot{opacity:0}
   .vindex figcaption{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:28px 14px 12px;font:500 13px/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#f2ebe3;background:linear-gradient(transparent,rgba(11,10,9,.9) 46%);pointer-events:none}
+  @media (max-width:1200px){ .vindex-grid{grid-template-columns:repeat(4,minmax(0,1fr))} }
   @media (max-width:900px){
-    .vindex{aspect-ratio:auto;padding:28px 16px 16px}
-    .vindex-grid{position:static;display:grid;grid-template-columns:1fr 1fr;gap:8px}
-    .vindex figure{aspect-ratio:16/10}
+    .vindex{padding:20px 16px 16px}
+    .vindex-grid{grid-template-columns:1fr 1fr;gap:8px}
   }
 
 
@@ -57,8 +59,11 @@
   .bf-hero{position:relative;height:clamp(56px,7vh,96px);overflow:hidden;background:#0b0a09}
   .bf-hero img{width:100%;height:100%;object-fit:cover;object-position:50% 38%;display:block;opacity:.85}
   .bf-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,18,16,.92) 0%,rgba(20,18,16,.35) 42%,rgba(20,18,16,.92) 100%);pointer-events:none}
-  .bf-in{display:flex;align-items:center;justify-content:space-between;gap:32px;padding:22px clamp(16px,5%,96px) 28px}
-  .bf-line{margin:0;font:500 13px/1.4 Inter,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#a89f93}
+  .bf-in{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;padding:22px clamp(16px,5%,96px) 28px}
+  .bf-meta{display:flex;flex-direction:column;gap:8px;max-width:min(520px,60%)}
+  .bf-project{margin:0;font:500 12px/1.4 Inter,system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#c67b4e}
+  .bf-line{margin:0;font:500 13px/1.4 Inter,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#a89f93}
+  .bf-tag{margin:4px 0 0;font:400 12px/1.45 Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#6f675e}
   .bf-nav{display:flex;flex-direction:column;align-items:flex-end;gap:10px;flex:0 0 auto}
   .bf-nav a{color:#a89f93;text-decoration:none;font-size:12px;letter-spacing:.18em;text-transform:uppercase;border-bottom:1px solid transparent;padding-bottom:2px}
   .bf-nav a.bf-top{color:#c67b4e}
@@ -853,9 +858,11 @@
 </style><div id="root">
     <div data-hf-id="hf-pd4n" id="p05-stage" class="clip pg" data-start="0" data-duration="4.0" data-track-index="0"><div data-hf-id="hf-2s7n" class="glow"></div><div data-hf-id="hf-bdx3" class="copy"><div data-hf-id="hf-oovb" class="kicker"><b data-hf-id="hf-3e75">07</b>Writing back</div><div data-hf-id="hf-a46i" class="rule"></div><h2 data-hf-id="hf-eovu" class="head" data-var-text="p05_head">Full circle</h2><p data-hf-id="hf-c84z" class="sub" data-var-text="p05_sub">Clay has always kept the record of life. Now we try to write back into it.</p><p data-hf-id="hf-2c93" class="body" data-var-text="p05_body">While its cultures live, each vessel gathers data. That record is printed back onto tiles in glaze, and the fire fixes it.</p><span data-hf-id="hf-tevk" class="pill half">Done + in progress</span></div><div data-hf-id="hf-l9t5" class="grid" style="grid-template-columns:1fr 1fr 1fr 1fr; grid-template-rows:1fr 1fr;"><div data-hf-id="hf-27v4" class="cell"><img data-hf-id="hf-0rva" src="footage/board/ultimaker.jpg" alt="Old Ultimaker, reused"><span class="cap">Old Ultimaker, reused</span></div><div data-hf-id="hf-ir6w" class="cell"><video src="footage/board/videos/glazing-printer.mp4" poster="footage/board/videos/glazing-printer.jpg" muted loop playsinline preload="metadata"></video><span class="cap">Glazing printer</span></div><div data-hf-id="hf-hk9t" class="cell"><img data-hf-id="hf-5yow" src="footage/board/plotter-lines.jpg" alt="First printed lines"><span class="cap">First printed lines</span></div><div data-hf-id="hf-hyku" class="cell"><img data-hf-id="hf-aa2p" src="footage/board/mould-mother.jpg" alt="Plaster mother mould"><span class="cap">Plaster mother mould</span></div><div data-hf-id="hf-grnr" class="cell"><img data-hf-id="hf-3x34" src="footage/board/cast-wet.jpg" alt="Slip-cast vessel"><span class="cap">Slip-cast vessel</span></div><div class="cell" style="grid-column:span 2;"><img src="footage/board/fired-vessel-side.jpg" alt="Fired vessel, glaze test (no culture)"><span class="cap">Fired vessel, glaze test (no culture)</span></div><div data-hf-id="hf-h5ys" class="cell"><img data-hf-id="hf-a9jr" src="footage/board/vessels-green-line.jpg" alt="Line on clay vessel" style="object-position:58% 42%;"><span class="cap">Line on clay vessel</span></div></div><div data-hf-id="hf-mlgk" class="foot"><span data-hf-id="hf-80qc">Wild Cultures · EHIN 2026 · Residency, Kersnikova, Ljubljana</span><span data-hf-id="hf-x6jc">07 / 11</span></div></div>
   </div></template></lc-page>
-<section class="vindex" id="videos">
+<div class="section-band" id="films"><span class="section-type">Films</span><span class="section-rule" aria-hidden="true"></span><span class="section-note">Process reels · click to enlarge</span></div>
+<section class="vindex" id="videos" aria-label="Films">
   <div class="vindex-grid">
 <figure><video src="footage/board/videos/the-installation-5.mp4" poster="footage/board/videos/the-installation.jpg" muted loop playsinline preload="none" aria-label="The installation"></video><img class="shot" src="footage/board/videos/the-installation.jpg" alt=""><figcaption>The installation</figcaption></figure>
+<figure><video src="footage/board/videos/installation-square-6.mp4" poster="footage/board/install-rig.jpg" muted loop playsinline preload="none" aria-label="Installation layout, square format"></video><img class="shot" src="footage/board/install-rig.jpg" alt=""><figcaption>Installation · bench</figcaption></figure>
 <figure><video src="footage/board/videos/glazing-printer.mp4" poster="footage/board/videos/glazing-printer.jpg" muted loop playsinline preload="none" aria-label="Glazing printer"></video><img class="shot" src="footage/board/videos/glazing-printer.jpg" alt=""><figcaption>Glazing printer</figcaption></figure>
 <figure><video src="footage/board/videos/glazing-lab.mp4" poster="footage/board/videos/glazing-lab.jpg" muted loop playsinline preload="none" aria-label="Glazing lab"></video><img class="shot" src="footage/board/videos/glazing-lab.jpg" alt=""><figcaption>Glazing lab</figcaption></figure>
 <figure><video src="footage/board/videos/tile-making.mp4" poster="footage/board/videos/tile-making.jpg" muted loop playsinline preload="none" aria-label="Tile making"></video><img class="shot" src="footage/board/videos/tile-making.jpg" alt=""><figcaption>Tile making</figcaption></figure>
@@ -1197,7 +1204,7 @@
 </style><div id="root">
     <div id="p08-stage" class="clip pg" data-start="0" data-duration="4.0" data-track-index="0"><div class="glow"></div><div class="copy"><div class="kicker"><b>10</b>Timeline</div><div class="rule"></div><h2 class="head" data-var-text="p08_head">Three visits to Ljubljana.</h2><p class="sub" data-var-text="p08_sub">About 9 weeks on site in phase 1. Between visits the sensors keep logging and the work goes on remotely.</p><p class="body" data-var-text="p08_body">An Open Dirty Lab is a public session: local people dig wild clay, press it into tiles with living material from the same ground, and see with the scientists what works.</p><span class="pill open">During the residency</span></div><div class="tl big"><h4>Prelude · Oedelem, Belgium (self-initiated)</h4><div class="row"><b>Early 2027</b><span>Open Dirty Lab 0, on the farm clay where I grew up</span></div><h4 class="ph2">Phase 1 · Kersnikova, Ljubljana</h4><div class="row"><b>Early Feb</b><span>Remote: plan of approach with the scientists; choose the organisms</span></div><div class="row on"><b>Mid Feb–mid Mar</b><span>Visit 1 (about 4 weeks): field trip and first samples in the marsh; clay lab and biolab set up with sensors; Test 1 starts with a public tile-making workshop</span></div><div class="row"><b>Mid Mar–Apr</b><span>Remote: cultures live 3–4 weeks, tiles dry, all followed online</span></div><div class="row on"><b>May</b><span>Visit 2 (about 2 weeks): first firing (for example at Center Rog); feedback with the scientists; second run with fresh wet clay and a new colony</span></div><div class="row"><b>Jun–mid Aug</b><span>Remote: Test 2 followed online; printer and light developed at home</span></div><div class="row on"><b>Late Aug–Sep</b><span>Visit 3 (about 3 weeks): the installation comes together: fired tiles, colony data as light, the glaze printer writing on tiles; Open Dirty Lab 1 closes phase 1</span></div><h4 class="ph2">Phase 2 · LABoral, Gijón (if confirmed)</h4><div class="row"><b>Later</b><span>A second Open Dirty Lab; the computing side, light and sound</span></div><div class="row"><b>2028</b><span>Showcase at the host, then the EHIN group exhibition and symposium at ZKM, 13 Sep–22 Oct 2028</span></div></div><div class="foot"><span>Wild Cultures · EHIN 2026 · Residency, Kersnikova, Ljubljana</span><span>10 / 11</span></div></div>
   </div></template></lc-page>
-<div class="updates-band" id="updates"><span class="updates-type">Updates</span><span class="updates-rule" aria-hidden="true"></span><span class="updates-note">Added after submission</span></div>
+<div class="section-band section-band--stack" id="updates"><span class="section-type">Updates</span><span class="section-rule" aria-hidden="true"></span><span class="section-note">Added after submission</span></div>
 <lc-page id="update"><template><style>
     
 @font-face { font-family:'Playfair Display'; src:url(footage/fonts/playfair-400.ttf); font-weight:400; }
@@ -1688,42 +1695,74 @@
 @font-face { font-family:'Inter'; src:url(footage/fonts/inter-500.ttf); font-weight:500; }
 * { box-sizing:border-box; margin:0; padding:0; }
 #root { width:1920px; height:1080px; position:relative; overflow:hidden; background:#141210; color:#f2ebe3; font-family:Inter,sans-serif; }
-.glow { position:absolute; inset:0; background:radial-gradient(900px 700px at 72% 38%, rgba(198,123,78,0.09), rgba(20,18,16,0) 70%); }
-.copy { position:absolute; left:96px; top:96px; width:600px; display:flex; flex-direction:column; }
+.glow { display:none; }
+#up7-stage .grid { position:absolute; inset:0; display:block; }
+#up7-stage .install-scrim { position:absolute; inset:0; z-index:1; pointer-events:none;
+  background:
+    radial-gradient(ellipse 75% 95% at 16% 42%, rgba(14,12,10,0.72) 0%, rgba(14,12,10,0) 68%),
+    linear-gradient(102deg, rgba(14,12,10,0.94) 0%, rgba(14,12,10,0.82) 20%, rgba(14,12,10,0.52) 38%, rgba(14,12,10,0.16) 52%, rgba(14,12,10,0) 66%); }
+#up7-stage .copy { position:absolute; left:72px; top:72px; width:min(520px, 40%); z-index:2; display:flex; flex-direction:column; }
 .rule { width:96px; height:2px; background:#c67b4e; margin-bottom:26px; }
 .kicker { font-size:22px; letter-spacing:0.22em; text-transform:uppercase; color:#c67b4e; margin-bottom:20px; }
 .kicker b { font-weight:500; color:#f2ebe3; margin-right:14px; }
-.head { font-family:'Playfair Display',serif; font-weight:700; font-size:56px; line-height:1.08; letter-spacing:-0.02em; }
-.sub { margin-top:22px; font-size:23px; line-height:1.45; color:#a89f93; }
-.body { margin-top:18px; font-size:20px; line-height:1.5; color:#6f675e; font-style:italic; }
-.pill { display:inline-block; margin-top:26px; padding:9px 20px; border-radius:40px; font-size:18px; letter-spacing:0.14em; text-transform:uppercase; align-self:flex-start; border:1.5px dashed #c67b4e; color:#c67b4e; background:transparent; }
-.foot { position:absolute; left:96px; right:96px; bottom:44px; display:flex; justify-content:space-between; font-size:16px; letter-spacing:0.16em; text-transform:uppercase; color:#6f675e; }
-.grid { position:absolute; left:700px; top:80px; right:80px; bottom:110px; display:block; }
-.install-map { position:relative; width:100%; height:100%; overflow:hidden; background:#12100e; border-radius:2px; }
-.install-map .install-overview { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; cursor:zoom-in; }
+.head { font-family:'Playfair Display',serif; font-weight:700; font-size:56px; line-height:1.08; letter-spacing:-0.02em; text-shadow:0 1px 28px rgba(20,18,16,0.45); }
+#up7-stage .sub { margin-top:22px; font-size:23px; line-height:1.45; color:#d4ccc3; }
+#up7-stage .body { margin-top:18px; font-size:20px; line-height:1.5; color:#b8aea3; font-style:italic; }
+.pill { display:inline-block; margin-top:26px; padding:9px 20px; border-radius:40px; font-size:18px; letter-spacing:0.14em; text-transform:uppercase; align-self:flex-start; border:1.5px dashed #c67b4e; color:#c67b4e; background:rgba(20,18,16,0.35); }
+#up7-stage .foot { position:absolute; left:0; right:0; bottom:0; z-index:2; display:flex; justify-content:space-between; padding:36px 72px 40px;
+  font-size:16px; letter-spacing:0.16em; text-transform:uppercase; color:rgba(242,235,227,0.62);
+  background:linear-gradient(180deg, rgba(20,18,16,0) 0%, rgba(20,18,16,0.42) 55%, rgba(20,18,16,0.62) 100%); }
+.install-map { position:relative; width:100%; height:100%; overflow:hidden; background:#12100e; border-radius:0; }
+.install-map .install-overview { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; cursor:default; }
 .install-hotspots { position:absolute; inset:0; z-index:2; pointer-events:none; }
-.install-hotspot { position:absolute; pointer-events:auto; transform:translate(-50%,-50%); margin:0; font:500 11px/1.25 Inter,sans-serif; letter-spacing:0.14em; text-transform:uppercase; color:#f2ebe3; background:rgba(20,18,16,0.78); border:1px solid #c67b4e; padding:8px 11px; border-radius:2px; cursor:pointer; transition:background .2s,border-color .2s; }
-.install-hotspot:hover,.install-hotspot:focus-visible { background:rgba(198,123,78,0.35); border-color:#f2ebe3; outline:none; }
-.install-map .cap { position:absolute; left:10px; bottom:10px; z-index:3; font-size:13px; letter-spacing:0.12em; text-transform:uppercase; color:#f2ebe3; background:rgba(20,18,16,0.72); padding:5px 9px; pointer-events:none; }
+.install-hotspot { position:absolute; pointer-events:auto; transform:translate(-50%,-50%); margin:0; padding:0; border:0; background:transparent; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:8px; }
+.install-hotspot:hover .install-pin-label,.install-hotspot:focus-visible .install-pin-label { background:rgba(198,123,78,0.4); border-color:#f2ebe3; }
+.install-hotspot:focus-visible { outline:none; }
+.install-hotspot:focus-visible .install-pin .dot { box-shadow:0 0 0 3px rgba(242,235,227,0.45); }
+.install-pin { position:relative; width:68px; height:68px; flex-shrink:0; }
+.install-pin::after { content:''; position:absolute; left:50%; top:50%; width:100%; height:100%; border:2.5px solid rgba(255,255,255,0.72); border-radius:50%;
+  animation:install-pin-pulse 3.6s ease-out infinite; animation-delay:2.4s; transform:translate(-50%,-50%) scale(0.04); box-shadow:0 0 12px rgba(255,255,255,0.25); }
+.install-pin .dot { position:absolute; left:50%; top:50%; width:10px; height:10px; transform:translate(-50%,-50%); border-radius:50%; background:#fff;
+  border:2px solid rgba(255,255,255,0.95); box-shadow:0 0 8px rgba(255,255,255,0.95), 0 0 22px rgba(198,123,78,0.85); }
+.install-pin .ring { position:absolute; left:50%; top:50%; width:100%; height:100%; margin:0; border:2.5px solid rgba(255,255,255,0.85); border-radius:50%;
+  animation:install-pin-pulse 3.6s ease-out infinite; transform:translate(-50%,-50%) scale(0.05); box-shadow:0 0 10px rgba(255,255,255,0.2); }
+.install-pin .ring:nth-child(2) { animation-delay:1.2s; border-color:rgba(255,248,240,0.78); }
+@keyframes install-pin-pulse {
+  0% { transform:translate(-50%,-50%) scale(0.04); opacity:0.95; }
+  55% { opacity:0.35; }
+  100% { transform:translate(-50%,-50%) scale(1.55); opacity:0; }
+}
+.install-pin-label { font:500 11px/1.3 Inter,sans-serif; letter-spacing:0.14em; text-transform:uppercase; color:#faf6f1;
+  background:rgba(10,9,8,0.92); border:1px solid rgba(242,235,227,0.38); padding:7px 12px; border-radius:2px; white-space:nowrap;
+  box-shadow:0 6px 24px rgba(0,0,0,0.5); text-shadow:0 1px 3px rgba(0,0,0,0.55); transition:background .2s,border-color .2s,box-shadow .2s; }
+@media (prefers-reduced-motion: reduce) {
+  .install-pin .ring, .install-pin::after { animation:none; opacity:0.45; transform:translate(-50%,-50%) scale(0.78); }
+}
+.install-map .cap { display:none; }
 .install-zoom-src { position:absolute; width:0; height:0; opacity:0; pointer-events:none; }
 #root .pg { position:absolute; inset:0; overflow:hidden; background:#141210; }
 :host{display:block}
 @media (max-width: 900px) {
   #root { width:100% !important; height:auto !important; position:relative !important; }
   .pg { position:relative !important; inset:auto !important; height:auto !important; overflow:visible !important; padding:36px 22px 28px; }
-  .glow { display:none; }
-  .copy, .grid, .foot { position:static !important; width:auto !important; }
-  .copy { display:flex; }
-  .head { font-size:34px !important; }
-  .sub, .body { font-size:15px; }
-  .grid { margin-top:20px; height:auto !important; min-height:0; }
-  .install-map { aspect-ratio:16/10; height:auto; }
-  .install-hotspots { position:static; display:flex; flex-wrap:wrap; gap:8px; padding:12px 0 0; pointer-events:auto; }
-  .install-hotspot { position:static; transform:none; }
-  .foot { margin-top:26px; font-size:10px; }
+  #up7-stage.pg { padding:0; min-height:min(92vh, 720px); overflow:hidden !important; }
+  #up7-stage .grid { position:absolute !important; inset:0 !important; width:auto !important; margin:0 !important; height:auto !important; min-height:0; }
+  #up7-stage .install-map { aspect-ratio:auto; height:100% !important; min-height:min(92vh, 720px); }
+  #up7-stage .install-scrim {
+    background:
+      radial-gradient(ellipse 120% 55% at 50% 0%, rgba(14,12,10,0.88) 0%, rgba(14,12,10,0) 70%),
+      linear-gradient(180deg, rgba(14,12,10,0.96) 0%, rgba(14,12,10,0.82) 28%, rgba(14,12,10,0.38) 50%, rgba(14,12,10,0.08) 62%, rgba(14,12,10,0) 74%);
+  }
+  #up7-stage .copy { position:absolute !important; left:22px !important; right:22px !important; top:28px !important; width:auto !important; display:flex; }
+  #up7-stage .head { font-size:34px !important; }
+  #up7-stage .sub, #up7-stage .body { font-size:15px; }
+  #up7-stage .foot { position:absolute !important; margin:0 !important; padding:28px 22px 22px; font-size:10px; }
+  .install-hotspots { position:absolute; inset:auto; left:0; right:0; bottom:0; display:flex; flex-wrap:wrap; gap:8px; padding:0 14px 56px; pointer-events:auto; z-index:3; justify-content:center; }
+  .install-hotspot { position:static; transform:none; flex-direction:row; }
+  .install-pin { width:52px; height:52px; }
 }
 </style><div id="root">
-    <div id="up7-stage" class="clip pg" data-start="0" data-duration="4.0" data-track-index="0"><div class="glow"></div><div class="copy"><div class="kicker"><b>Presentation</b> · 26 Dec 2026</div><div class="rule"></div><h2 class="head">The installation in the room.</h2><p class="sub">How the actual presentation could read in the gallery: vessels and tiles on the bench, the viewing machine, and the work around it as one installation.</p><p class="body">3D renders for inspiration—not photography of a built setup.</p><span class="pill">Visualisation</span></div><div class="grid"><div class="install-map" data-install-map><img class="install-overview" src="footage/board/installation-overview.jpg?v=2" alt="Gallery presentation of the Wild Cultures installation, 3D render."><img class="install-zoom-src" src="footage/board/installation-vessels-tiles.jpg?v=2" alt="Vessels and tiles on the bench, 3D render."><img class="install-zoom-src" src="footage/board/installation-motor.jpg?v=2" alt="Motor and rotor rig, 3D render."><img class="install-zoom-src" src="footage/board/installation-viewer.jpg?v=2" alt="Petri viewing machine, 3D render."><div class="install-hotspots" role="group" aria-label="Zoom into the installation"><button type="button" class="install-hotspot" id="installation-vessels" data-zoom="1" style="left:40%;top:56%">Vessels &amp; tiles</button><button type="button" class="install-hotspot" id="installation-rotor" data-zoom="2" style="left:48%;top:20%">Rotor</button><button type="button" class="install-hotspot" id="installation-viewer" data-zoom="3" style="left:83%;top:50%">Viewer</button></div><span class="cap">Installation · click to zoom</span></div></div><div class="foot"><span>Wild Cultures · EHIN 2026 · Added after submission</span><span>Presentation</span></div></div></div>
+    <div id="up7-stage" class="clip pg" data-start="0" data-duration="4.0" data-track-index="0"><div class="grid"><div class="install-map" data-install-map><img class="install-overview" src="footage/board/installation-overview.jpg?v=2" alt="Gallery presentation of the Wild Cultures installation, 3D render."><img class="install-zoom-src" src="footage/board/installation-vessels-tiles.jpg?v=2" alt="Vessels and tiles on the bench, 3D render."><img class="install-zoom-src" src="footage/board/installation-motor.jpg?v=2" alt="Motor and rotor rig, 3D render."><img class="install-zoom-src" src="footage/board/installation-viewer.jpg?v=2" alt="Petri viewing machine, 3D render."><div class="install-hotspots" role="group" aria-label="Zoom into the installation"><button type="button" class="install-hotspot" id="installation-vessels" data-zoom="0" style="left:40%;top:56%"><span class="install-pin" aria-hidden="true"><span class="ring"></span><span class="ring"></span><span class="dot"></span></span><span class="install-pin-label">Vessels &amp; tiles</span></button><button type="button" class="install-hotspot" id="installation-rotor" data-zoom="1" style="left:48%;top:20%"><span class="install-pin" aria-hidden="true"><span class="ring"></span><span class="ring"></span><span class="dot"></span></span><span class="install-pin-label">Rotor</span></button><button type="button" class="install-hotspot" id="installation-viewer" data-zoom="2" style="left:71%;top:50%"><span class="install-pin" aria-hidden="true"><span class="ring"></span><span class="ring"></span><span class="dot"></span></span><span class="install-pin-label">Viewer</span></button></div></div></div><div class="install-scrim" aria-hidden="true"></div><div class="copy"><div class="kicker"><b>Presentation</b> · 26 Dec 2026</div><div class="rule"></div><h2 class="head">The installation in the room.</h2><p class="sub">How the actual presentation could read in the gallery: vessels and tiles on the bench, the viewing machine, and the work around it as one installation.</p><p class="body">3D renders for inspiration, not a built setup yet. Click hotspots to zoom.</p><span class="pill">Visualisation</span></div><div class="foot"><span>Wild Cultures · EHIN 2026 · Added after submission</span><span>Presentation</span></div></div></div>
   </div></template></lc-page>
 
 <section id="parent-vessel" class="gs" aria-labelledby="gs-title">
@@ -1742,7 +1781,7 @@
 </section>
 
 </main>
-<footer class="bf"><div class="bf-hero" aria-hidden="true"><img src="footage/board/footer-petri-table.jpg" alt="Petri table on the studio floor, cone lamps and colony screen."></div><div class="bf-in"><p class="bf-line">Where it started · Patterns in clay</p><nav class="bf-nav" aria-label="Footer"><a class="bf-top" href="#top">Go to top ↑</a><a href="/#prototypes">Prototypes →</a></nav></div></footer>
+<footer class="bf"><div class="bf-hero" aria-hidden="true"><img src="footage/board/footer-petri-table.jpg" alt="Petri table on the studio floor, cone lamps and colony screen."></div><div class="bf-in"><div class="bf-meta"><p class="bf-project">Wild Cultures · EHIN 2026</p><p class="bf-line">Residency · Kersnikova, Ljubljana</p><p class="bf-tag">Where it started · Patterns in clay</p></div><nav class="bf-nav" aria-label="Footer"><a class="bf-top" href="#top">Go to top ↑</a><a href="#videos">Films</a><a href="#updates">Updates</a><a href="/#prototypes">Prototypes →</a></nav></div></footer>
 <script>
 class LcPage extends HTMLElement {
   connectedCallback() {
@@ -1788,13 +1827,15 @@ customElements.define('lc-page', LcPage);
   let items = [], i = 0, title = '';
   const big = el => { const s = el.getAttribute('src') || ''; const n = s.split('/').pop();
     return LARGE.has(n) ? s.replace(/[^/]*$/, 'large/' + n) : s; };
-  const capOf = el => { if (el.dataset && el.dataset.cap) return el.dataset.cap; const p = el.parentNode; let s = el.nextElementSibling;
+  const capOf = el => { if (el.dataset && el.dataset.cap) return el.dataset.cap;
+    if (el.classList && el.classList.contains('install-zoom-src')) return el.getAttribute('alt') || '';
+    const p = el.parentNode; let s = el.nextElementSibling;
     while (s && !(s.classList && s.classList.contains('cap'))) s = s.nextElementSibling; if (s) return s.textContent;
     const c = p && p.querySelector && p.querySelector(':scope > .cap, :scope > .wv-label'); return c ? c.textContent : ''; };
   function show() {
     const el = items[i]; fig.innerHTML = '';
     let m;
-    const cp = capOf(el);
+    const cp = capOf(el) || el.getAttribute('alt') || '';
     if (el.tagName === 'VIDEO') { m = document.createElement('video'); m.src = el.getAttribute('src'); m.controls = true; m.autoplay = true; m.loop = true; m.playsInline = true; m.setAttribute('aria-label', el.getAttribute('aria-label') || cp || 'Film'); }
     else { m = document.createElement('img'); m.src = big(el); m.alt = el.getAttribute('alt') || cp || ''; }
     fig.appendChild(m);
@@ -1822,11 +1863,8 @@ customElements.define('lc-page', LcPage);
       list.forEach((el, n) => { el.style.cursor = 'zoom-in'; el.addEventListener('click', e => { e.preventDefault(); open(list, n, t); }); });
       const map = r.querySelector('[data-install-map]');
       if (map) {
-        const zoomImgs = [...map.querySelectorAll('.install-zoom-src')];
-        const overview = map.querySelector('.install-overview');
-        const gallery = overview ? [overview, ...zoomImgs] : zoomImgs;
+        const gallery = [...map.querySelectorAll('.install-zoom-src')];
         const zoomOpen = (i) => open(gallery, i, 'Installation');
-        if (overview) overview.addEventListener('click', () => zoomOpen(0));
         map.querySelectorAll('.install-hotspot').forEach((btn) => {
           btn.addEventListener('click', (e) => {
             e.stopPropagation();
@@ -1839,7 +1877,19 @@ customElements.define('lc-page', LcPage);
     const vids = [...document.querySelectorAll('.vindex video')];
     vids.forEach((el, n) => { el.addEventListener('click', () => open(vids, n, 'Films')); });
     const filmImgs = [...document.querySelectorAll('.vindex figure>img:not(.shot)')];
-    filmImgs.forEach((el, n) => { el.addEventListener('click', () => open(filmImgs, n, 'Films')); });
+    const installZoomList = () => {
+      const map = document.querySelector('#update-installation')?.shadowRoot?.querySelector('[data-install-map]');
+      return map ? [...map.querySelectorAll('.install-zoom-src')] : [];
+    };
+    filmImgs.forEach((el, n) => {
+      el.addEventListener('click', () => {
+        if ((el.getAttribute('src') || '').includes('installation-overview')) {
+          const g = installZoomList();
+          if (g.length) { open(g, 0, 'Installation'); return; }
+        }
+        open(filmImgs, n, 'Films');
+      });
+    });
     document.querySelectorAll('.wi img, .gs-gloss img').forEach(el => { el.addEventListener('click', () => open([el], 0, 'Parent vessel')); });
     document.querySelectorAll('[data-spiral-vessel]').forEach(c => window.SpiralVessel && SpiralVessel.attach(c));
   }, 0));
