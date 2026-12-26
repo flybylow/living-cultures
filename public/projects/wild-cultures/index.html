@@ -53,21 +53,19 @@
   }
 
 
-  .bf{max-width:1920px;margin:12px auto 0;background:#141210;color:#a89f93;font-family:Inter,system-ui,sans-serif}
-  .bf-hero{position:relative;width:100%;aspect-ratio:16/6;max-height:min(42vh,440px);overflow:hidden;background:#0b0a09;cursor:zoom-in}
-  .bf-hero img,.bf-hero video.bf-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;display:block}
-  .bf-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,10,9,.05) 0%,rgba(11,10,9,.55) 55%,rgba(20,18,16,.94) 100%);pointer-events:none}
-  .bf-in{position:absolute;z-index:1;left:0;right:0;bottom:0;display:flex;align-items:flex-end;justify-content:space-between;gap:32px;padding:clamp(20px,3vw,36px) clamp(16px,5%,96px);pointer-events:none}
-  .bf-nav a{pointer-events:auto}
-  .bf-k{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#a89f93;margin-bottom:6px}
-  .bf h3{margin:0;font:700 clamp(22px,2.4vw,28px)/1.15 'Playfair Display',Georgia,serif;color:#f2ebe3}
-  .bf-nav{display:flex;flex-direction:column;align-items:flex-end;gap:10px;flex:0 0 auto;padding-bottom:2px}
+  .bf{max-width:1920px;margin:8px auto 0;background:#141210;border-top:1px solid #2c2824;color:#a89f93;font-family:Inter,system-ui,sans-serif}
+  .bf-hero{position:relative;height:clamp(56px,7vh,96px);overflow:hidden;background:#0b0a09}
+  .bf-hero img{width:100%;height:100%;object-fit:cover;object-position:50% 38%;display:block;opacity:.85}
+  .bf-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,18,16,.92) 0%,rgba(20,18,16,.35) 42%,rgba(20,18,16,.92) 100%);pointer-events:none}
+  .bf-in{display:flex;align-items:center;justify-content:space-between;gap:32px;padding:22px clamp(16px,5%,96px) 28px}
+  .bf-line{margin:0;font:500 13px/1.4 Inter,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#a89f93}
+  .bf-nav{display:flex;flex-direction:column;align-items:flex-end;gap:10px;flex:0 0 auto}
   .bf-nav a{color:#a89f93;text-decoration:none;font-size:12px;letter-spacing:.18em;text-transform:uppercase;border-bottom:1px solid transparent;padding-bottom:2px}
   .bf-nav a.bf-top{color:#c67b4e}
   .bf-nav a:hover{border-bottom-color:currentColor}
   @media (max-width:900px){
-    .bf-hero{aspect-ratio:4/3;max-height:none}
-    .bf-in{flex-direction:column;align-items:flex-start;gap:16px;padding:22px}
+    .bf-hero{height:52px}
+    .bf-in{flex-direction:column;align-items:flex-start;gap:18px;padding:18px 22px 24px}
     .bf-nav{align-items:flex-start}}
 
 </style></head><body>
@@ -1740,7 +1738,7 @@
 </section>
 
 </main>
-<footer class="bf"><div class="bf-hero" role="button" tabindex="0" aria-label="Where it started — Patterns in clay, open film"><video class="bf-vid" src="footage/board/where-do-we-come-from.mp4" poster="footage/board/footer-petri-table.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video><div class="bf-in"><div class="bf-txt"><div class="bf-k">Where it started</div><h3>Patterns in clay</h3></div><nav class="bf-nav" aria-label="Footer"><a class="bf-top" href="#top">Go to top ↑</a><a href="/#prototypes">Prototypes →</a></nav></div></div></footer>
+<footer class="bf"><div class="bf-hero" aria-hidden="true"><img src="footage/board/footer-petri-table.jpg" alt="Petri table on the studio floor, cone lamps and colony screen."></div><div class="bf-in"><p class="bf-line">Where it started · Patterns in clay</p><nav class="bf-nav" aria-label="Footer"><a class="bf-top" href="#top">Go to top ↑</a><a href="/#prototypes">Prototypes →</a></nav></div></footer>
 <script>
 class LcPage extends HTMLElement {
   connectedCallback() {
@@ -1826,16 +1824,7 @@ customElements.define('lc-page', LcPage);
     filmImgs.forEach((el, n) => { el.addEventListener('click', () => open(filmImgs, n, 'Films')); });
     document.querySelectorAll('.wi img, .gs-gloss img').forEach(el => { el.addEventListener('click', () => open([el], 0, 'Parent vessel')); });
     document.querySelectorAll('[data-spiral-vessel]').forEach(c => window.SpiralVessel && SpiralVessel.attach(c));
-    const bfHero = document.querySelector('.bf-hero');
-    const bfVid = bfHero && bfHero.querySelector('video.bf-vid');
-    const openBf = () => { if (bfVid) open([bfVid], 0, 'Where it started'); };
-    if (bfHero && bfVid) {
-      bfVid.dataset.cap = 'Patterns in clay';
-      bfVid.setAttribute('aria-label', 'Where it started');
-      bfHero.addEventListener('click', e => { if (e.target.closest('.bf-nav a')) return; openBf(); });
-      bfHero.addEventListener('keydown', e => { if (e.target.closest('.bf-nav a')) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openBf(); } });
-    }
   }, 0));
 })();
 </script>
-<script src="footage/board/culture-field.js"></script><script src="footage/board/cover-hero-reel.js"></script><script src="footage/board/spiral-vessel.js"></script><script src="footage/board/board-autoplay.js?v=1"></script><script>function __bootLcPages(){document.querySelectorAll("lc-page").forEach(p=>{if(!p.shadowRoot)return;p.shadowRoot.querySelectorAll("canvas[data-culture]").forEach(c=>CultureField.play(c));window.CoverHeroReel&&CoverHeroReel.initRoot(p.shadowRoot);});}(customElements.get("lc-page")?Promise.resolve():customElements.whenDefined("lc-page")).then(()=>{__bootLcPages();[400,1500].forEach(ms=>setTimeout(__bootLcPages,ms));});</script></body></html>
+<script src="footage/board/culture-field.js"></script><script src="footage/board/cover-hero-reel.js"></script><script src="footage/board/spiral-vessel.js"></script><script src="footage/board/board-autoplay.js?v=2"></script><script>function __bootLcPages(){document.querySelectorAll("lc-page").forEach(p=>{if(!p.shadowRoot)return;p.shadowRoot.querySelectorAll("canvas[data-culture]").forEach(c=>CultureField.play(c));window.CoverHeroReel&&CoverHeroReel.initRoot(p.shadowRoot);});}(customElements.get("lc-page")?Promise.resolve():customElements.whenDefined("lc-page")).then(()=>{__bootLcPages();[400,1500].forEach(ms=>setTimeout(__bootLcPages,ms));});</script></body></html>

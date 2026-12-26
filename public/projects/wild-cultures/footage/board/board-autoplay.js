@@ -4,7 +4,7 @@
     '.cell .shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;pointer-events:none;transition:opacity .2s}' +
     '.cell:hover .shot{opacity:0}.cell .cap{z-index:2}';
   const AUTO =
-    /installation-square|printer-first-prints|update-clay-printer|update-specimens|update-printed|update-organisms|update-viewer-section|update-organism-viewer|where-do-we-come-from/;
+    /installation-square|printer-first-prints|update-clay-printer|update-specimens|update-printed|update-organisms|update-viewer-section|update-organism-viewer|where-do-we-come-from|the-installation-5|glazing-printer|glazing-lab|tile-making/;
 
   const absSrc = (v) => {
     const s = v.getAttribute('src') || '';
@@ -61,7 +61,7 @@
         v.dataset.visio = '1';
         visIo.observe(v);
       }
-      if (v.closest('.wv') && inView(v)) playVis(v);
+      if (inView(v)) playVis(v);
       return;
     }
     v.pause();
@@ -76,11 +76,19 @@
     }
     host.addEventListener('mouseenter', () => v.play().catch(() => {}));
     host.addEventListener('mouseleave', () => v.pause());
+    if (v.hasAttribute('autoplay') && inView(v)) playVis(v);
   };
 
   const kickWv = () => {
     document.querySelectorAll('.wv video').forEach((v) => {
       if (!v.dataset.visio && AUTO.test(v.getAttribute('src') || '')) arm(v);
+      if (v.dataset.visio && inView(v)) playVis(v);
+    });
+  };
+
+  const kickVisible = () => {
+    document.querySelectorAll('video').forEach((v) => {
+      if (v.closest('.cover-reel')) return;
       if (v.dataset.visio && inView(v)) playVis(v);
     });
   };
@@ -110,6 +118,7 @@
       p.shadowRoot.querySelectorAll('video').forEach(arm);
     });
     kickWv();
+    kickVisible();
     scrollToViewerBlock();
   }
 
@@ -128,11 +137,19 @@
   });
 
   window.addEventListener('load', () => {
-    [0, 200, 800, 2000].forEach((ms) => setTimeout(() => {
-      scrollToViewerBlock();
-      kickWv();
-    }, ms));
+    [0, 200, 800, 2000].forEach((ms) =>
+      setTimeout(() => {
+        scrollToViewerBlock();
+        kickWv();
+        kickVisible();
+      }, ms)
+    );
   });
-  window.addEventListener('pageshow', () => setTimeout(kickWv, 0));
+  window.addEventListener('pageshow', () => {
+    setTimeout(() => {
+      kickWv();
+      kickVisible();
+    }, 0);
+  });
   window.addEventListener('hashchange', () => setTimeout(scrollToViewerBlock, 0));
 })();
